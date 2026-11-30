@@ -197,6 +197,98 @@
     }
     .hero-stat span { font-size: 12px; color: #cbd5e1; }
 
+    .admin-pay-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: clamp(16px, 3vw, 22px);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    body.admin-active .admin-pay-panel { display: block; }
+
+    .admin-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-panel-head h2 {
+      font-size: clamp(16px, 2.8vw, 18px);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pay-channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 12px;
+    }
+
+    .pay-channel-card {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pay-channel-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pay-type-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .pay-type-pill.wallet {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .pay-channel-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+    .pay-channel-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+    .pay-channel-qr-preview {
+      width: 100%;
+      max-height: 150px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+    }
+    .pay-channel-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
     .toolbar {
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 12px; margin: 14px 0 20px;
@@ -394,7 +486,7 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
       background: var(--surface); border-radius: 18px;
       box-shadow: var(--shadow-lg); padding: clamp(16px, 3.5vw, 24px);
     }
@@ -418,6 +510,68 @@
       font-size: 13.5px; outline: none; background: #fff;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+
+    .payment-instruction-box {
+      border: 1px solid #bfdbfe;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .payment-instruction-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .channel-select-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .channel-option-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 9px 11px;
+      text-align: left;
+      font-size: 12.5px;
+      transition: 0.15s ease;
+    }
+    .channel-option-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      background: #fff;
+    }
+    .channel-detail-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .qr-display-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px;
+      background: var(--surface-2);
+      border-radius: 10px;
+    }
+    .qr-display-wrap img {
+      max-width: 210px;
+      width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid var(--border);
+    }
 
     .order-card {
       border: 1px solid var(--border); border-radius: 12px;
@@ -533,6 +687,11 @@
           <span id="addProdBtnLabel"></span>
         </button>
 
+        <button class="btn-ghost" id="addPayChannelBtn" style="display: none;" onclick="openPayChannelModal()">
+          <span>💳</span>
+          <span id="addPayChannelBtnLabel"></span>
+        </button>
+
         <button class="btn-ghost" onclick="fetchProductsFromGoogleSheet(true)" title="Sync">
           <span>🔄</span>
           <span id="syncProdBtnLabel"></span>
@@ -587,6 +746,17 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="admin-pay-panel" id="adminPayPanel">
+      <div class="admin-panel-head">
+        <h2 id="adminPayPanelTitle"></h2>
+        <button type="button" class="btn-accent" onclick="openPayChannelModal()">
+          <span>➕</span>
+          <span id="adminPayAddBtnLabel"></span>
+        </button>
+      </div>
+      <div class="pay-channel-grid" id="adminPayChannelGrid"></div>
     </section>
 
     <section id="catalog">
@@ -653,6 +823,7 @@
     </div>
   </footer>
 
+  <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="cartBackdrop" onclick="handleBackdropClick(event, 'cartBackdrop', closeCart)">
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
       <div class="drawer-head">
@@ -686,10 +857,12 @@
     </aside>
   </div>
 
+  <!-- Product Detail Modal -->
   <div class="modal-backdrop" id="productModalBackdrop" onclick="handleBackdropClick(event, 'productModalBackdrop', closeProductModal)">
     <div class="modal" role="dialog" aria-modal="true" id="productModalContent"></div>
   </div>
 
+  <!-- Add/Edit Product Modal -->
   <div class="modal-backdrop" id="addProductModalBackdrop" onclick="handleBackdropClick(event, 'addProductModalBackdrop', closeAddProductModal)">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
@@ -752,6 +925,55 @@
     </div>
   </div>
 
+  <!-- Admin Add/Edit Payment Channel Modal -->
+  <div class="modal-backdrop" id="payChannelModalBackdrop" onclick="handleBackdropClick(event, 'payChannelModalBackdrop', closePayChannelModal)">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="payChannelModalTitle"></h3>
+        <button class="btn-close" onclick="closePayChannelModal()">✕</button>
+      </div>
+      <form id="payChannelForm" onsubmit="submitPayChannel(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="payChannelType" id="lblPayChannelType"></label>
+            <select id="payChannelType">
+              <option value="qr" id="optPayTypeQr"></option>
+              <option value="wallet" id="optPayTypeWallet"></option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="payChannelName" id="lblPayChannelName"></label>
+            <input type="text" id="payChannelName" required placeholder="BCEL One QR / Momo / ZaloPay..." />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="payChannelAccount" id="lblPayChannelAccount"></label>
+            <input type="text" id="payChannelAccount" required placeholder="020-xxxx / Wallet ID / Phone" />
+          </div>
+          <div class="form-group">
+            <label for="payChannelHolder" id="lblPayChannelHolder"></label>
+            <input type="text" id="payChannelHolder" required placeholder="SAISATHONE VONGVILAY" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="payChannelQrUrl" id="lblPayChannelQrUrl"></label>
+          <input type="text" id="payChannelQrUrl" placeholder="https://... ຫຼື ອັບໂຫຼດຮູບ QR ດ້ານລຸ່ມ" />
+        </div>
+        <div class="form-group">
+          <label for="payChannelQrFile" id="lblPayChannelQrFile"></label>
+          <input type="file" id="payChannelQrFile" accept="image/*" onchange="handleQrFileUpload(event)" />
+        </div>
+        <div class="form-group">
+          <label for="payChannelNote" id="lblPayChannelNote"></label>
+          <textarea id="payChannelNote" rows="2" placeholder="ໝາຍເຫດເພີ່ມເຕີມໃຫ້ລູກຄ້າ..."></textarea>
+        </div>
+        <button type="submit" class="btn-accent" style="width:100%;justify-content:center;padding:12px;" id="savePayChannelBtn"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
   <div class="modal-backdrop" id="checkoutModalBackdrop" onclick="handleBackdropClick(event, 'checkoutModalBackdrop', closeCheckoutModal)">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
@@ -769,17 +991,38 @@
             <input type="tel" id="custPhone" required />
           </div>
         </div>
+
+        <div class="form-group">
+          <label for="custCourier" id="lblCourier"></label>
+          <select id="custCourier" onchange="onCourierChange()">
+            <option value="HAL Logistics">HAL Logistics (ຮາລ ຂົນສົ່ງ)</option>
+            <option value="Anousith Express">Anousith Express (ອະນຸສິດ ເອັກເພຣສ)</option>
+            <option value="Mixay Express">Mixay Express (ໄຊຊະນະ / ມີໄຊ ຂົນສົ່ງ)</option>
+            <option value="Giao Hang Nhanh (GHN)">Giao Hang Nhanh — GHN</option>
+            <option value="Viettel Post">Viettel Post</option>
+            <option value="J&T Express">J&T Express</option>
+          </select>
+        </div>
+
         <div class="form-group">
           <label for="custAddress" id="lblAddress"></label>
           <textarea id="custAddress" rows="2" required></textarea>
         </div>
+
         <div class="form-group">
           <label for="custPayment" id="lblPayment"></label>
-          <select id="custPayment">
+          <select id="custPayment" onchange="renderCheckoutPaymentDetails()">
             <option value="COD" id="payCod"></option>
             <option value="BANK" id="payBank"></option>
             <option value="WALLET" id="payWallet"></option>
           </select>
+        </div>
+
+        <div class="payment-instruction-box" id="checkoutPaymentBox" style="display:none;"></div>
+
+        <div class="summary-line">
+          <span id="checkoutCourierLabel"></span>
+          <strong id="checkoutCourierVal"></strong>
         </div>
         <div class="summary-total">
           <span id="checkoutTotalLabel"></span>
@@ -790,6 +1033,7 @@
     </div>
   </div>
 
+  <!-- Orders History Modal -->
   <div class="modal-backdrop" id="ordersModalBackdrop" onclick="handleBackdropClick(event, 'ordersModalBackdrop', closeOrdersModal)">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
@@ -818,8 +1062,33 @@
 
     const ADMIN_PIN = '99922246';
     const CUSTOM_PRODUCTS_KEY = 'vs_custom_products';
+    const PAYMENT_CHANNELS_KEY = 'vs_payment_channels';
+
     let isAdmin = sessionStorage.getItem('vs_admin_mode') === '1';
     let editingProductId = null;
+    let editingPayChannelId = null;
+    let selectedCheckoutChannelId = null;
+
+    const DEFAULT_PAYMENT_CHANNELS = [
+      {
+        id: 'pay-qr-1',
+        type: 'qr',
+        name: 'BCEL One QR Code',
+        account: '020-9694-4959',
+        holder: 'SAISATHONE VONGVILAY',
+        qrUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=VONGVILAY-STORE-BCEL-02096944959',
+        note: 'ສະແກນ QR Code ແລ້ວແຄັບໜ້າຈໍໃບບິນສົ່ງໃນ WhatsApp'
+      },
+      {
+        id: 'pay-wallet-1',
+        type: 'wallet',
+        name: 'Online Wallet / WhatsApp Pay',
+        account: '+8562096944959',
+        holder: 'Von Dl (@Von7878)',
+        qrUrl: '',
+        note: 'ໂອນຜ່ານກະເປົາອອນໄລນ໌ ຫຼື ຕິດຕໍ່ຢືນຢັນຍອດທີ່ເບີ +8562096944959'
+      }
+    ];
 
     const PRODUCTS = [
       {
@@ -915,6 +1184,7 @@
         adminLogin: '🔒 Admin',
         adminLogout: '🔓 Admin (ອອກ)',
         addProdBtn: 'ໂພດສິນຄ້າ',
+        addPayChannelBtn: 'QR & ກະເປົາ',
         editProdBtn: 'ແກ້ໄຂ',
         delProdBtn: 'ລົບ',
         syncProdBtn: 'Sync',
@@ -922,7 +1192,7 @@
         cartBtn: 'ກະຕ່າ',
         heroPill: 'ຊຸດສິນຄ້າຄຸນນະພາບຄັດສັນພິເສດ',
         heroTitle: 'ຊື້ເຄື່ອງອອນລາຍນ໌ງ່າຍ ວ່ອງໄວ ແລະ ໝັ້ນໃຈໄດ້',
-        heroDesc: 'ເລືອກຊົມສິນຄ້າອຸປະກອນເອເລັກໂທຣນິກ, ເຄື່ອງໃຊ້ໃນເຮືອນ ແລະ ອຸປະກອນເສີມ ພ້ອມລະບົບກະຕ່າສິນຄ້າ, ໂພດສິນຄ້າ ແລະ ສົ່ງບິນເຂົ້າ Google Sheets / WhatsApp.',
+        heroDesc: 'ເລືອກຊົມສິນຄ້າອຸປະກອນເອເລັກໂທຣນິກ, ເຄື່ອງໃຊ້ໃນເຮືອນ ແລະ ອຸປະກອນເສີມ ພ້ອມເລືອກບໍລິສັດຂົນສົ່ງ, ຊຳລະຜ່ານ QR / ກະເປົາອອນໄລນ໌ ແລະ ສົ່ງບິນ.',
         heroShopCta: 'ເລືອກຊື້ສິນຄ້າ',
         heroPromoCta: 'ໃຊ້ໂຄ້ດ SAVE10',
         stat1: 'ສິນຄ້າຄັດສັນຄຸນນະພາບ',
@@ -958,14 +1228,30 @@
         lblProdDesc: 'ລາຍລະອຽດສິນຄ້າ',
         saveProdBtn: 'ບັນທຶກສິນຄ້າ',
         clearCustomProdBtn: 'ລ້າງສິນຄ້າທີ່ໂພດເອງ',
+        adminPayPanelTitle: 'ຈັດການ QR Code ແລະ ກະເປົາອອນໄລນ໌ (ສະແດງໃຫ້ລູກຄ້າຊຳລະ)',
+        adminPayAddBtn: 'ເພີ່ມ QR / ກະເປົາ',
+        payChannelAddTitle: 'ເພີ່ມຊ່ອງທາງ QR Code / ກະເປົາອອນໄລນ໌',
+        payChannelEditTitle: 'ແກ້ໄຂຊ່ອງທາງຊຳລະເງິນ',
+        lblPayChannelType: 'ປະເພດຊ່ອງທາງ',
+        optPayTypeQr: 'QR Code ທະນາຄານ / ການໂອນ',
+        optPayTypeWallet: 'ກະເປົາອອນໄລນ໌ (Online Wallet)',
+        lblPayChannelName: 'ຊື່ຊ່ອງທາງ (ເຊັ່ນ BCEL QR, Momo)',
+        lblPayChannelAccount: 'ເລກບັນຊີ / ໝາຍເລກກະເປົາ / ເບີ',
+        lblPayChannelHolder: 'ຊື່ເຈົ້າຂອງບັນຊີ / ກະເປົາ',
+        lblPayChannelQrUrl: 'ລິ້ງຮູບ QR Code (URL)',
+        lblPayChannelQrFile: 'ຫຼື ເລືອກໄຟລ໌ຮູບ QR Code ຈາກເຄື່ອງ',
+        lblPayChannelNote: 'ຄຳແນະນຳໃຫ້ລູກຄ້າ',
+        savePayChannelBtn: 'ບັນທຶກຊ່ອງທາງຊຳລະ',
         checkoutTitle: 'ຢືນຢັນຂໍ້ມູນການສັ່ງຊື້',
         lblName: 'ຊື່ ແລະ ນາມສະກຸນ',
         lblPhone: 'ເບີໂທລະສັບຕິດຕໍ່',
+        lblCourier: 'ບໍລິສັດຂົນສົ່ງ',
         lblAddress: 'ທີ່ຢູ່ຈັດສົ່ງ',
         lblPayment: 'ວິທີຊຳລະເງິນ',
         payCod: 'ຈ່າຍປາຍທາງ (COD)',
-        payBank: 'ໂອນຜ່ານທະນາຄານ / QR',
-        payWallet: 'ກະເປົາເງິນອອນລາຍນ໌',
+        payBank: 'ໂອນຜ່ານທະນາຄານ / QR Code',
+        payWallet: 'ກະເປົາອອນໄລນ໌ (Online Wallet)',
+        checkoutCourierLabel: 'ບໍລິສັດຂົນສົ່ງທີ່ເລືອກ',
         confirmOrderBtn: 'ຢືນຢັນສັ່ງຊື້ ແລະ ສົ່ງບິນ',
         ordersModalTitle: 'ປະຫວັດການສັ່ງຊື້',
         noOrders: 'ຍັງບໍ່ມີປະຫວັດການສັ່ງຊື້.',
@@ -989,6 +1275,9 @@
         toastProdUpdated: 'ແກ້ໄຂຂໍ້ມູນສິນຄ້າສຳເລັດແລ້ວ',
         toastProdDeleted: 'ລົບສິນຄ້າສຳເລັດແລ້ວ',
         toastProdCleared: 'ລ້າງສິນຄ້າທີ່ໂພດເອງແລ້ວ',
+        toastPayAdded: 'ເພີ່ມຊ່ອງທາງຊຳລະເງິນແລ້ວ',
+        toastPayUpdated: 'ແກ້ໄຂຊ່ອງທາງຊຳລະເງິນແລ້ວ',
+        toastPayDeleted: 'ລົບຊ່ອງທາງຊຳລະເງິນແລ້ວ',
         toastSynced: 'Sync ລາຍການສິນຄ້າສຳເລັດແລ້ວ',
         toastCopied: 'ຄັດລອກຂໍ້ມູນແລ້ວ',
         toastAdminOnly: 'ສະເພາະແອັດມິ້ນເທົ່ານັ້ນ',
@@ -1002,6 +1291,7 @@
         adminLogin: '🔒 Admin',
         adminLogout: '🔓 Admin (ออก)',
         addProdBtn: 'โพสต์สินค้า',
+        addPayChannelBtn: 'QR & กระเป๋า',
         editProdBtn: 'แก้ไข',
         delProdBtn: 'ลบ',
         syncProdBtn: 'Sync',
@@ -1009,7 +1299,7 @@
         cartBtn: 'ตะกร้า',
         heroPill: 'สินค้าคุณภาพคัดสรรพิเศษ',
         heroTitle: 'ช้อปออนไลน์ง่าย รวดเร็ว และมั่นใจได้',
-        heroDesc: 'เลือกชมสินค้าอิเล็กทรอนิกส์ ของใช้ในบ้าน และอุปกรณ์เสริม พร้อมระบบตะกร้าสินค้า โพสต์สินค้า และส่งบิลเข้า Google Sheets / WhatsApp.',
+        heroDesc: 'เลือกชมสินค้าอิเล็กทรอนิกส์ ของใช้ในบ้าน และอุปกรณ์เสริม พร้อมเลือกขนส่ง ชำระผ่าน QR / กระเป๋าออนไลน์ และส่งบิล.',
         heroShopCta: 'เลือกซื้อสินค้า',
         heroPromoCta: 'ใช้โค้ด SAVE10',
         stat1: 'สินค้าคุณภาพคัดสรร',
@@ -1045,14 +1335,30 @@
         lblProdDesc: 'รายละเอียดสินค้า',
         saveProdBtn: 'บันทึกสินค้า',
         clearCustomProdBtn: 'ล้างสินค้าที่โพสต์เอง',
+        adminPayPanelTitle: 'จัดการ QR Code และกระเป๋าออนไลน์ (แสดงให้ลูกค้าชำระ)',
+        adminPayAddBtn: 'เพิ่ม QR / กระเป๋า',
+        payChannelAddTitle: 'เพิ่มช่องทาง QR Code / กระเป๋าออนไลน์',
+        payChannelEditTitle: 'แก้ไขช่องทางชำระเงิน',
+        lblPayChannelType: 'ประเภทช่องทาง',
+        optPayTypeQr: 'QR Code ธนาคาร / การโอน',
+        optPayTypeWallet: 'กระเป๋าออนไลน์ (Online Wallet)',
+        lblPayChannelName: 'ชื่อช่องทาง (เช่น BCEL QR, Momo)',
+        lblPayChannelAccount: 'เลขบัญชี / เลขกระเป๋า / เบอร์',
+        lblPayChannelHolder: 'ชื่อเจ้าของบัญชี / กระเป๋า',
+        lblPayChannelQrUrl: 'ลิงก์รูป QR Code (URL)',
+        lblPayChannelQrFile: 'หรืออัปโหลดไฟล์รูป QR Code จากเครื่อง',
+        lblPayChannelNote: 'คำแนะนำให้ลูกค้า',
+        savePayChannelBtn: 'บันทึกช่องทางชำระ',
         checkoutTitle: 'ยืนยันข้อมูลการสั่งซื้อ',
         lblName: 'ชื่อ - นามสกุล',
         lblPhone: 'เบอร์โทรศัพท์ติดต่อ',
+        lblCourier: 'บริษัทขนส่ง',
         lblAddress: 'ที่อยู่จัดส่ง',
         lblPayment: 'วิธีชำระเงิน',
         payCod: 'เก็บเงินปลายทาง (COD)',
-        payBank: 'โอนผ่านธนาคาร / QR',
-        payWallet: 'กระเป๋าเงินออนไลน์',
+        payBank: 'โอนผ่านธนาคาร / QR Code',
+        payWallet: 'กระเป๋าออนไลน์ (Online Wallet)',
+        checkoutCourierLabel: 'บริษัทขนส่งที่เลือก',
         confirmOrderBtn: 'ยืนยันคำสั่งซื้อและส่งบิล',
         ordersModalTitle: 'ประวัติการสั่งซื้อ',
         noOrders: 'ยังไม่มีประวัติการสั่งซื้อ.',
@@ -1076,6 +1382,9 @@
         toastProdUpdated: 'แก้ไขข้อมูลสินค้าสำเร็จแล้ว',
         toastProdDeleted: 'ลบสินค้าสำเร็จแล้ว',
         toastProdCleared: 'ล้างสินค้าที่โพสต์เองแล้ว',
+        toastPayAdded: 'เพิ่มช่องทางชำระเงินแล้ว',
+        toastPayUpdated: 'แก้ไขช่องทางชำระเงินแล้ว',
+        toastPayDeleted: 'ลบช่องทางชำระเงินแล้ว',
         toastSynced: 'Sync รายการสินค้าเรียบร้อยแล้ว',
         toastCopied: 'คัดลอกข้อมูลแล้ว',
         toastAdminOnly: 'เฉพาะแอดมินเท่านั้น',
@@ -1089,6 +1398,7 @@
         adminLogin: '🔒 Admin',
         adminLogout: '🔓 Admin (Thoát)',
         addProdBtn: 'Đăng sản phẩm',
+        addPayChannelBtn: 'QR & Ví',
         editProdBtn: 'Sửa',
         delProdBtn: 'Xóa',
         syncProdBtn: 'Sync',
@@ -1096,7 +1406,7 @@
         cartBtn: 'Giỏ hàng',
         heroPill: 'Sản phẩm chọn lọc chất lượng cao',
         heroTitle: 'Mua sắm trực tuyến nhanh chóng và tiện lợi',
-        heroDesc: 'Khám phá thiết bị điện tử, đồ gia dụng và phụ kiện với giỏ hàng trực quan, đăng sản phẩm và gửi đơn tới Google Sheets / WhatsApp.',
+        heroDesc: 'Khám phá thiết bị điện tử, đồ gia dụng và phụ kiện với chọn đơn vị vận chuyển, thanh toán QR / Ví điện tử và gửi đơn.',
         heroShopCta: 'Khám phá sản phẩm',
         heroPromoCta: 'Dùng mã SAVE10',
         stat1: 'Sản phẩm chọn lọc',
@@ -1132,14 +1442,30 @@
         lblProdDesc: 'Mô tả sản phẩm',
         saveProdBtn: 'Lưu sản phẩm',
         clearCustomProdBtn: 'Xóa SP tự đăng',
+        adminPayPanelTitle: 'Quản lý QR Code & Ví điện tử (Hiển thị cho khách thanh toán)',
+        adminPayAddBtn: 'Thêm QR / Ví',
+        payChannelAddTitle: 'Thêm kênh QR Code / Ví điện tử',
+        payChannelEditTitle: 'Chỉnh sửa kênh thanh toán',
+        lblPayChannelType: 'Loại kênh',
+        optPayTypeQr: 'QR Code ngân hàng / chuyển khoản',
+        optPayTypeWallet: 'Ví điện tử (Online Wallet)',
+        lblPayChannelName: 'Tên kênh (VD: BCEL QR, Momo)',
+        lblPayChannelAccount: 'Số tài khoản / Ví / SĐT',
+        lblPayChannelHolder: 'Chủ tài khoản / Ví',
+        lblPayChannelQrUrl: 'Link ảnh QR Code (URL)',
+        lblPayChannelQrFile: 'Hoặc tải ảnh QR Code từ máy',
+        lblPayChannelNote: 'Hướng dẫn cho khách',
+        savePayChannelBtn: 'Lưu kênh thanh toán',
         checkoutTitle: 'Xác nhận thông tin đặt hàng',
         lblName: 'Họ và tên',
         lblPhone: 'Số điện thoại',
+        lblCourier: 'Đơn vị vận chuyển',
         lblAddress: 'Địa chỉ nhận hàng',
         lblPayment: 'Phương thức thanh toán',
         payCod: 'Thanh toán khi nhận hàng (COD)',
-        payBank: 'Chuyển khoản ngân hàng / QR',
-        payWallet: 'Ví điện tử',
+        payBank: 'Chuyển khoản ngân hàng / QR Code',
+        payWallet: 'Ví điện tử (Online Wallet)',
+        checkoutCourierLabel: 'Đơn vị vận chuyển đã chọn',
         confirmOrderBtn: 'Xác nhận và gửi đơn',
         ordersModalTitle: 'Lịch sử đơn hàng',
         noOrders: 'Chưa có đơn hàng nào.',
@@ -1163,6 +1489,9 @@
         toastProdUpdated: 'Đã cập nhật sản phẩm',
         toastProdDeleted: 'Đã xóa sản phẩm',
         toastProdCleared: 'Đã xóa sản phẩm tự đăng',
+        toastPayAdded: 'Đã thêm kênh thanh toán',
+        toastPayUpdated: 'Đã cập nhật kênh thanh toán',
+        toastPayDeleted: 'Đã xóa kênh thanh toán',
         toastSynced: 'Đã Sync sản phẩm thành công',
         toastCopied: 'Đã sao chép',
         toastAdminOnly: 'Chỉ dành cho Admin',
@@ -1176,6 +1505,7 @@
         adminLogin: '🔒 Admin',
         adminLogout: '🔓 Admin (Exit)',
         addProdBtn: 'Post Product',
+        addPayChannelBtn: 'QR & Wallets',
         editProdBtn: 'Edit',
         delProdBtn: 'Delete',
         syncProdBtn: 'Sync',
@@ -1183,7 +1513,7 @@
         cartBtn: 'Cart',
         heroPill: 'Curated Everyday Essentials',
         heroTitle: 'Shop Smarter with Fast Checkout & Instant Receipts',
-        heroDesc: 'Browse electronics, home gear, and accessories with multi-language UI, product posting, Google Sheets sync, and WhatsApp order dispatch.',
+        heroDesc: 'Browse electronics, home gear, and accessories with courier selection, QR / online wallet checkout, and instant order dispatch.',
         heroShopCta: 'Browse Catalog',
         heroPromoCta: 'Apply SAVE10',
         stat1: 'Curated Products',
@@ -1219,14 +1549,30 @@
         lblProdDesc: 'Description',
         saveProdBtn: 'Save Product',
         clearCustomProdBtn: 'Clear Custom',
+        adminPayPanelTitle: 'Manage QR Codes & Online Wallets (Shown to Customers)',
+        adminPayAddBtn: 'Add QR / Wallet',
+        payChannelAddTitle: 'Add QR Code / Online Wallet',
+        payChannelEditTitle: 'Edit Payment Channel',
+        lblPayChannelType: 'Channel Type',
+        optPayTypeQr: 'Bank / Transfer QR Code',
+        optPayTypeWallet: 'Online Wallet',
+        lblPayChannelName: 'Channel Name (e.g. BCEL QR, Momo)',
+        lblPayChannelAccount: 'Account / Wallet ID / Phone',
+        lblPayChannelHolder: 'Account / Wallet Holder Name',
+        lblPayChannelQrUrl: 'QR Code Image URL',
+        lblPayChannelQrFile: 'Or Upload QR Image from Device',
+        lblPayChannelNote: 'Customer Payment Note',
+        savePayChannelBtn: 'Save Payment Channel',
         checkoutTitle: 'Checkout Details',
         lblName: 'Full Name',
         lblPhone: 'Phone Number',
+        lblCourier: 'Shipping Courier',
         lblAddress: 'Delivery Address',
         lblPayment: 'Payment Method',
         payCod: 'Cash on Delivery (COD)',
-        payBank: 'Bank Transfer / QR',
-        payWallet: 'Digital Wallet',
+        payBank: 'Bank Transfer / QR Code',
+        payWallet: 'Online Wallet',
+        checkoutCourierLabel: 'Selected Courier',
         confirmOrderBtn: 'Place Order & Notify Store',
         ordersModalTitle: 'Order History',
         noOrders: 'No orders placed yet.',
@@ -1250,6 +1596,9 @@
         toastProdUpdated: 'Product updated',
         toastProdDeleted: 'Product deleted',
         toastProdCleared: 'Cleared custom products',
+        toastPayAdded: 'Payment channel added',
+        toastPayUpdated: 'Payment channel updated',
+        toastPayDeleted: 'Payment channel deleted',
         toastSynced: 'Synced products',
         toastCopied: 'Copied to clipboard',
         toastAdminOnly: 'Admin access required',
@@ -1259,6 +1608,8 @@
       }
     };
 
+    const storedChannels = JSON.parse(localStorage.getItem(PAYMENT_CHANNELS_KEY) || 'null');
+
     const state = {
       lang: localStorage.getItem('vs_lang') || 'lo',
       category: 'all',
@@ -1266,7 +1617,8 @@
       cart: JSON.parse(localStorage.getItem('vs_cart') || '[]'),
       orders: JSON.parse(localStorage.getItem('vs_orders') || '[]'),
       customProducts: JSON.parse(localStorage.getItem(CUSTOM_PRODUCTS_KEY) || '[]'),
-      remoteProducts: []
+      remoteProducts: [],
+      paymentChannels: Array.isArray(storedChannels) && storedChannels.length ? storedChannels : [...DEFAULT_PAYMENT_CHANNELS]
     };
 
     function requireAdmin() {
@@ -1281,6 +1633,7 @@
       if (isAdmin) {
         isAdmin = false;
         editingProductId = null;
+        editingPayChannelId = null;
         sessionStorage.removeItem('vs_admin_mode');
         syncAdminUI();
         showToast(t().toastAdminOut);
@@ -1306,17 +1659,22 @@
 
       const adminBtn = document.getElementById('adminToggleBtn');
       const addBtn = document.getElementById('addProdBtn');
+      const addPayBtn = document.getElementById('addPayChannelBtn');
       const clearBtn = document.getElementById('clearCustomProdBtn');
 
       if (adminBtn) adminBtn.textContent = isAdmin ? dict.adminLogout : dict.adminLogin;
       if (addBtn) addBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+      if (addPayBtn) addPayBtn.style.display = isAdmin ? 'inline-flex' : 'none';
       if (clearBtn) clearBtn.style.display = isAdmin ? 'inline-flex' : 'none';
 
       if (!isAdmin) {
         editingProductId = null;
+        editingPayChannelId = null;
         closeAddProductModal();
+        closePayChannelModal();
       }
 
+      renderAdminPaymentChannels();
       renderProducts();
     }
 
@@ -1338,6 +1696,7 @@
       localStorage.setItem('vs_cart', JSON.stringify(state.cart));
       localStorage.setItem('vs_orders', JSON.stringify(state.orders));
       localStorage.setItem(CUSTOM_PRODUCTS_KEY, JSON.stringify(state.customProducts));
+      localStorage.setItem(PAYMENT_CHANNELS_KEY, JSON.stringify(state.paymentChannels));
     }
 
     function showToast(msg) {
@@ -1356,6 +1715,225 @@
       }
     }
 
+    function renderAdminPaymentChannels() {
+      const dict = t();
+      const grid = document.getElementById('adminPayChannelGrid');
+      if (!grid) return;
+
+      if (!state.paymentChannels.length) {
+        grid.innerHTML = `<div class="empty" style="padding:20px;">${dict.noOrders}</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.paymentChannels
+        .map((ch) => {
+          const isWallet = ch.type === 'wallet';
+          const badgeLabel = isWallet ? dict.optPayTypeWallet : dict.optPayTypeQr;
+          return `
+            <div class="pay-channel-card">
+              <div class="pay-channel-top">
+                <div>
+                  <span class="pay-type-pill ${isWallet ? 'wallet' : ''}">${badgeLabel}</span>
+                  <div class="pay-channel-title">${ch.name}</div>
+                </div>
+              </div>
+              <div class="pay-channel-meta"><strong>${ch.account}</strong> • ${ch.holder || ''}</div>
+              ${ch.note ? `<div class="pay-channel-meta">${ch.note}</div>` : ''}
+              ${ch.qrUrl ? `<img class="pay-channel-qr-preview" src="${ch.qrUrl}" alt="${ch.name}" />` : ''}
+              <div class="pay-channel-actions">
+                <button type="button" class="btn-admin-edit" onclick="editPayChannel('${ch.id}')">✏️ ${dict.editProdBtn}</button>
+                <button type="button" class="btn-admin-del" onclick="deletePayChannel('${ch.id}')">🗑 ${dict.delProdBtn}</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openPayChannelModal() {
+      if (!requireAdmin()) return;
+      editingPayChannelId = null;
+      document.getElementById('payChannelModalTitle').textContent = t().payChannelAddTitle;
+      document.getElementById('payChannelForm').reset();
+      document.getElementById('payChannelType').value = 'qr';
+      document.getElementById('payChannelModalBackdrop').classList.add('open');
+    }
+
+    function closePayChannelModal() {
+      editingPayChannelId = null;
+      document.getElementById('payChannelModalBackdrop').classList.remove('open');
+    }
+
+    function editPayChannel(id) {
+      if (!requireAdmin()) return;
+      const target = state.paymentChannels.find((c) => c.id === id);
+      if (!target) return;
+
+      editingPayChannelId = id;
+      document.getElementById('payChannelModalTitle').textContent = t().payChannelEditTitle;
+      document.getElementById('payChannelType').value = target.type || 'qr';
+      document.getElementById('payChannelName').value = target.name || '';
+      document.getElementById('payChannelAccount').value = target.account || '';
+      document.getElementById('payChannelHolder').value = target.holder || '';
+      document.getElementById('payChannelQrUrl').value = target.qrUrl || '';
+      document.getElementById('payChannelQrFile').value = '';
+      document.getElementById('payChannelNote').value = target.note || '';
+      document.getElementById('payChannelModalBackdrop').classList.add('open');
+    }
+
+    function deletePayChannel(id) {
+      if (!requireAdmin()) return;
+      state.paymentChannels = state.paymentChannels.filter((c) => c.id !== id);
+      if (selectedCheckoutChannelId === id) selectedCheckoutChannelId = null;
+      saveState();
+      renderAdminPaymentChannels();
+      renderCheckoutPaymentDetails();
+      showToast(t().toastPayDeleted);
+    }
+
+    function handleQrFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          document.getElementById('payChannelQrUrl').value = reader.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitPayChannel(e) {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+
+      const type = document.getElementById('payChannelType').value;
+      const name = document.getElementById('payChannelName').value.trim();
+      const account = document.getElementById('payChannelAccount').value.trim();
+      const holder = document.getElementById('payChannelHolder').value.trim();
+      const qrUrl = document.getElementById('payChannelQrUrl').value.trim();
+      const note = document.getElementById('payChannelNote').value.trim();
+
+      if (editingPayChannelId) {
+        state.paymentChannels = state.paymentChannels.map((c) => {
+          if (c.id !== editingPayChannelId) return c;
+          return { ...c, type, name, account, holder, qrUrl, note };
+        });
+        saveState();
+        renderAdminPaymentChannels();
+        renderCheckoutPaymentDetails();
+        closePayChannelModal();
+        showToast(t().toastPayUpdated);
+        return;
+      }
+
+      const newChannel = {
+        id: `pay-${Date.now()}`,
+        type,
+        name,
+        account,
+        holder,
+        qrUrl,
+        note
+      };
+
+      state.paymentChannels.unshift(newChannel);
+      selectedCheckoutChannelId = newChannel.id;
+      saveState();
+      renderAdminPaymentChannels();
+      renderCheckoutPaymentDetails();
+      closePayChannelModal();
+      showToast(t().toastPayAdded);
+    }
+
+    function getFilteredChannelsForMethod(method) {
+      if (method === 'BANK') {
+        const qrs = state.paymentChannels.filter((c) => c.type === 'qr');
+        return qrs.length ? qrs : state.paymentChannels;
+      }
+      if (method === 'WALLET') {
+        const wallets = state.paymentChannels.filter((c) => c.type === 'wallet');
+        return wallets.length ? wallets : state.paymentChannels;
+      }
+      return [];
+    }
+
+    function selectCheckoutChannel(id) {
+      selectedCheckoutChannelId = id;
+      renderCheckoutPaymentDetails();
+    }
+
+    function renderCheckoutPaymentDetails() {
+      const dict = t();
+      const method = document.getElementById('custPayment').value;
+      const box = document.getElementById('checkoutPaymentBox');
+      if (!box) return;
+
+      if (method === 'COD') {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+
+      const channels = getFilteredChannelsForMethod(method);
+      if (!channels.length) {
+        box.style.display = 'block';
+        box.innerHTML = `<div class="payment-instruction-title">${dict.payBank} / ${dict.payWallet}</div><div class="pay-channel-meta">${dict.noOrders}</div>`;
+        return;
+      }
+
+      if (!channels.some((c) => c.id === selectedCheckoutChannelId)) {
+        selectedCheckoutChannelId = channels[0].id;
+      }
+
+      const activeCh = channels.find((c) => c.id === selectedCheckoutChannelId) || channels[0];
+
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div class="payment-instruction-title">
+          ${method === 'BANK' ? '📲 ' + dict.payBank : '👛 ' + dict.payWallet}
+        </div>
+        <div class="channel-select-list">
+          ${channels
+            .map(
+              (ch) => `
+                <button type="button" class="channel-option-btn ${ch.id === activeCh.id ? 'active' : ''}" onclick="selectCheckoutChannel('${ch.id}')">
+                  <strong>${ch.name}</strong><br />
+                  <span style="color:var(--muted);">${ch.account}</span>
+                </button>
+              `
+            )
+            .join('')}
+        </div>
+        <div class="channel-detail-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800;font-size:14px;">${activeCh.name}</div>
+              <div style="font-size:12.5px;color:var(--muted);">${activeCh.holder || ''}</div>
+            </div>
+            <button type="button" class="btn-copy" onclick="copyContactValue('${activeCh.account}')">Copy ${activeCh.account}</button>
+          </div>
+          ${
+            activeCh.qrUrl
+              ? `
+                <div class="qr-display-wrap">
+                  <img src="${activeCh.qrUrl}" alt="${activeCh.name}" />
+                  <span style="font-size:11.5px;color:var(--muted);">QR Code — ${activeCh.name}</span>
+                </div>
+              `
+              : ''
+          }
+          ${activeCh.note ? `<div style="font-size:12.5px;color:var(--muted);">${activeCh.note}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function onCourierChange() {
+      const sel = document.getElementById('custCourier');
+      const valEl = document.getElementById('checkoutCourierVal');
+      if (sel && valEl) valEl.textContent = sel.value;
+    }
+
     function buildWhatsAppOrderUrl(order) {
       const lines = (order.items || []).map(
         (item) => `• ${item.qty}x ${item.name} — ${formatPrice(item.price * item.qty)}`
@@ -1367,8 +1945,9 @@
         `────────────────────`,
         `ຊື່ລູກຄ້າ: ${order.customer.name}`,
         `ເບີໂທ: ${order.customer.phone}`,
+        `ບໍລິສັດຂົນສົ່ງ: ${order.customer.courier || '-'}`,
         `ທີ່ຢູ່: ${order.customer.address}`,
-        `ການຊຳລະ: ${order.customer.paymentMethod}`,
+        `ການຊຳລະ: ${order.customer.paymentMethod}${order.customer.paymentChannel ? ' (' + order.customer.paymentChannel + ')' : ''}`,
         `────────────────────`,
         `*ລາຍການສິນຄ້າ:*`,
         ...lines,
@@ -1390,6 +1969,7 @@
       document.getElementById('brandSub').textContent = dict.brandSub;
       document.getElementById('adminToggleBtn').textContent = isAdmin ? dict.adminLogout : dict.adminLogin;
       document.getElementById('addProdBtnLabel').textContent = dict.addProdBtn;
+      document.getElementById('addPayChannelBtnLabel').textContent = dict.addPayChannelBtn;
       document.getElementById('syncProdBtnLabel').textContent = dict.syncProdBtn;
       document.getElementById('ordersBtnLabel').textContent = dict.ordersBtn;
       document.getElementById('cartBtnLabel').textContent = dict.cartBtn;
@@ -1429,14 +2009,33 @@
       document.getElementById('lblProdDesc').textContent = dict.lblProdDesc;
       document.getElementById('saveProdBtn').textContent = dict.saveProdBtn;
       document.getElementById('clearCustomProdBtn').textContent = dict.clearCustomProdBtn;
+
+      document.getElementById('adminPayPanelTitle').textContent = dict.adminPayPanelTitle;
+      document.getElementById('adminPayAddBtnLabel').textContent = dict.adminPayAddBtn;
+      document.getElementById('payChannelModalTitle').textContent = editingPayChannelId
+        ? dict.payChannelEditTitle
+        : dict.payChannelAddTitle;
+      document.getElementById('lblPayChannelType').textContent = dict.lblPayChannelType;
+      document.getElementById('optPayTypeQr').textContent = dict.optPayTypeQr;
+      document.getElementById('optPayTypeWallet').textContent = dict.optPayTypeWallet;
+      document.getElementById('lblPayChannelName').textContent = dict.lblPayChannelName;
+      document.getElementById('lblPayChannelAccount').textContent = dict.lblPayChannelAccount;
+      document.getElementById('lblPayChannelHolder').textContent = dict.lblPayChannelHolder;
+      document.getElementById('lblPayChannelQrUrl').textContent = dict.lblPayChannelQrUrl;
+      document.getElementById('lblPayChannelQrFile').textContent = dict.lblPayChannelQrFile;
+      document.getElementById('lblPayChannelNote').textContent = dict.lblPayChannelNote;
+      document.getElementById('savePayChannelBtn').textContent = dict.savePayChannelBtn;
+
       document.getElementById('checkoutTitle').textContent = dict.checkoutTitle;
       document.getElementById('lblName').textContent = dict.lblName;
       document.getElementById('lblPhone').textContent = dict.lblPhone;
+      document.getElementById('lblCourier').textContent = dict.lblCourier;
       document.getElementById('lblAddress').textContent = dict.lblAddress;
       document.getElementById('lblPayment').textContent = dict.lblPayment;
       document.getElementById('payCod').textContent = dict.payCod;
       document.getElementById('payBank').textContent = dict.payBank;
       document.getElementById('payWallet').textContent = dict.payWallet;
+      document.getElementById('checkoutCourierLabel').textContent = dict.checkoutCourierLabel;
       document.getElementById('confirmOrderBtn').textContent = dict.confirmOrderBtn;
       document.getElementById('ordersModalTitle').textContent = dict.ordersModalTitle;
       document.getElementById('contactTitle').textContent = dict.contactTitle;
@@ -1448,8 +2047,11 @@
       document.getElementById('footerNote').textContent = dict.footerNote;
       document.getElementById('promoInput').value = state.promoCode;
 
+      onCourierChange();
       renderCategories();
       renderProducts();
+      renderAdminPaymentChannels();
+      renderCheckoutPaymentDetails();
       renderCart();
       updateBadges();
     }
@@ -1840,6 +2442,8 @@
       const { total } = computeTotals();
       document.getElementById('checkoutTotalLabel').textContent = t().total;
       document.getElementById('checkoutTotalVal').textContent = formatPrice(total);
+      onCourierChange();
+      renderCheckoutPaymentDetails();
       closeCart();
       document.getElementById('checkoutModalBackdrop').classList.add('open');
     }
@@ -1885,6 +2489,11 @@
         };
       });
 
+      const paymentMethod = document.getElementById('custPayment').value;
+      const courier = document.getElementById('custCourier').value;
+      const channels = getFilteredChannelsForMethod(paymentMethod);
+      const activeChannel = channels.find((c) => c.id === selectedCheckoutChannelId) || channels[0];
+
       const order = {
         id: `ORD-${Date.now().toString().slice(-6)}`,
         createdAt: new Date().toLocaleString(),
@@ -1892,8 +2501,10 @@
         customer: {
           name: document.getElementById('custName').value.trim(),
           phone: document.getElementById('custPhone').value.trim(),
+          courier,
           address: document.getElementById('custAddress').value.trim(),
-          paymentMethod: document.getElementById('custPayment').value
+          paymentMethod,
+          paymentChannel: paymentMethod !== 'COD' && activeChannel ? `${activeChannel.name} (${activeChannel.account})` : ''
         },
         items,
         subtotal,
@@ -1966,7 +2577,10 @@
                   <strong>${ord.id}</strong>
                   <span class="status-pill">${ord.status || 'NEW'}</span>
                 </div>
-                <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">${ord.createdAt} • ${ord.customer.name} (${ord.customer.phone})</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">${ord.createdAt} • ${ord.customer.name} (${ord.customer.phone})</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">
+                  ${dict.lblCourier}: <strong>${ord.customer.courier || '-'}</strong> • ${ord.customer.paymentMethod}${ord.customer.paymentChannel ? ' (' + ord.customer.paymentChannel + ')' : ''}
+                </div>
                 <div style="font-size:13px;margin-bottom:8px;">
                   ${ord.items.map((i) => `<div>• ${i.qty}x ${i.name} — ${formatPrice(i.price * i.qty)}</div>`).join('')}
                 </div>
