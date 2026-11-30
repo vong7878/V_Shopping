@@ -4,1985 +4,1375 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VONGVILAY STORE — ຮ້ານຄ້າອອນລາຍນ໌ຄົບວົງຈອນ</title>
-
-  <!-- Load Tailwind CSS for responsive styling -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Load Noto Sans Lao and Inter fonts for crisp Lao script + Latin typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans Lao"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              800: '#3730a3',
-              900: '#312e81',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Custom scrollbar & smooth modal/drawer transitions */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 25px 50px -12px rgba(15, 23, 42, 0.22);
+      --radius: 14px;
+      --radius-sm: 10px;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Lao', 'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    .animate-fade-in {
-      animation: fadeIn 0.22s ease-out forwards;
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar {
+      background: var(--primary); color: #f8fafc;
+      font-size: 12.5px; padding: 7px 0; text-align: center;
+    }
+
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 70px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; text-align: left; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+      color: #fff; display: grid; place-items: center;
+      font-weight: 800; font-size: 18px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+    .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+
+    .nav-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .lang-select {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; font-size: 13px;
+      font-weight: 600; outline: none;
+    }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 13px; border-radius: 10px; font-size: 13.5px;
+      font-weight: 600; border: 1px solid var(--border);
+      background: var(--surface); transition: 0.15s ease;
+    }
+    .btn-ghost:hover { background: var(--surface-2); }
+
+    .btn-cart {
+      position: relative; display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 15px; border-radius: 10px; font-size: 13.5px;
+      font-weight: 700; background: var(--primary); color: #fff;
+      transition: 0.15s ease;
+    }
+    .btn-cart:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+    .badge-count {
+      background: var(--accent); color: #fff; font-size: 11.5px;
+      font-weight: 800; min-width: 20px; height: 20px; border-radius: 999px;
+      display: inline-grid; place-items: center; padding: 0 6px;
+    }
+
+    .hero { padding: 34px 0 22px; }
+    .hero-card {
+      background: linear-gradient(125deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+      color: #fff; border-radius: 22px; padding: 36px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px;
+      align-items: center; box-shadow: var(--shadow-md);
+      position: relative; overflow: hidden;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px;
+      font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.6vw, 40px); line-height: 1.2;
+      font-weight: 800; letter-spacing: -0.025em; margin-bottom: 12px;
+    }
+    .hero p { color: #cbd5e1; font-size: 15px; max-width: 560px; margin-bottom: 22px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-accent {
+      background: #3b82f6; color: #fff; padding: 11px 20px;
+      border-radius: 11px; font-weight: 700; font-size: 14px;
+      transition: 0.15s ease; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-accent:hover { background: #2563eb; }
+
+    .btn-outline-light {
+      border: 1px solid rgba(255, 255, 255, 0.28); color: #fff;
+      padding: 11px 18px; border-radius: 11px; font-weight: 600;
+      font-size: 14px; background: rgba(255, 255, 255, 0.06);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px; padding: 20px; backdrop-filter: blur(8px);
+    }
+    .hero-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero-stat {
+      background: rgba(15, 23, 42, 0.45); border-radius: 12px; padding: 14px;
+    }
+    .hero-stat strong { display: block; font-size: 18px; font-weight: 800; color: #93c5fd; }
+    .hero-stat span { font-size: 12px; color: #cbd5e1; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px; margin: 14px 0 22px;
+    }
+    .categories { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-btn {
+      padding: 8px 15px; border-radius: 999px; font-size: 13px;
+      font-weight: 600; background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); transition: 0.15s ease;
+    }
+    .cat-btn:hover { color: var(--text); border-color: #cbd5e1; }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .search-sort { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-box { position: relative; min-width: 240px; }
+    .search-box input {
+      width: 100%; padding: 9px 14px 9px 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 13.5px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: 14px; pointer-events: none;
+    }
+
+    .sort-select {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 13px; font-weight: 600; outline: none;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px; margin-bottom: 44px;
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; display: flex;
+      flex-direction: column; box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+    .card-media {
+      position: relative; aspect-ratio: 4 / 3; background: var(--surface-2);
+      overflow: hidden; cursor: pointer;
+    }
+    .card-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.04); }
+
+    .card-tag {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(15, 23, 42, 0.82); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; backdrop-filter: blur(4px);
+    }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .card-cat { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .card-title { font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .card-desc {
+      font-size: 13px; color: var(--muted); display: -webkit-box;
+      -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; }
+    .price { font-size: 17px; font-weight: 800; color: var(--text); }
+    .rating { font-size: 12.5px; font-weight: 600; color: var(--warning); }
+
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+    .btn-add {
+      background: var(--primary); color: #fff; padding: 10px 12px;
+      border-radius: 10px; font-size: 13px; font-weight: 700;
+      transition: 0.15s ease;
+    }
+    .btn-add:hover { background: var(--primary-hover); }
+    .btn-view {
+      background: var(--surface-2); color: var(--text); padding: 10px 12px;
+      border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .btn-view:hover { background: #e2e8f0; }
+
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 60px 20px;
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: var(--radius); color: var(--muted);
+    }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(3px); z-index: 60; display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100%; max-width: 430px; background: var(--surface);
+      height: 100%; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg); animation: slideIn 0.2s ease;
+    }
+    @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+    .drawer-head {
+      padding: 18px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-head h2 { font-size: 17px; font-weight: 800; }
+
+    .btn-close {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--surface-2); font-size: 16px; font-weight: 700;
+      display: grid; place-items: center;
+    }
+    .btn-close:hover { background: #e2e8f0; }
+
+    .drawer-body { padding: 18px 20px; flex: 1; overflow-y: auto; }
+    .cart-item {
+      display: grid; grid-template-columns: 64px 1fr auto; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--border); align-items: center;
+    }
+    .cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; background: var(--surface-2); }
+    .cart-item-title { font-size: 14px; font-weight: 700; }
+    .cart-item-price { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+
+    .qty-box {
+      display: inline-flex; align-items: center; border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    .qty-box button { width: 26px; height: 26px; font-weight: 700; background: var(--surface-2); }
+    .qty-box span { padding: 0 10px; font-size: 13px; font-weight: 700; }
+
+    .drawer-foot {
+      padding: 18px 20px; border-top: 1px solid var(--border);
+      background: #fafbfc;
+    }
+
+    .promo-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .promo-row input {
+      flex: 1; padding: 9px 12px; border-radius: 9px;
+      border: 1px solid var(--border); font-size: 13px; background: #fff;
+    }
+    .promo-row button {
+      padding: 9px 14px; border-radius: 9px; background: var(--accent-soft);
+      color: var(--accent); font-weight: 700; font-size: 13px;
+    }
+
+    .summary-line { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; color: var(--muted); }
+    .summary-total {
+      display: flex; justify-content: space-between; font-size: 17px;
+      font-weight: 800; color: var(--text); padding-top: 8px;
+      border-top: 1px dashed var(--border); margin: 8px 0 14px;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px); z-index: 70; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 18px;
+      box-shadow: var(--shadow-lg); padding: 24px;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 { font-size: 19px; font-weight: 800; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-group label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      font-size: 13.5px; outline: none; background: #fff;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+
+    .order-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 12px; background: #fafbfc;
+    }
+    .order-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-bottom: 6px; }
+    .status-pill {
+      background: #dcfce7; color: #166534; font-weight: 700;
+      font-size: 11.5px; padding: 2px 9px; border-radius: 999px;
+    }
+
+    .contact-strip {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-strip h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .contact-strip p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .contact-box {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 14px; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .contact-box-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .contact-box-val { font-size: 13.5px; font-weight: 700; color: var(--text); word-break: break-word; }
+    .btn-copy {
+      padding: 6px 10px; border-radius: 8px; font-size: 12px;
+      font-weight: 700; background: var(--surface); border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .btn-copy:hover { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--primary); color: #fff; padding: 11px 18px;
+      border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+      transition: 0.22s ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 28px 0; color: var(--muted); font-size: 13px;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card { grid-template-columns: 1fr; padding: 24px; }
+    }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white min-h-screen flex flex-col">
+<body>
+  <div class="topbar" id="topbarText"></div>
 
-  <!-- Toast Notification Banner (replaces alert()) -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
-
-  <!-- Top Announcement Strip -->
-  <div class="bg-slate-900 text-slate-100 text-xs sm:text-sm py-2 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-          NEW
-        </span>
-        <span id="announcementText">ໃຊ້ລະຫັດສ່ວນຫຼຸດ <strong class="text-amber-300">SAVE10</strong> ຫຼຸດທັນທີ 10% ທຸກຄຳສັ່ງຊື້ • ສົ່ງຟຣີເມື່ອຊື້ຄົບ 1,500,000 ₭</span>
-      </div>
-      <button
-        type="button"
-        id="openOrdersHistoryBtn"
-        class="text-slate-300 hover:text-white underline underline-offset-2 text-xs font-medium transition cursor-pointer"
-      >
-        <span id="ordersHistoryLabel">ປະຫວັດການສັ່ງຊື້</span> (<span id="ordersCountBadge">0</span>)
+  <header>
+    <div class="container nav-inner">
+      <button class="brand" onclick="resetFilters()" aria-label="VONGVILAY STORE Home">
+        <div class="brand-mark">V</div>
+        <div>
+          <div class="brand-name">VONGVILAY STORE</div>
+          <div class="brand-sub" id="brandSub"></div>
+        </div>
       </button>
-    </div>
-  </div>
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
+      <div class="nav-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language selector">
+          <option value="lo">ພາສາລາວ</option>
+          <option value="th">ไทย</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English</option>
+        </select>
 
-        <!-- Brand Logo -->
-        <a href="#top" id="brandLogoLink" class="flex items-center gap-2.5 shrink-0 group">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-800 flex items-center justify-center text-white font-extrabold text-lg shadow-md group-hover:scale-105 transition">
-            V
-          </div>
-          <div class="leading-tight">
-            <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">
-              VONGVILAY <span class="text-brand-600">STORE</span>
-            </div>
-            <div id="brandTagline" class="text-[11px] text-slate-500 hidden sm:block">
-              ເທັກໂນໂລຊີ • ອຸປະກອນ • ຄຸນນະພາບສູງ
-            </div>
-          </div>
-        </a>
+        <button class="btn-ghost" onclick="openOrdersModal()">
+          <span>🧾</span>
+          <span id="ordersBtnLabel"></span>
+          <span class="badge-count" id="ordersCount">0</span>
+        </button>
 
-        <!-- Desktop Search Bar -->
-        <div class="hidden md:flex flex-1 max-w-xl relative">
-          <input
-            type="text"
-            id="searchInputDesktop"
-            placeholder="ຄົ້ນຫາສິນຄ້າ ເຊັ່ນ: ESP32, Mechanical Keyboard, Charger..."
-            class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-100 border border-transparent focus:border-brand-500 focus:bg-white rounded-xl outline-none transition"
-          />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-          </svg>
-          <button
-            type="button"
-            id="clearSearchDesktop"
-            title="Clear"
-            class="hidden text-slate-400 hover:text-slate-600 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-
-        <!-- Right Controls: Language Switcher & Cart Button -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <!-- Language Switcher -->
-          <div class="relative">
-            <label for="languageSelect" class="sr-only">Language</label>
-            <select
-              id="languageSelect"
-              class="appearance-none bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs sm:text-sm font-medium pl-3 pr-8 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer transition"
-            >
-              <option value="lo">🇱🇦 ພາສາລາວ</option>
-              <option value="th">🇹🇭 ไทย</option>
-              <option value="vi">🇻🇳 Tiếng Việt</option>
-              <option value="en">🇺🇸 English</option>
-            </select>
-            <svg class="w-4 h-4 text-slate-500 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </div>
-
-          <!-- Cart Button -->
-          <button
-            type="button"
-            id="openCartBtn"
-            class="relative inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
-            <span id="cartBtnLabel" class="hidden sm:inline">ກະຕ່າ</span>
-            <span
-              id="cartBadgeCount"
-              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-900"
-            >
-              0
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Search Bar -->
-      <div class="pb-3 md:hidden relative">
-        <input
-          type="text"
-          id="searchInputMobile"
-          placeholder="ຄົ້ນຫາສິນຄ້າ..."
-          class="w-full pl-9 pr-8 py-2 text-sm bg-slate-100 border border-transparent focus:border-brand-500 focus:bg-white rounded-xl outline-none transition"
-        />
-        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-[11px] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-        </svg>
+        <button class="btn-cart" onclick="openCart()">
+          <span>🛒</span>
+          <span id="cartBtnLabel"></span>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main id="top" class="flex-1">
-
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-indigo-950 text-white">
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-500/20 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-indigo-200">
-              <span>⚡</span>
-              <span id="heroBadge">ສິນຄ້າແທ້ ຮັບປະກັນຄຸນນະພາບ • ສົ່ງໄວທົ່ວປະເທດ</span>
-            </div>
-
-            <h1 id="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-              ຍົກລະດັບຊີວິດ ແລະ ວຽກງານດ້ວຍ <span class="text-amber-300">ອຸປະກອນເທັກໂນໂລຊີ</span> ລະດັບໂປຣ
-            </h1>
-
-            <p id="heroSubtitle" class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              ຄົບຈົບບ່ອນດຽວທີ່ VONGVILAY STORE — ບໍ່ວ່າຈະເປັນ ESP32 Smart Hub, Mechanical Keyboard, ຫູຟັງຕັດສຽງລົບກວນ, Smart Watch ຫຼື GaN Charger ຄວາມໄວສູງ.
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-              <a
-                href="#catalogSection"
-                id="heroCtaPrimary"
-                class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition"
-              >
-                <span id="heroCtaLabel">ເລືອກຊື້ສິນຄ້າເລີຍ</span>
-                <span>→</span>
-              </a>
-              <button
-                type="button"
-                id="heroPromoCopyBtn"
-                class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base px-5 py-3.5 rounded-xl transition cursor-pointer"
-              >
-                <span id="promoCodeLabel">ໂຄດສ່ວນຫຼຸດ:</span>
-                <span class="font-mono font-bold text-amber-300">SAVE10</span>
-              </button>
-            </div>
-
-            <!-- Trust Metrics -->
-            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0 text-left">
-              <div>
-                <div class="text-lg sm:text-2xl font-extrabold text-white">100%</div>
-                <div id="trustGuarantee" class="text-xs text-slate-400">ສິນຄ້າຂອງແທ້</div>
-              </div>
-              <div>
-                <div class="text-lg sm:text-2xl font-extrabold text-amber-300">24–48h</div>
-                <div id="trustShipping" class="text-xs text-slate-400">ຈັດສົ່ງວ່ອງໄວ</div>
-              </div>
-              <div>
-                <div class="text-lg sm:text-2xl font-extrabold text-emerald-300">4.9 ★</div>
-                <div id="trustRating" class="text-xs text-slate-400">ຄະແນນລູກຄ້າ</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Featured Spotlight Card -->
-          <div class="lg:col-span-5">
-            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 shadow-2xl">
-              <div class="flex items-center justify-between text-xs text-indigo-200 mb-3">
-                <span id="spotlightTag" class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 font-semibold">ສິນຄ້າແນະນຳປະຈຳອາທິດ</span>
-                <span>🔥 Best Seller</span>
-              </div>
-              <div class="rounded-xl overflow-hidden bg-slate-800 aspect-[16/10] mb-4">
-                <img
-                  src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=900&q=80"
-                  onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=ESP32+Smart+Hub+Kit'"
-                  alt="ESP32 Smart Hub Kit"
-                  class="w-full h-full object-cover"
-                />
-              </div>
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <h3 class="font-bold text-lg text-white">ESP32 Smart Hub Kit Pro</h3>
-                  <p id="spotlightDesc" class="text-xs sm:text-sm text-slate-300 mt-1">ຊຸດຄວບຄຸມອັດສະລິຍະ Wi-Fi + BLE ພ້ອມເຊັນເຊີ ແລະ ບອດຂະຫຍາຍ.</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <div id="spotlightPrice" class="font-extrabold text-lg sm:text-xl text-amber-300">480,000 ₭</div>
-                  <button
-                    type="button"
-                    data-quick-add="esp32-hub"
-                    class="mt-2 inline-flex items-center justify-center bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer"
-                  >
-                    <span class="add-to-cart-text">+ ເພີ່ມລົງກະຕ່າ</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Catalog Section -->
-    <section id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-
-      <!-- Section Heading & Filter/Sort Controls -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
         <div>
-          <h2 id="catalogTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900">ລາຍການສິນຄ້າທັງໝົດ</h2>
-          <p id="catalogSubtitle" class="text-sm text-slate-500 mt-1">ເລືອກໝວດໝູ່ ຄົ້ນຫາ ຫຼື ຈັດລຽງຕາມລາຄາ ແລະ ຄະແນນ</p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <div id="resultCountBadge" class="text-xs sm:text-sm font-medium text-slate-600 bg-white border border-slate-200 px-3.5 py-2 rounded-xl">
-            ພົບ 8 ລາຍການ
-          </div>
-
-          <div class="flex items-center gap-2">
-            <label for="sortSelect" id="sortLabel" class="text-xs sm:text-sm text-slate-600 font-medium">ຈັດລຽງ:</label>
-            <select
-              id="sortSelect"
-              class="bg-white border border-slate-200 hover:border-slate-300 text-slate-800 text-xs sm:text-sm font-medium rounded-xl px-3.5 py-2 outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
-            >
-              <option value="featured">ແນະນຳ</option>
-              <option value="price-asc">ລາຄາ: ຕ່ຳ → ສູງ</option>
-              <option value="price-desc">ລາຄາ: ສູງ → ຕ່ຳ</option>
-              <option value="rating-desc">ຄະແນນສູງສຸດ</option>
-            </select>
+          <div class="hero-pill" id="heroPill"></div>
+          <h1 id="heroTitle"></h1>
+          <p id="heroDesc"></p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn-accent" id="heroShopCta"></a>
+            <button class="btn-outline-light" onclick="applyPromoPreset()" id="heroPromoCta"></button>
           </div>
         </div>
-      </div>
 
-      <!-- Category Filter Pills -->
-      <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6">
-        <!-- Rendered dynamically via JS -->
-      </div>
-
-      <!-- Product Grid -->
-      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-        <!-- Rendered dynamically via JS -->
-      </div>
-
-      <!-- Empty Search / Filter State -->
-      <div id="emptyCatalogState" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center my-8">
-        <div class="text-4xl mb-3">🔍</div>
-        <h3 id="emptyCatalogTitle" class="text-lg font-bold text-slate-900">ບໍ່ພົບສິນຄ້າທີ່ທ່ານຄົ້ນຫາ</h3>
-        <p id="emptyCatalogDesc" class="text-sm text-slate-500 mt-1 mb-5">ລອງປ່ຽນຄຳຄົ້ນຫາ ຫຼື ເລືອກໝວດໝູ່ອື່ນ</p>
-        <button
-          type="button"
-          id="resetFiltersBtn"
-          class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer"
-        >
-          <span id="resetFiltersLabel">ລ້າງຕົວກອງທັງໝົດ</span>
-        </button>
+        <div class="hero-panel">
+          <div class="hero-stat-grid">
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span id="stat1"></span>
+            </div>
+            <div class="hero-stat">
+              <strong>24/7</strong>
+              <span id="stat2"></span>
+            </div>
+            <div class="hero-stat">
+              <strong>SAVE10</strong>
+              <span id="stat3"></span>
+            </div>
+            <div class="hero-stat">
+              <strong>4+</strong>
+              <span id="stat4"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Value Proposition Features -->
-    <section class="bg-white border-t border-slate-200 py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-lg mb-3">🚚</div>
-          <h3 id="feat1Title" class="font-bold text-slate-900">ຈັດສົ່ງທົ່ວປະເທດ</h3>
-          <p id="feat1Desc" class="text-xs sm:text-sm text-slate-600 mt-1">ຮອງຮັບການສົ່ງດ່ວນໃນນະຄອນຫຼວງວຽງຈັນ ແລະ ຕ່າງແຂວງ.</p>
+    <section id="catalog">
+      <div class="toolbar">
+        <div class="categories" id="categoryList"></div>
+
+        <div class="search-sort">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="searchInput" oninput="renderProducts()" />
+          </div>
+          <select id="sortSelect" class="sort-select" onchange="renderProducts()">
+            <option value="featured" id="sortFeatured"></option>
+            <option value="price-asc" id="sortPriceAsc"></option>
+            <option value="price-desc" id="sortPriceDesc"></option>
+            <option value="rating" id="sortRating"></option>
+          </select>
         </div>
-        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-3">🛡️</div>
-          <h3 id="feat2Title" class="font-bold text-slate-900">ຮັບປະກັນສິນຄ້າ</h3>
-          <p id="feat2Desc" class="text-xs sm:text-sm text-slate-600 mt-1">ປ່ຽນເຄື່ອງໃໝ່ພາຍໃນ 7 ມື້ ຖ້າມີບັນຫາຈາກການຜະລິດ.</p>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="contact-strip" id="storeContactSection">
+      <h2 id="contactTitle"></h2>
+      <p id="contactDesc"></p>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <div>
+            <div class="contact-box-label" id="contactOwnerLabel"></div>
+            <div class="contact-box-val">Von Dl (@Von7878)</div>
+          </div>
+          <button class="btn-copy" onclick="copyContactValue('Von Dl (@Von7878)')">Copy</button>
         </div>
-        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-3">💳</div>
-          <h3 id="feat3Title" class="font-bold text-slate-900">ຊຳລະໄດ້ຫຼາຍຊ່ອງທາງ</h3>
-          <p id="feat3Desc" class="text-xs sm:text-sm text-slate-600 mt-1">QR / ໂອນທະນາຄານ, ເກັບເງິນປາຍທາງ (COD) ຫຼື ບັດ.</p>
+        <div class="contact-box">
+          <div>
+            <div class="contact-box-label" id="contactPhoneLabel"></div>
+            <div class="contact-box-val">+84 94 3782971</div>
+          </div>
+          <button class="btn-copy" onclick="copyContactValue('+84 94 3782971')">Copy</button>
         </div>
-        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg mb-3">💬</div>
-          <h3 id="feat4Title" class="font-bold text-slate-900">ໃຫ້ຄຳປຶກສາດ້ານເຕັກນິກ</h3>
-          <p id="feat4Desc" class="text-xs sm:text-sm text-slate-600 mt-1">ທີມງານຊ່ວຍແນະນຳການເລືອກໃຊ້ອຸປະກອນໃຫ້ເໝາະສົມ.</p>
+        <div class="contact-box">
+          <div>
+            <div class="contact-box-label" id="contactEmailLabel"></div>
+            <div class="contact-box-val">Saisathomevongvilay@gmail.com</div>
+          </div>
+          <button class="btn-copy" onclick="copyContactValue('Saisathomevongvilay@gmail.com')">Copy</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-300 py-10 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-      <div>
-        <span class="font-bold text-white">VONGVILAY STORE</span> • <span id="footerCopy">ສະຫງວນລິຂະສິດ © 2026</span>
-      </div>
-      <div id="footerNote" class="text-slate-400">
-        ຂໍ້ມູນກະຕ່າ ແລະ ປະຫວັດຄຳສັ່ງຊື້ຖືກບັນທຶກໄວ້ໃນ Browser (localStorage)
-      </div>
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>VONGVILAY STORE</strong> — Von Dl (@Von7878) • +84 94 3782971 • Saisathomevongvilay@gmail.com</div>
+      <div id="footerNote"></div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- SLIDE-OVER SHOPPING CART DRAWER                                      -->
-  <!-- ===================================================================== -->
-  <div id="cartDrawerBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 hidden transition-opacity"></div>
-  <aside
-    id="cartDrawer"
-    aria-label="Shopping Cart"
-    class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
-  >
-    <!-- Drawer Header -->
-    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <h2 id="cartDrawerTitle" class="text-lg font-extrabold text-slate-900">ກະຕ່າສິນຄ້າ</h2>
-        <span id="cartDrawerItemCount" class="text-xs font-bold bg-brand-100 text-brand-700 px-2.5 py-0.5 rounded-full">0</span>
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="handleBackdropClick(event, 'cartBackdrop', closeCart)">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+      <div class="drawer-head">
+        <h2 id="cartDrawerTitle"></h2>
+        <button class="btn-close" onclick="closeCart()" aria-label="Close cart">✕</button>
       </div>
-      <button
-        type="button"
-        id="closeCartBtn"
-        class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer"
-        aria-label="Close Cart"
-      >
-        ✕
-      </button>
-    </div>
-
-    <!-- Drawer Items List -->
-    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
-      <!-- Rendered dynamically via JS -->
-    </div>
-
-    <!-- Drawer Footer (Discount, Totals, Checkout CTA) -->
-    <div id="cartFooter" class="border-t border-slate-200 p-5 bg-slate-50 space-y-4">
-      <!-- Discount Code Input -->
-      <div>
-        <label for="discountCodeInput" id="discountLabel" class="block text-xs font-semibold text-slate-700 mb-1.5">
-          ລະຫັດສ່ວນຫຼຸດ (ລອງໃຊ້: SAVE10)
-        </label>
-        <div class="flex gap-2">
-          <input
-            type="text"
-            id="discountCodeInput"
-            placeholder="SAVE10"
-            class="flex-1 uppercase text-sm bg-white border border-slate-300 focus:border-brand-500 rounded-xl px-3.5 py-2 outline-none"
-          />
-          <button
-            type="button"
-            id="applyDiscountBtn"
-            class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer"
-          >
-            <span id="applyDiscountLabel">ນຳໃຊ້</span>
-          </button>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-foot">
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="SAVE10" />
+          <button type="button" onclick="applyPromoCode()" id="applyPromoBtn"></button>
         </div>
-        <p id="discountStatusMsg" class="text-xs mt-1.5 hidden"></p>
+        <div class="summary-line">
+          <span id="subtotalLabel"></span>
+          <strong id="subtotalVal"></strong>
+        </div>
+        <div class="summary-line">
+          <span id="discountLabel"></span>
+          <strong id="discountVal" style="color: var(--success);"></strong>
+        </div>
+        <div class="summary-line">
+          <span id="shippingLabel"></span>
+          <strong id="shippingVal"></strong>
+        </div>
+        <div class="summary-total">
+          <span id="totalLabel"></span>
+          <span id="totalVal"></span>
+        </div>
+        <button class="btn-add" style="width: 100%; padding: 12px;" onclick="openCheckoutModal()" id="checkoutBtn"></button>
       </div>
-
-      <!-- Summary Breakdown -->
-      <div class="space-y-1.5 text-sm">
-        <div class="flex justify-between text-slate-600">
-          <span id="subtotalLabel">ລວມຄ່າສິນຄ້າ</span>
-          <span id="cartSubtotal" class="font-semibold text-slate-900">0 ₭</span>
-        </div>
-        <div id="discountRow" class="flex justify-between text-emerald-700 hidden">
-          <span id="discountRowLabel">ສ່ວນຫຼຸດ (10%)</span>
-          <span id="cartDiscountAmount" class="font-semibold">-0 ₭</span>
-        </div>
-        <div class="flex justify-between text-slate-600">
-          <span id="taxLabel">ອາກອນມູນຄ່າເພີ່ມ (VAT 7%)</span>
-          <span id="cartTaxAmount" class="font-medium text-slate-800">0 ₭</span>
-        </div>
-        <div class="flex justify-between text-slate-600">
-          <span id="shippingLabel">ຄ່າຈັດສົ່ງ</span>
-          <span id="cartShippingAmount" class="font-medium text-slate-800">0 ₭</span>
-        </div>
-        <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
-          <span id="grandTotalLabel">ຍອດຊຳລະທັງໝົດ</span>
-          <span id="cartGrandTotal" class="text-brand-700 text-lg">0 ₭</span>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        id="proceedCheckoutBtn"
-        disabled
-        class="w-full bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base py-3.5 rounded-xl shadow-md transition cursor-pointer"
-      >
-        <span id="proceedCheckoutLabel">ດຳເນີນການສັ່ງຊື້</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- ===================================================================== -->
-  <!-- PRODUCT QUICK-VIEW MODAL                                              -->
-  <!-- ===================================================================== -->
-  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in max-h-[90vh] flex flex-col">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
-        <span id="qvCategoryBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700"></span>
-        <button
-          type="button"
-          id="closeQuickViewBtn"
-          class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
-        >
-          ✕
-        </button>
-      </div>
-      <div class="overflow-y-auto p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div class="rounded-xl overflow-hidden bg-slate-100 aspect-square">
-          <img id="qvImage" src="" alt="" class="w-full h-full object-cover" />
-        </div>
-        <div class="flex flex-col justify-between space-y-4">
-          <div>
-            <div class="flex items-center gap-2 text-sm text-amber-500 font-semibold mb-1">
-              <span>★</span>
-              <span id="qvRating">4.9</span>
-              <span id="qvReviews" class="text-slate-400 font-normal text-xs"></span>
-            </div>
-            <h3 id="qvTitle" class="text-xl font-extrabold text-slate-900"></h3>
-            <div id="qvPrice" class="text-2xl font-extrabold text-brand-700 mt-2"></div>
-            <p id="qvDesc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
-            <ul id="qvSpecs" class="mt-4 space-y-1.5 text-xs text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-100"></ul>
-          </div>
-          <button
-            type="button"
-            id="qvAddToCartBtn"
-            class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl shadow transition cursor-pointer"
-          >
-            <span id="qvAddLabel">+ ເພີ່ມລົງກະຕ່າ</span>
-          </button>
-        </div>
-      </div>
-    </div>
+    </aside>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- CHECKOUT & ORDER CONFIRMATION RECEIPT MODAL                           -->
-  <!-- ===================================================================== -->
-  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl animate-fade-in max-h-[92vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-        <h2 id="checkoutModalTitle" class="text-lg font-extrabold text-slate-900">ຢືນຢັນຂໍ້ມູນການສັ່ງຊື້</h2>
-        <button
-          type="button"
-          id="closeCheckoutBtn"
-          class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
-        >
-          ✕
-        </button>
+  <div class="modal-backdrop" id="productModalBackdrop" onclick="handleBackdropClick(event, 'productModalBackdrop', closeProductModal)">
+    <div class="modal" role="dialog" aria-modal="true" id="productModalContent"></div>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModalBackdrop" onclick="handleBackdropClick(event, 'checkoutModalBackdrop', closeCheckoutModal)">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="checkoutTitle"></h3>
+        <button class="btn-close" onclick="closeCheckoutModal()">✕</button>
       </div>
-
-      <!-- Checkout Form View -->
-      <form id="checkoutForm" class="overflow-y-auto p-6 space-y-4">
-        <div>
-          <label for="customerName" id="labelCustomerName" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-            ຊື່ ແລະ ນາມສະກຸນ *
-          </label>
-          <input
-            type="text"
-            id="customerName"
-            required
-            placeholder="ສົມໃຈ ວົງວິໄລ"
-            class="w-full border border-slate-300 focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm outline-none"
-          />
-        </div>
-
-        <div>
-          <label for="customerPhone" id="labelCustomerPhone" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-            ເບີໂທລະສັບ / WhatsApp *
-          </label>
-          <input
-            type="tel"
-            id="customerPhone"
-            required
-            placeholder="020 5555 8899"
-            class="w-full border border-slate-300 focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm outline-none"
-          />
-        </div>
-
-        <div>
-          <label for="customerAddress" id="labelCustomerAddress" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-            ທີ່ຢູ່ຈັດສົ່ງ *
-          </label>
-          <textarea
-            id="customerAddress"
-            rows="2"
-            required
-            placeholder="ບ້ານ ສີສະຫວາດ, ເມືອງ ຈັນທະບູລີ, ນະຄອນຫຼວງວຽງຈັນ"
-            class="w-full border border-slate-300 focus:border-brand-500 rounded-xl px-3.5 py-2.5 text-sm outline-none"
-          ></textarea>
-        </div>
-
-        <div>
-          <span id="labelPaymentMethod" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-2">
-            ວິທີຊຳລະເງິນ *
-          </span>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50">
-              <input type="radio" name="paymentMethod" value="QR / Bank Transfer" checked class="accent-brand-600" />
-              <span id="payQrLabel" class="text-xs font-semibold text-slate-800">QR / ໂອນທະນາຄານ</span>
-            </label>
-            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50">
-              <input type="radio" name="paymentMethod" value="Cash on Delivery" class="accent-brand-600" />
-              <span id="payCodLabel" class="text-xs font-semibold text-slate-800">ເກັບເງິນປາຍທາງ</span>
-            </label>
-            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50">
-              <input type="radio" name="paymentMethod" value="Card" class="accent-brand-600" />
-              <span id="payCardLabel" class="text-xs font-semibold text-slate-800">ບັດເຄຣດິດ / ເດບິດ</span>
-            </label>
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName" id="lblName"></label>
+            <input type="text" id="custName" required />
+          </div>
+          <div class="form-group">
+            <label for="custPhone" id="lblPhone"></label>
+            <input type="tel" id="custPhone" required />
           </div>
         </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between text-sm">
-          <span id="checkoutTotalLabel" class="font-semibold text-slate-700">ຍອດຊຳລະທັງໝົດ:</span>
-          <span id="checkoutModalTotal" class="font-extrabold text-lg text-brand-700">0 ₭</span>
+        <div class="form-group">
+          <label for="custAddress" id="lblAddress"></label>
+          <textarea id="custAddress" rows="2" required></textarea>
         </div>
-
-        <button
-          type="submit"
-          id="submitOrderBtn"
-          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition cursor-pointer"
-        >
-          <span id="submitOrderLabel">ຢືນຢັນຄຳສັ່ງຊື້</span>
-        </button>
+        <div class="form-group">
+          <label for="custPayment" id="lblPayment"></label>
+          <select id="custPayment">
+            <option value="COD" id="payCod"></option>
+            <option value="BANK" id="payBank"></option>
+            <option value="WALLET" id="payWallet"></option>
+          </select>
+        </div>
+        <div class="summary-total">
+          <span id="checkoutTotalLabel"></span>
+          <span id="checkoutTotalVal"></span>
+        </div>
+        <button type="submit" class="btn-accent" style="width: 100%; justify-content: center; padding: 12px;" id="confirmOrderBtn"></button>
       </form>
-
-      <!-- Receipt Confirmation View (hidden until order placed) -->
-      <div id="orderReceiptView" class="hidden overflow-y-auto p-6 space-y-5">
-        <div class="text-center">
-          <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold mx-auto mb-3">
-            ✓
-          </div>
-          <h3 id="receiptSuccessTitle" class="text-xl font-extrabold text-slate-900">ສັ່ງຊື້ສິນຄ້າສຳເລັດແລ້ວ!</h3>
-          <p id="receiptSuccessSub" class="text-xs sm:text-sm text-slate-500 mt-1">ຂອບໃຈທີ່ໃຊ້ບໍລິການ VONGVILAY STORE</p>
-        </div>
-
-        <div id="receiptDetailsCard" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm space-y-2">
-          <!-- Populated dynamically -->
-        </div>
-
-        <button
-          type="button"
-          id="closeReceiptDoneBtn"
-          class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl transition cursor-pointer"
-        >
-          <span id="doneReceiptLabel">ກັບໄປໜ້າຮ້ານຄ້າ</span>
-        </button>
-      </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- ORDERS HISTORY MODAL                                                  -->
-  <!-- ===================================================================== -->
-  <div id="ordersHistoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in max-h-[85vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-        <h2 id="ordersModalTitle" class="text-lg font-extrabold text-slate-900">ປະຫວັດການສັ່ງຊື້ຂອງທ່ານ</h2>
-        <button
-          type="button"
-          id="closeOrdersHistoryBtn"
-          class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
-        >
-          ✕
-        </button>
+  <div class="modal-backdrop" id="ordersModalBackdrop" onclick="handleBackdropClick(event, 'ordersModalBackdrop', closeOrdersModal)">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="ordersModalTitle"></h3>
+        <button class="btn-close" onclick="closeOrdersModal()">✕</button>
       </div>
-      <div id="ordersHistoryList" class="p-6 overflow-y-auto space-y-4">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="ordersListContainer"></div>
     </div>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    /**
-     * VONGVILAY STORE — Complete E-Commerce Application Logic
-     * Supports:
-     *  - Multi-language UI (Lao 'lo', Thai 'th', Vietnamese 'vi', English 'en')
-     *  - Category filtering, live search, and sorting
-     *  - Product Quick-View modal
-     *  - Slide-over Shopping Cart drawer with quantity controls, discount code (SAVE10), VAT, and shipping
-     *  - Checkout form + instant receipt + localStorage persistence for cart and orders
-     */
+    const GAS_ORDER_WEBHOOK_URL =
+      'https://script.google.com/macros/s/AKfycbyM-7EnVvsVj6tBpo4Kcc__bZ7kLlVfEKKov7lW4gzWl6fXcFxzoqwpFZ3OT47cjSrQ/exec';
 
-    const STORAGE_KEYS = {
-      CART: 'vongvilay_store_cart_v1',
-      ORDERS: 'vongvilay_store_orders_v1',
-      LANG: 'vongvilay_store_lang_v1',
-      DISCOUNT: 'vongvilay_store_discount_v1'
+    const STORE_CONTACT = {
+      ownerName: 'Von Dl',
+      handle: '@Von7878',
+      phone: '+84 94 3782971',
+      email: 'Saisathomevongvilay@gmail.com'
     };
 
-    const DISCOUNT_CODES = {
-      SAVE10: 0.10 // 10% discount
-    };
-
-    const TAX_RATE = 0.07; // 7% VAT
-    const FREE_SHIPPING_THRESHOLD = 1500000; // 1,500,000 LAK
-    const STANDARD_SHIPPING_FEE = 35000; // 35,000 LAK
-
-    // Product Catalog (prices in LAK baseline; formatted dynamically per language/currency display)
     const PRODUCTS = [
       {
-        id: 'esp32-hub',
-        category: 'smart-home',
-        priceLAK: 480000,
+        id: 'p-101',
+        category: 'electronics',
+        price: 420000,
         rating: 4.9,
-        reviews: 128,
-        featuredRank: 1,
-        image: 'https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=800&q=80',
-        name: {
-          lo: 'ESP32 Smart Hub Kit Pro',
-          th: 'ESP32 Smart Hub Kit Pro',
-          vi: 'Bộ ESP32 Smart Hub Kit Pro',
-          en: 'ESP32 Smart Hub Kit Pro'
-        },
-        shortDesc: {
-          lo: 'ບອດຄວບຄຸມ Wi-Fi + Bluetooth 5.0 ພ້ອມເຊັນເຊີອຸນຫະພູມ/ຄວາມຊຸ່ມ ແລະ ສາຍ USB-C.',
-          th: 'บอร์ดควบคุม Wi-Fi + Bluetooth 5.0 พร้อมเซ็นเซอร์อุณหภูมิ/ความชื้น และสาย USB-C',
-          vi: 'Bo điều khiển Wi-Fi + Bluetooth 5.0 kèm cảm biến nhiệt độ/độ ẩm và cáp USB-C.',
-          en: 'Dual-mode Wi-Fi + BLE 5.0 smart controller with temp/humidity sensor & USB-C.'
-        },
-        specs: {
-          lo: ['• ຊິບ Dual-Core 240MHz Wi-Fi & BLE', '• ຮອງຮັບ Home Assistant & MQTT', '• ພ້ອມ Breadboard ແລະ ສາຍ Jumper'],
-          th: ['• ชิป Dual-Core 240MHz Wi-Fi & BLE', '• รองรับ Home Assistant และ MQTT', '• แถม Breadboard และสายจัมเปอร์'],
-          vi: ['• Chip Dual-Core 240MHz Wi-Fi & BLE', '• Hỗ trợ Home Assistant & MQTT', '• Kèm Breadboard và dây cắm'],
-          en: ['• Dual-Core 240MHz Wi-Fi & BLE', '• Home Assistant & MQTT ready', '• Includes breadboard & jumper kit']
+        badge: 'NEW',
+        img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+        i18n: {
+          lo: { name: 'ຫູຟັງໄຮ້ສາຍ Studio Pro', desc: 'ສຽງຄົມຊັດ ຕັດສຽງລົບກວນ ໃຊ້ງານໄດ້ດົນເຖິງ 36 ຊົ່ວໂມງ.' },
+          th: { name: 'หูฟังไร้สาย Studio Pro', desc: 'เสียงคมชัด ตัดเสียงรบกวน ใช้งานได้นานสูงสุด 36 ชั่วโมง.' },
+          vi: { name: 'Tai nghe không dây Studio Pro', desc: 'Âm thanh chi tiết, chống ồn chủ động, pin dùng tới 36 giờ.' },
+          en: { name: 'Studio Pro Wireless Headphones', desc: 'Crisp studio acoustics, active noise reduction, and 36-hour battery life.' }
         }
       },
       {
-        id: 'mech-keyboard-75',
-        category: 'peripherals',
-        priceLAK: 890000,
-        rating: 4.9,
-        reviews: 214,
-        featuredRank: 2,
-        image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80',
-        name: {
-          lo: 'Mechanical Keyboard 75% Gasket',
-          th: 'Mechanical Keyboard 75% Gasket',
-          vi: 'Bàn phím cơ 75% Gasket',
-          en: 'Mechanical Keyboard 75% Gasket'
-        },
-        shortDesc: {
-          lo: 'ຄີບອດກົນຈັກ Gasket Mount ສຽງນຸ່ມ ຮອງຮັບ Hot-Swap 3-pin/5-pin ແລະ ໄຟ RGB.',
-          th: 'คีย์บอร์ดแมคคานิคอล Gasket Mount เสียงนุ่ม รองรับ Hot-Swap และไฟ RGB',
-          vi: 'Bàn phím cơ Gasket Mount êm ái, hỗ trợ Hot-Swap 3/5-pin và đèn nền RGB.',
-          en: 'Gasket-mounted 75% mechanical keyboard with hot-swap sockets & per-key RGB.'
-        },
-        specs: {
-          lo: ['• ເຊື່ອມຕໍ່ 3 ໂໝດ: Wired / 2.4GHz / BT', '• ແບັດເຕີຣີ 4000mAh ໃຊ້ໄດ້ດົນ', '• Keycap PBT Double-Shot ທົນທານ'],
-          th: ['• เชื่อมต่อ 3 โหมด: Wired / 2.4GHz / BT', '• แบตเตอรี่ 4000mAh ใช้งานยาวนาน', '• คีย์แคป PBT Double-Shot ทนทาน'],
-          vi: ['• Kết nối 3 chế độ: Dây / 2.4GHz / BT', '• Pin 4000mAh dùng bền bỉ', '• Keycap PBT Double-Shot sắc nét'],
-          en: ['• Tri-mode: USB-C / 2.4GHz / Bluetooth', '• 4000mAh rechargeable battery', '• Crisp PBT double-shot keycaps']
-        }
-      },
-      {
-        id: 'anc-headphones',
-        category: 'audio',
-        priceLAK: 1150000,
+        id: 'p-102',
+        category: 'electronics',
+        price: 295000,
         rating: 4.8,
-        reviews: 176,
-        featuredRank: 3,
-        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
-        name: {
-          lo: 'Studio ANC Wireless Headphones',
-          th: 'Studio ANC Wireless Headphones',
-          vi: 'Tai nghe không dây chống ồn ANC',
-          en: 'Studio ANC Wireless Headphones'
-        },
-        shortDesc: {
-          lo: 'ຫູຟັງໄຮ້ສາຍຕັດສຽງລົບກວນແບບ Active ສຽງເບສແໜ້ນ ໃສ່ສະບາຍຕະຫຼອດມື້.',
-          th: 'หูฟังไร้สายตัดเสียงรบกวนแบบแอคทีฟ เสียงชัดใส สวมใส่สบายตลอดวัน',
-          vi: 'Tai nghe không dây chống ồn chủ động ANC, âm thanh chi tiết, đeo êm ái.',
-          en: 'Over-ear wireless headphones with hybrid ANC, rich soundstage & plush cushions.'
-        },
-        specs: {
-          lo: ['• ຕັດສຽງລົບກວນສູງສຸດ -42dB', '• ໃຊ້ງານໄດ້ເຖິງ 45 ຊົ່ວໂມງ', '• ຮອງຮັບ Multipoint 2 ອຸປະກອນ'],
-          th: ['• ตัดเสียงรบกวนสูงสุด -42dB', '• ใช้งานได้นานสูงสุด 45 ชั่วโมง', '• เชื่อมต่อพร้อมกันได้ 2 อุปกรณ์'],
-          vi: ['• Chống ồn chủ động lên tới -42dB', '• Thời lượng pin tới 45 giờ', '• Kết nối đa điểm 2 thiết bị'],
-          en: ['• Up to -42dB hybrid noise cancellation', '• Up to 45 hours battery life', '• Dual-device multipoint pairing']
+        badge: 'HOT',
+        img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+        i18n: {
+          lo: { name: 'ໂມງອັດສະລິຍະ Chrono Fit', desc: 'ຕິດຕາມສຸຂະພາບ ກັນນ້ຳ IP68 ໜ້າຈໍ AMOLED ສະຫວ່າງຊັດເຈນ.' },
+          th: { name: 'สมาร์ตวอทช์ Chrono Fit', desc: 'ติดตามสุขภาพ กันน้ำ IP68 หน้าจอ AMOLED คมชัด.' },
+          vi: { name: 'Đồng hồ thông minh Chrono Fit', desc: 'Theo dõi sức khỏe, kháng nước IP68, màn hình AMOLED sắc nét.' },
+          en: { name: 'Chrono Fit Smart Watch', desc: 'Health tracking, IP68 water resistance, and bright AMOLED display.' }
         }
       },
       {
-        id: 'gan-charger-100w',
+        id: 'p-103',
         category: 'accessories',
-        priceLAK: 420000,
+        price: 145000,
+        rating: 4.7,
+        badge: '',
+        img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+        i18n: {
+          lo: { name: 'ກະເປົາເປ້ Nomad 24L', desc: 'ຜ້າກັນລະອອງນ້ຳ ມີຊ່ອງໃສ່ໂນດບຸກ 16 ນິ້ວ ເໝາະກັບການເດີນທາງ.' },
+          th: { name: 'กระเป๋าเป้ Nomad 24L', desc: 'ผ้ากันละอองน้ำ มีช่องใส่โน้ตบุ๊ก 16 นิ้ว เหมาะกับการเดินทาง.' },
+          vi: { name: 'Balo Nomad 24L', desc: 'Vải chống thấm nhẹ, ngăn laptop 16 inch, gọn nhẹ cho di chuyển.' },
+          en: { name: 'Nomad 24L Everyday Backpack', desc: 'Water-resistant weave with a padded 16-inch laptop compartment.' }
+        }
+      },
+      {
+        id: 'p-104',
+        category: 'home',
+        price: 185000,
         rating: 4.9,
-        reviews: 302,
-        featuredRank: 4,
-        image: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80',
-        name: {
-          lo: 'USB-C GaN 100W 4-Port Charger',
-          th: 'USB-C GaN 100W 4-Port Charger',
-          vi: 'Sạc nhanh GaN 100W 4 cổng USB-C',
-          en: 'USB-C GaN 100W 4-Port Charger'
-        },
-        shortDesc: {
-          lo: 'ຫົວສາກ GaN ຂະໜາດກະທັດລັດ ຈ່າຍໄຟສູງສຸດ 100W ສາກ Laptop, Tablet ແລະ ມືຖືພ້ອມກັນ.',
-          th: 'หัวชาร์จ GaN ขนาดกะทัดรัด จ่ายไฟสูงสุด 100W ชาร์จโน้ตบุ๊ก แท็บเล็ต และมือถือพร้อมกัน',
-          vi: 'Củ sạc GaN nhỏ gọn công suất 100W, sạc nhanh laptop, máy tính bảng và điện thoại.',
-          en: 'Compact 100W GaN wall charger delivering fast PD power to laptops, tablets & phones.'
-        },
-        specs: {
-          lo: ['• 3x USB-C PD 100W + 1x USB-A', '• ເທັກໂນໂລຊີ GaN ລະບາຍຄວາມຮ້ອນດີ', '• ລະບົບປ້ອງກັນໄຟລັດວົງຈອນ'],
-          th: ['• 3x USB-C PD 100W + 1x USB-A', '• เทคโนโลยี GaN ระบายความร้อนดีเยี่ยม', '• ระบบป้องกันไฟเกินและลัดวงจร'],
-          vi: ['• 3 cổng USB-C PD 100W + 1 cổng USB-A', '• Công nghệ GaN mát mẻ, gọn nhẹ', '• Bảo vệ quá dòng, quá nhiệt'],
-          en: ['• 3x USB-C PD (up to 100W) + 1x USB-A', '• Cool-running GaN efficiency', '• Multi-layer surge & thermal protection']
+        badge: 'TOP',
+        img: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+        i18n: {
+          lo: { name: 'ໂຄມໄຟຕັ້ງໂຕະ Minimal Glow', desc: 'ປັບລະດັບແສງໄດ້ 3 ໂທນ ຖະໜອມສາຍຕາສຳລັບໂຕະເຮັດວຽກ.' },
+          th: { name: 'โคมไฟตั้งโต๊ะ Minimal Glow', desc: 'ปรับระดับแสงได้ 3 โทน ถนอมสายตาสำหรับโต๊ะทำงาน.' },
+          vi: { name: 'Đèn bàn Minimal Glow', desc: 'Tùy chỉnh 3 mức ánh sáng dịu mắt cho bàn làm việc và học tập.' },
+          en: { name: 'Minimal Glow Desk Lamp', desc: 'Three stepless color temperatures engineered for eye-friendly workspaces.' }
         }
       },
       {
-        id: 'smart-watch-pro',
-        category: 'smart-home',
-        priceLAK: 760000,
-        rating: 4.7,
-        reviews: 95,
-        featuredRank: 5,
-        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
-        name: {
-          lo: 'AMOLED Fitness Smart Watch',
-          th: 'AMOLED Fitness Smart Watch',
-          vi: 'Đồng hồ thông minh màn hình AMOLED',
-          en: 'AMOLED Fitness Smart Watch'
-        },
-        shortDesc: {
-          lo: 'ໂມງອັດສະລິຍະຈໍ AMOLED ຄົມຊັດ ຕິດຕາມການອອກກຳລັງກາຍ, ຊີບຈະອນ ແລະ ການນອນ.',
-          th: 'สมาร์ทวอทช์จอ AMOLED คมชัด ติดตามการออกกำลังกาย หัวใจ และการนอนหลับ',
-          vi: 'Đồng hồ thông minh AMOLED sắc nét, theo dõi sức khỏe, nhịp tim và giấc ngủ.',
-          en: 'Crisp AMOLED smart watch with health tracking, 100+ sport modes & GPS support.'
-        },
-        specs: {
-          lo: ['• ໜ້າຈໍ 1.43" AMOLED 60Hz', '• ກັນນ້ຳລະດັບ 5ATM', '• ແບັດເຕີຣີໃຊ້ໄດ້ເຖິງ 10 ມື້'],
-          th: ['• หน้าจอ 1.43" AMOLED 60Hz', '• กันน้ำระดับ 5ATM', '• แบตเตอรี่ใช้งานได้สูงสุด 10 วัน'],
-          vi: ['• Màn hình 1.43" AMOLED 60Hz', '• Chống nước chuẩn 5ATM', '• Pin dùng tới 10 ngày'],
-          en: ['• 1.43" AMOLED display', '• 5ATM water resistance', '• Up to 10 days battery life']
+        id: 'p-105',
+        category: 'accessories',
+        price: 110000,
+        rating: 4.6,
+        badge: '',
+        img: 'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=800&q=80',
+        i18n: {
+          lo: { name: 'ແວ່ນກັນແດດ Horizon UV400', desc: 'ເລນປ້ອງກັນແສງ UV400 ນ້ຳໜັກເບົາ ໃສ່ສະບາຍຕະຫຼອດມື້.' },
+          th: { name: 'แว่นกันแดด Horizon UV400', desc: 'เลนส์ป้องกันแสง UV400 น้ำหนักเบา สวมใส่สบายตลอดวัน.' },
+          vi: { name: 'Kính mát Horizon UV400', desc: 'Tròng chống tia UV400, khung nhẹ êm ái khi đeo cả ngày.' },
+          en: { name: 'Horizon UV400 Sunglasses', desc: 'UV400 protective lenses in a lightweight frame for all-day comfort.' }
         }
       },
       {
-        id: 'portable-monitor-15',
-        category: 'peripherals',
-        priceLAK: 1690000,
+        id: 'p-106',
+        category: 'home',
+        price: 95000,
         rating: 4.8,
-        reviews: 64,
-        featuredRank: 6,
-        image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80',
-        name: {
-          lo: '15.6" FHD Portable USB-C Monitor',
-          th: '15.6" FHD Portable USB-C Monitor',
-          vi: 'Màn hình di động 15.6" FHD USB-C',
-          en: '15.6" FHD Portable USB-C Monitor'
-        },
-        shortDesc: {
-          lo: 'ຈໍພາບພົກພາ Full HD IPS ບາງເບົາ ເຊື່ອມຕໍ່ສາຍ USB-C ເສັ້ນດຽວທັງພາບ ແລະ ໄຟ.',
-          th: 'จอมอนิเตอร์พกพา Full HD IPS บางเบา ต่อสาย USB-C เส้นเดียวได้ทั้งภาพและไฟ',
-          vi: 'Màn hình di động 15.6" Full HD IPS mỏng nhẹ, kết nối 1 cáp USB-C tiện lợi.',
-          en: 'Slim 15.6" Full HD IPS portable display with single-cable USB-C power & video.'
-        },
-        specs: {
-          lo: ['• ຄວາມລະອຽດ 1920x1080 IPS 100% sRGB', '• ພອດ 2x USB-C + Mini HDMI', '• ມາພ້ອມ Smart Cover ຕັ້ງໂຕະໄດ້'],
-          th: ['• ความละเอียด 1920x1080 IPS 100% sRGB', '• พอร์ต 2x USB-C + Mini HDMI', '• แถม Smart Cover ตั้งโต๊ะได้'],
-          vi: ['• Độ phân giải 1920x1080 IPS 100% sRGB', '• 2 cổng USB-C + Mini HDMI', '• Kèm bao da dựng chân đế'],
-          en: ['• 1920x1080 IPS panel, 100% sRGB', '• 2x USB-C + Mini HDMI ports', '• Magnetic folding stand cover included']
-        }
-      },
-      {
-        id: 'desk-lamp-led',
-        category: 'everyday',
-        priceLAK: 310000,
-        rating: 4.7,
-        reviews: 141,
-        featuredRank: 7,
-        image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
-        name: {
-          lo: 'Smart Eye-Care LED Desk Lamp',
-          th: 'Smart Eye-Care LED Desk Lamp',
-          vi: 'Đèn bàn LED bảo vệ mắt thông minh',
-          en: 'Smart Eye-Care LED Desk Lamp'
-        },
-        shortDesc: {
-          lo: 'ໂຄມໄຟຕັ້ງໂຕະ LED ຖະໜອມສາຍຕາ ປັບຄວາມສະຫວ່າງ ແລະ ອຸນຫະພູມສີໄດ້ລະອຽດ.',
-          th: 'โคมไฟตั้งโต๊ะ LED ถนอมสายตา ปรับความสว่างและอุณหภูมิสีได้ละเอียด',
-          vi: 'Đèn bàn LED chống mỏi mắt, tùy chỉnh độ sáng và nhiệt độ màu linh hoạt.',
-          en: 'Flicker-free LED desk lamp with stepless dimming & warm-to-cool color tuning.'
-        },
-        specs: {
-          lo: ['• ຄ່າສີ Ra95 ໃກ້ຄຽງແສງທຳມະຊາດ', '• ປັບໄດ້ 3000K – 6000K', '• ປຸ່ມສຳຜັດ + ຈັບເວລາປິດອັດຕະໂນມັດ'],
-          th: ['• ค่าสี Ra95 ใกล้เคียงแสงธรรมชาติ', '• ปรับได้ 3000K – 6000K', '• ปุ่มสัมผัส + ตั้งเวลาปิดอัตโนมัติ'],
-          vi: ['• Chỉ số hoàn màu Ra95 trung thực', '• Điều chỉnh 3000K – 6000K', '• Điều khiển cảm ứng & hẹn giờ tắt'],
-          en: ['• High CRI Ra95 natural light quality', '• 3000K–6000K adjustable warmth', '• Touch slider & auto-timer']
-        }
-      },
-      {
-        id: 'insulated-bottle-1l',
-        category: 'everyday',
-        priceLAK: 245000,
-        rating: 4.8,
-        reviews: 189,
-        featuredRank: 8,
-        image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80',
-        name: {
-          lo: 'Stainless Vacuum Flask 1000ml',
-          th: 'Stainless Vacuum Flask 1000ml',
-          vi: 'Bình giữ nhiệt inox 1000ml',
-          en: 'Stainless Vacuum Flask 1000ml'
-        },
-        shortDesc: {
-          lo: 'ກະຕຸກນ້ຳເກັບຄວາມເຢັນ-ຮ້ອນ ສະແຕນເລດ 304 ສອງຊັ້ນ ຮັກສາອຸນຫະພູມໄດ້ດົນ.',
-          th: 'กระติกน้ำเก็บความเย็น-ร้อน สแตนเลส 304 สองชั้น เก็บอุณหภูมิได้ยาวนาน',
-          vi: 'Bình giữ nhiệt inox 304 hai lớp 1000ml, giữ nóng lạnh hiệu quả.',
-          en: 'Double-wall 304 stainless steel 1L insulated bottle for all-day cold or hot drinks.'
-        },
-        specs: {
-          lo: ['• ສະແຕນເລດ 304 ປອດໄພ Food Grade', '• ເກັບຄວາມເຢັນໄດ້ 24h / ຄວາມຮ້ອນ 12h', '• ຝາກັນນ້ຳຮົ່ວ 100% ພົກພາສະດວກ'],
-          th: ['• สแตนเลส 304 ปลอดภัย Food Grade', '• เก็บเย็นได้ 24 ชม. / เก็บร้อน 12 ชม.', '• ฝาปิดกันน้ำรั่วซึม 100%'],
-          vi: ['• Inox 304 an toàn thực phẩm', '• Giữ lạnh 24h / giữ nóng 12h', '• Nắp chống rò rỉ nước tuyệt đối'],
-          en: ['• Food-grade 304 stainless steel', '• 24h cold / 12h hot insulation', '• Leak-proof carry loop lid']
+        badge: 'SALE',
+        img: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80',
+        i18n: {
+          lo: { name: 'ກະຕິກນ້ຳເກັບອຸນຫະພູມ Thermo 750ml', desc: 'ເກັບຄວາມເຢັນ/ຄວາມຮ້ອນໄດ້ດົນ ສະແຕນເລດ 304 ບໍ່ເປັນສະໜິມ.' },
+          th: { name: 'กระติกน้ำเก็บอุณหภูมิ Thermo 750ml', desc: 'เก็บความเย็น/ความร้อนได้นาน สแตนเลส 304 ไม่เป็นสนิม.' },
+          vi: { name: 'Bình giữ nhiệt Thermo 750ml', desc: 'Giữ nóng lạnh bền bỉ, chất liệu thép không gỉ 304 an toàn.' },
+          en: { name: 'Thermo 750ml Insulated Bottle', desc: 'Long-lasting thermal retention crafted from food-grade 304 stainless steel.' }
         }
       }
     ];
 
-    // Translations dictionary for Lao ('lo'), Thai ('th'), Vietnamese ('vi'), and English ('en')
-    const I18N = {
+    const UI = {
       lo: {
-        announcement: 'ໃຊ້ລະຫັດສ່ວນຫຼຸດ <strong class="text-amber-300">SAVE10</strong> ຫຼຸດທັນທີ 10% ທຸກຄຳສັ່ງຊື້ • ສົ່ງຟຣີເມື່ອຊື້ຄົບ 1,500,000 ₭',
-        ordersHistory: 'ປະຫວັດການສັ່ງຊື້',
-        brandTagline: 'ເທັກໂນໂລຊີ • ອຸປະກອນ • ຄຸນນະພາບສູງ',
-        searchPlaceholder: 'ຄົ້ນຫາສິນຄ້າ ເຊັ່ນ: ESP32, Mechanical Keyboard, Charger...',
-        mobileSearchPlaceholder: 'ຄົ້ນຫາສິນຄ້າ...',
+        topbar: '✨ ສົ່ງໄວທົ່ວປະເທດ • ໃຊ້ໂຄ້ດ SAVE10 ຫຼຸດທັນທີ 10% • ຕິດຕໍ່ Von Dl (@Von7878)',
+        brandSub: 'ຮ້ານຄ້າອອນລາຍນ໌ຄົບວົງຈອນ',
+        ordersBtn: 'ປະຫວັດບິນ',
         cartBtn: 'ກະຕ່າ',
-        heroBadge: 'ສິນຄ້າແທ້ ຮັບປະກັນຄຸນນະພາບ • ສົ່ງໄວທົ່ວປະເທດ',
-        heroTitle: 'ຍົກລະດັບຊີວິດ ແລະ ວຽກງານດ້ວຍ <span class="text-amber-300">ອຸປະກອນເທັກໂນໂລຊີ</span> ລະດັບໂປຣ',
-        heroSubtitle: 'ຄົບຈົບບ່ອນດຽວທີ່ VONGVILAY STORE — ບໍ່ວ່າຈະເປັນ ESP32 Smart Hub, Mechanical Keyboard, ຫູຟັງຕັດສຽງລົບກວນ, Smart Watch ຫຼື GaN Charger ຄວາມໄວສູງ.',
-        heroCta: 'ເລືອກຊື້ສິນຄ້າເລີຍ',
-        promoCodeLabel: 'ໂຄດສ່ວນຫຼຸດ:',
-        trustGuarantee: 'ສິນຄ້າຂອງແທ້',
-        trustShipping: 'ຈັດສົ່ງວ່ອງໄວ',
-        trustRating: 'ຄະແນນລູກຄ້າ',
-        spotlightTag: 'ສິນຄ້າແນະນຳປະຈຳອາທິດ',
-        spotlightDesc: 'ຊຸດຄວບຄຸມອັດສະລິຍະ Wi-Fi + BLE ພ້ອມເຊັນເຊີ ແລະ ບອດຂະຫຍາຍ.',
-        addToCart: '+ ເພີ່ມລົງກະຕ່າ',
-        quickView: 'ເບິ່ງລາຍລະອຽດ',
-        catalogTitle: 'ລາຍການສິນຄ້າທັງໝົດ',
-        catalogSubtitle: 'ເລືອກໝວດໝູ່ ຄົ້ນຫາ ຫຼື ຈັດລຽງຕາມລາຄາ ແລະ ຄະແນນ',
-        resultsFound: (n) => `ພົບ ${n} ລາຍການ`,
-        sortLabel: 'ຈັດລຽງ:',
+        heroPill: 'ຊຸດສິນຄ້າຄຸນນະພາບຄັດສັນພິເສດ',
+        heroTitle: 'ຊື້ເຄື່ອງອອນລາຍນ໌ງ່າຍ ວ່ອງໄວ ແລະ ໝັ້ນໃຈໄດ້',
+        heroDesc: 'ເລືອກຊົມສິນຄ້າອຸປະກອນເອເລັກໂທຣນິກ, ເຄື່ອງໃຊ້ໃນເຮືອນ ແລະ ອຸປະກອນເສີມ ພ້ອມລະບົບກະຕ່າສິນຄ້າ ແລະ ໃບບິນຢືນຢັນທັນທີ.',
+        heroShopCta: 'ເລືອກຊື້ສິນຄ້າ',
+        heroPromoCta: 'ໃຊ້ໂຄ້ດ SAVE10',
+        stat1: 'ສິນຄ້າຄັດສັນຄຸນນະພາບ',
+        stat2: 'ຮັບສັ່ງຊື້ຕະຫຼອດ 24 ຊົ່ວໂມງ',
+        stat3: 'ສ່ວນຫຼຸດພິເສດ 10%',
+        stat4: 'ຮອງຮັບຫຼາຍພາສາ',
+        cats: { all: 'ທັງໝົດ', electronics: 'ເອເລັກໂທຣນິກ', accessories: 'ອຸປະກອນເສີມ', home: 'ເຄື່ອງໃຊ້ໃນເຮືອນ' },
+        searchPlaceholder: 'ຄົ້ນຫາຊື່ສິນຄ້າ ຫຼື ລາຍລະອຽດ...',
         sortFeatured: 'ແນະນຳ',
-        sortPriceAsc: 'ລາຄາ: ຕ່ຳ → ສູງ',
-        sortPriceDesc: 'ລາຄາ: ສູງ → ຕ່ຳ',
-        sortRatingDesc: 'ຄະແນນສູງສຸດ',
-        categories: {
-          all: 'ທັງໝົດ',
-          'smart-home': 'Smart & IoT',
-          peripherals: 'ຄອມພິວເຕີ & ຄີບອດ',
-          audio: 'ສຽງ & ຫູຟັງ',
-          accessories: 'ສາຍສາກ & ອຸປະກອນເສີມ',
-          everyday: 'ຂອງໃຊ້ປະຈຳວັນ'
-        },
-        emptyTitle: 'ບໍ່ພົບສິນຄ້າທີ່ທ່ານຄົ້ນຫາ',
-        emptyDesc: 'ລອງປ່ຽນຄຳຄົ້ນຫາ ຫຼື ເລືອກໝວດໝູ່ອື່ນ',
-        resetFilters: 'ລ້າງຕົວກອງທັງໝົດ',
-        feat1Title: 'ຈັດສົ່ງທົ່ວປະເທດ',
-        feat1Desc: 'ຮອງຮັບການສົ່ງດ່ວນໃນນະຄອນຫຼວງວຽງຈັນ ແລະ ຕ່າງແຂວງ.',
-        feat2Title: 'ຮັບປະກັນສິນຄ້າ',
-        feat2Desc: 'ປ່ຽນເຄື່ອງໃໝ່ພາຍໃນ 7 ມື້ ຖ້າມີບັນຫາຈາກການຜະລິດ.',
-        feat3Title: 'ຊຳລະໄດ້ຫຼາຍຊ່ອງທາງ',
-        feat3Desc: 'QR / ໂອນທະນາຄານ, ເກັບເງິນປາຍທາງ (COD) ຫຼື ບັດ.',
-        feat4Title: 'ໃຫ້ຄຳປຶກສາດ້ານເຕັກນິກ',
-        feat4Desc: 'ທີມງານຊ່ວຍແນະນຳການເລືອກໃຊ້ອຸປະກອນໃຫ້ເໝາະສົມ.',
-        footerCopy: 'ສະຫງວນລິຂະສິດ © 2026',
-        footerNote: 'ຂໍ້ມູນກະຕ່າ ແລະ ປະຫວັດຄຳສັ່ງຊື້ຖືກບັນທຶກໄວ້ໃນ Browser (localStorage)',
-        cartDrawerTitle: 'ກະຕ່າສິນຄ້າ',
-        cartEmptyTitle: 'ກະຕ່າຂອງທ່ານຍັງວ່າງຢູ່',
-        cartEmptyDesc: 'ເລືອກສິນຄ້າທີ່ມັກເພື່ອເພີ່ມເຂົ້າກະຕ່າ',
-        discountLabel: 'ລະຫັດສ່ວນຫຼຸດ (ລອງໃຊ້: SAVE10)',
-        applyDiscount: 'ນຳໃຊ້',
-        discountApplied: 'ນຳໃຊ້ລະຫັດ SAVE10 ສຳເລັດ (ຫຼຸດ 10%)',
-        discountInvalid: 'ລະຫັດສ່ວນຫຼຸດບໍ່ຖືກຕ້ອງ (ລອງໃຊ້ SAVE10)',
-        subtotal: 'ລວມຄ່າສິນຄ້າ',
-        discountRow: 'ສ່ວນຫຼຸດ (10%)',
-        taxRow: 'ອາກອນມູນຄ່າເພີ່ມ (VAT 7%)',
-        shippingRow: 'ຄ່າຈັດສົ່ງ',
+        sortPriceAsc: 'ລາຄາ: ຕ່ຳໄປສູງ',
+        sortPriceDesc: 'ລາຄາ: ສູງໄປຕ່ຳ',
+        sortRating: 'ຄະແນນສູງສຸດ',
+        addToCart: 'ເພີ່ມໃສ່ກະຕ່າ',
+        quickView: 'ເບິ່ງລາຍລະອຽດ',
+        emptyProducts: 'ບໍ່ພົບສິນຄ້າທີ່ກົງກັບການຄົ້ນຫາ.',
+        cartTitle: 'ກະຕ່າສິນຄ້າຂອງທ່ານ',
+        emptyCart: 'ຍັງບໍ່ມີສິນຄ້າໃນກະຕ່າ.',
+        applyPromo: 'ນຳໃຊ້',
+        subtotal: 'ຍອດລວມສິນຄ້າ',
+        discount: 'ສ່ວນຫຼຸດ',
+        shipping: 'ຄ່າຈັດສົ່ງ',
         freeShipping: 'ຟຣີ',
-        grandTotal: 'ຍອດຊຳລະທັງໝົດ',
-        proceedCheckout: 'ດຳເນີນການສັ່ງຊື້',
+        total: 'ຍອດຊຳລະທັງໝົດ',
+        checkoutBtn: 'ດຳເນີນການສັ່ງຊື້',
         checkoutTitle: 'ຢືນຢັນຂໍ້ມູນການສັ່ງຊື້',
-        labelName: 'ຊື່ ແລະ ນາມສະກຸນ *',
-        labelPhone: 'ເບີໂທລະສັບ / WhatsApp *',
-        labelAddress: 'ທີ່ຢູ່ຈັດສົ່ງ *',
-        labelPayment: 'ວິທີຊຳລະເງິນ *',
-        payQr: 'QR / ໂອນທະນາຄານ',
-        payCod: 'ເກັບເງິນປາຍທາງ',
-        payCard: 'ບັດເຄຣດິດ / ເດບິດ',
-        submitOrder: 'ຢືນຢັນຄຳສັ່ງຊື້',
-        receiptSuccessTitle: 'ສັ່ງຊື້ສິນຄ້າສຳເລັດແລ້ວ!',
-        receiptSuccessSub: 'ຂອບໃຈທີ່ໃຊ້ບໍລິການ VONGVILAY STORE',
-        doneReceipt: 'ກັບໄປໜ້າຮ້ານຄ້າ',
-        ordersModalTitle: 'ປະຫວັດການສັ່ງຊື້ຂອງທ່ານ',
-        noOrdersYet: 'ຍັງບໍ່ມີປະຫວັດການສັ່ງຊື້',
-        toastAdded: (name) => `ເພີ່ມ "${name}" ລົງກະຕ່າແລ້ວ`,
-        toastCopied: 'ຄັດລອກລະຫັດ SAVE10 ແລ້ວ!',
-        removeItem: 'ລຶບ'
+        lblName: 'ຊື່ ແລະ ນາມສະກຸນ',
+        lblPhone: 'ເບີໂທລະສັບຕິດຕໍ່',
+        lblAddress: 'ທີ່ຢູ່ຈັດສົ່ງ',
+        lblPayment: 'ວິທີຊຳລະເງິນ',
+        payCod: 'ຈ່າຍປາຍທາງ (COD)',
+        payBank: 'ໂອນຜ່ານທະນາຄານ / QR',
+        payWallet: 'ກະເປົາເງິນອອນລາຍນ໌',
+        confirmOrderBtn: 'ຢືນຢັນສັ່ງຊື້ ແລະ ສົ່ງບິນ',
+        ordersModalTitle: 'ປະຫວັດການສັ່ງຊື້',
+        noOrders: 'ຍັງບໍ່ມີປະຫວັດການສັ່ງຊື້.',
+        contactTitle: 'ຊ່ອງທາງຕິດຕໍ່ເຈົ້າຂອງຮ້ານ',
+        contactDesc: 'ເມື່ອລູກຄ້າກົດສັ່ງຊື້ ລະບົບຈະສົ່ງຂໍ້ມູນເຂົ້າ Google Sheets ແລະ ແຈ້ງເຕືອນຫາຮ້ານທັນທີ.',
+        contactOwnerLabel: 'ຜູ້ດູແລຮ້ານ',
+        contactPhoneLabel: 'ເບີໂທລະສັບ',
+        contactEmailLabel: 'ອີເມວແຈ້ງເຕືອນ',
+        footerNote: 'ລະບົບຮ້ານຄ້າອອນລາຍນ໌ VONGVILAY STORE',
+        toastAdded: 'ເພີ່ມສິນຄ້າໃສ່ກະຕ່າແລ້ວ',
+        toastPromoOk: 'ນຳໃຊ້ໂຄ້ດ SAVE10 ສຳເລັດ (-10%)',
+        toastPromoErr: 'ໂຄ້ດສ່ວນຫຼຸດບໍ່ຖືກຕ້ອງ (ລອງ SAVE10)',
+        toastCartEmpty: 'ກະລຸນາເພີ່ມສິນຄ້າໃສ່ກະຕ່າກ່ອນ',
+        toastOrderOk: 'ສັ່ງຊື້ສຳເລັດ ແລະ ສົ່ງບິນໄປຫາຮ້ານແລ້ວ',
+        toastCopied: 'ຄັດລອກຂໍ້ມູນແລ້ວ'
       },
       th: {
-        announcement: 'ใช้โค้ดส่วนลด <strong class="text-amber-300">SAVE10</strong> ลดทันที 10% ทุกคำสั่งซื้อ • ส่งฟรีเมื่อซื้อครบ 1,500,000 ₭',
-        ordersHistory: 'ประวัติการสั่งซื้อ',
-        brandTagline: 'เทคโนโลยี • อุปกรณ์ • คุณภาพสูง',
-        searchPlaceholder: 'ค้นหาสินค้า เช่น ESP32, Mechanical Keyboard, Charger...',
-        mobileSearchPlaceholder: 'ค้นหาสินค้า...',
+        topbar: '✨ ส่งไวทั่วประเทศ • ใช้โค้ด SAVE10 ลดทันที 10% • ติดต่อ Von Dl (@Von7878)',
+        brandSub: 'ร้านค้าออนไลน์ครบวงจร',
+        ordersBtn: 'ประวัติคำสั่งซื้อ',
         cartBtn: 'ตะกร้า',
-        heroBadge: 'สินค้าแท้ รับประกันคุณภาพ • จัดส่งไวทั่วประเทศ',
-        heroTitle: 'ยกระดับชีวิตและการทำงานด้วย <span class="text-amber-300">อุปกรณ์เทคโนโลยี</span> ระดับโปร',
-        heroSubtitle: 'ครบจบในที่เดียวที่ VONGVILAY STORE — ไม่ว่าจะเป็น ESP32 Smart Hub, Mechanical Keyboard, หูฟังตัดเสียงรบกวน, Smart Watch หรือ GaN Charger ความเร็วสูง',
-        heroCta: 'เลือกซื้อสินค้าเลย',
-        promoCodeLabel: 'โค้ดส่วนลด:',
-        trustGuarantee: 'สินค้าของแท้',
-        trustShipping: 'จัดส่งรวดเร็ว',
-        trustRating: 'คะแนนลูกค้า',
-        spotlightTag: 'สินค้าแนะนำประจำสัปดาห์',
-        spotlightDesc: 'ชุดควบคุมอัจฉริยะ Wi-Fi + BLE พร้อมเซ็นเซอร์และบอร์ดขยาย',
-        addToCart: '+ หยิบใส่ตะกร้า',
-        quickView: 'ดูรายละเอียด',
-        catalogTitle: 'รายการสินค้าทั้งหมด',
-        catalogSubtitle: 'เลือกหมวดหมู่ ค้นหา หรือจัดเรียงตามราคาและคะแนน',
-        resultsFound: (n) => `พบ ${n} รายการ`,
-        sortLabel: 'จัดเรียง:',
+        heroPill: 'สินค้าคุณภาพคัดสรรพิเศษ',
+        heroTitle: 'ช้อปออนไลน์ง่าย รวดเร็ว และมั่นใจได้',
+        heroDesc: 'เลือกชมสินค้าอิเล็กทรอนิกส์ ของใช้ในบ้าน และอุปกรณ์เสริม พร้อมระบบตะกร้าสินค้าและใบยืนยันคำสั่งซื้อทันที.',
+        heroShopCta: 'เลือกซื้อสินค้า',
+        heroPromoCta: 'ใช้โค้ด SAVE10',
+        stat1: 'สินค้าคุณภาพคัดสรร',
+        stat2: 'รับคำสั่งซื้อตลอด 24 ชม.',
+        stat3: 'ส่วนลดพิเศษ 10%',
+        stat4: 'รองรับหลายภาษา',
+        cats: { all: 'ทั้งหมด', electronics: 'อิเล็กทรอนิกส์', accessories: 'อุปกรณ์เสริม', home: 'ของใช้ในบ้าน' },
+        searchPlaceholder: 'ค้นหาชื่อสินค้า หรือรายละเอียด...',
         sortFeatured: 'แนะนำ',
-        sortPriceAsc: 'ราคา: น้อย → มาก',
-        sortPriceDesc: 'ราคา: มาก → น้อย',
-        sortRatingDesc: 'คะแนนสูงสุด',
-        categories: {
-          all: 'ทั้งหมด',
-          'smart-home': 'Smart & IoT',
-          peripherals: 'คอมพิวเตอร์ & คีย์บอร์ด',
-          audio: 'เสียง & หูฟัง',
-          accessories: 'สายชาร์จ & อุปกรณ์เสริม',
-          everyday: 'ของใช้ประจำวัน'
-        },
-        emptyTitle: 'ไม่พบสินค้าที่ตรงกับการค้นหา',
-        emptyDesc: 'ลองเปลี่ยนคำค้นหา หรือเลือกหมวดหมู่อื่น',
-        resetFilters: 'ล้างตัวกรองทั้งหมด',
-        feat1Title: 'จัดส่งทั่วประเทศ',
-        feat1Desc: 'รองรับการจัดส่งด่วนในนครหลวงเวียงจันทน์และต่างจังหวัด',
-        feat2Title: 'รับประกันสินค้า',
-        feat2Desc: 'เปลี่ยนเครื่องใหม่ภายใน 7 วัน หากเกิดข้อผิดพลาดจากการผลิต',
-        feat3Title: 'ชำระได้หลายช่องทาง',
-        feat3Desc: 'QR / โอนธนาคาร, เก็บเงินปลายทาง (COD) หรือบัตร',
-        feat4Title: 'ให้คำปรึกษาด้านเทคนิค',
-        feat4Desc: 'ทีมงานช่วยแนะนำการเลือกใช้อุปกรณ์ให้เหมาะสม',
-        footerCopy: 'สงวนลิขสิทธิ์ © 2026',
-        footerNote: 'ข้อมูลตะกร้าและประวัติคำสั่งซื้อถูกบันทึกไว้ในเบราว์เซอร์ (localStorage)',
-        cartDrawerTitle: 'ตะกร้าสินค้า',
-        cartEmptyTitle: 'ตะกร้าของคุณยังว่างอยู่',
-        cartEmptyDesc: 'เลือกสินค้าที่ถูกใจเพื่อหยิบใส่ตะกร้า',
-        discountLabel: 'โค้ดส่วนลด (ลองใช้: SAVE10)',
-        applyDiscount: 'ใช้งาน',
-        discountApplied: 'ใช้โค้ด SAVE10 สำเร็จ (ลด 10%)',
-        discountInvalid: 'โค้ดส่วนลดไม่ถูกต้อง (ลองใช้ SAVE10)',
+        sortPriceAsc: 'ราคา: น้อยไปมาก',
+        sortPriceDesc: 'ราคา: มากไปน้อย',
+        sortRating: 'คะแนนสูงสุด',
+        addToCart: 'หยิบใส่ตะกร้า',
+        quickView: 'ดูรายละเอียด',
+        emptyProducts: 'ไม่พบสินค้าที่ตรงกับการค้นหา.',
+        cartTitle: 'ตะกร้าสินค้าของคุณ',
+        emptyCart: 'ยังไม่มีสินค้าในตะกร้า.',
+        applyPromo: 'ใช้งาน',
         subtotal: 'ยอดรวมสินค้า',
-        discountRow: 'ส่วนลด (10%)',
-        taxRow: 'ภาษีมูลค่าเพิ่ม (VAT 7%)',
-        shippingRow: 'ค่าจัดส่ง',
+        discount: 'ส่วนลด',
+        shipping: 'ค่าจัดส่ง',
         freeShipping: 'ฟรี',
-        grandTotal: 'ยอดชำระทั้งหมด',
-        proceedCheckout: 'ดำเนินการสั่งซื้อ',
+        total: 'ยอดชำระทั้งหมด',
+        checkoutBtn: 'ดำเนินการสั่งซื้อ',
         checkoutTitle: 'ยืนยันข้อมูลการสั่งซื้อ',
-        labelName: 'ชื่อและนามสกุล *',
-        labelPhone: 'เบอร์โทรศัพท์ / WhatsApp *',
-        labelAddress: 'ที่อยู่จัดส่ง *',
-        labelPayment: 'วิธีชำระเงิน *',
-        payQr: 'QR / โอนธนาคาร',
-        payCod: 'เก็บเงินปลายทาง',
-        payCard: 'บัตรเครดิต / เดบิต',
-        submitOrder: 'ยืนยันคำสั่งซื้อ',
-        receiptSuccessTitle: 'สั่งซื้อสินค้าสำเร็จแล้ว!',
-        receiptSuccessSub: 'ขอบคุณที่ใช้บริการ VONGVILAY STORE',
-        doneReceipt: 'กลับไปหน้าร้านค้า',
-        ordersModalTitle: 'ประวัติการสั่งซื้อของคุณ',
-        noOrdersYet: 'ยังไม่มีประวัติการสั่งซื้อ',
-        toastAdded: (name) => `เพิ่ม "${name}" ลงตะกร้าแล้ว`,
-        toastCopied: 'คัดลอกโค้ด SAVE10 แล้ว!',
-        removeItem: 'ลบ'
+        lblName: 'ชื่อ - นามสกุล',
+        lblPhone: 'เบอร์โทรศัพท์ติดต่อ',
+        lblAddress: 'ที่อยู่จัดส่ง',
+        lblPayment: 'วิธีชำระเงิน',
+        payCod: 'เก็บเงินปลายทาง (COD)',
+        payBank: 'โอนผ่านธนาคาร / QR',
+        payWallet: 'กระเป๋าเงินออนไลน์',
+        confirmOrderBtn: 'ยืนยันคำสั่งซื้อและส่งบิล',
+        ordersModalTitle: 'ประวัติการสั่งซื้อ',
+        noOrders: 'ยังไม่มีประวัติการสั่งซื้อ.',
+        contactTitle: 'ช่องทางติดต่อเจ้าของร้าน',
+        contactDesc: 'เมื่อลูกค้ากดสั่งซื้อ ระบบจะส่งข้อมูลเข้า Google Sheets และแจ้งเตือนไปยังร้านทันที.',
+        contactOwnerLabel: 'ผู้ดูแลร้าน',
+        contactPhoneLabel: 'เบอร์โทรศัพท์',
+        contactEmailLabel: 'อีเมลแจ้งเตือน',
+        footerNote: 'ระบบร้านค้าออนไลน์ VONGVILAY STORE',
+        toastAdded: 'เพิ่มสินค้าลงตะกร้าแล้ว',
+        toastPromoOk: 'ใช้โค้ด SAVE10 สำเร็จ (-10%)',
+        toastPromoErr: 'โค้ดส่วนลดไม่ถูกต้อง (ลอง SAVE10)',
+        toastCartEmpty: 'กรุณาเพิ่มสินค้าลงตะกร้าก่อน',
+        toastOrderOk: 'สั่งซื้อสำเร็จและส่งบิลไปยังร้านแล้ว',
+        toastCopied: 'คัดลอกข้อมูลแล้ว'
       },
       vi: {
-        announcement: 'Nhập mã <strong class="text-amber-300">SAVE10</strong> giảm ngay 10% mọi đơn hàng • Miễn phí vận chuyển từ 1.500.000 ₭',
-        ordersHistory: 'Lịch sử đơn hàng',
-        brandTagline: 'Công nghệ • Thiết bị • Chất lượng cao',
-        searchPlaceholder: 'Tìm sản phẩm như ESP32, Mechanical Keyboard, Charger...',
-        mobileSearchPlaceholder: 'Tìm sản phẩm...',
+        topbar: '✨ Giao hàng nhanh • Nhập mã SAVE10 giảm ngay 10% • Liên hệ Von Dl (@Von7878)',
+        brandSub: 'Cửa hàng trực tuyến toàn diện',
+        ordersBtn: 'Đơn đã đặt',
         cartBtn: 'Giỏ hàng',
-        heroBadge: 'Hàng chính hãng • Giao hàng nhanh toàn quốc',
-        heroTitle: 'Nâng tầm cuộc sống & công việc với <span class="text-amber-300">thiết bị công nghệ</span> chuyên nghiệp',
-        heroSubtitle: 'Đầy đủ tại VONGVILAY STORE — từ ESP32 Smart Hub, Mechanical Keyboard, tai nghe ANC, Smart Watch đến sạc nhanh GaN.',
-        heroCta: 'Mua sắm ngay',
-        promoCodeLabel: 'Mã ưu đãi:',
-        trustGuarantee: 'Chính hãng',
-        trustShipping: 'Giao siêu tốc',
-        trustRating: 'Đánh giá',
-        spotlightTag: 'Nổi bật tuần này',
-        spotlightDesc: 'Bộ điều khiển Wi-Fi + BLE thông minh kèm cảm biến và board mở rộng.',
-        addToCart: '+ Thêm vào giỏ',
-        quickView: 'Xem chi tiết',
-        catalogTitle: 'Danh mục sản phẩm',
-        catalogSubtitle: 'Lọc theo danh mục, tìm kiếm hoặc sắp xếp theo giá và đánh giá',
-        resultsFound: (n) => `${n} sản phẩm`,
-        sortLabel: 'Sắp xếp:',
+        heroPill: 'Sản phẩm chọn lọc chất lượng cao',
+        heroTitle: 'Mua sắm trực tuyến nhanh chóng và tiện lợi',
+        heroDesc: 'Khám phá thiết bị điện tử, đồ gia dụng và phụ kiện với giỏ hàng trực quan và xác nhận đơn hàng tức thì.',
+        heroShopCta: 'Khám phá sản phẩm',
+        heroPromoCta: 'Dùng mã SAVE10',
+        stat1: 'Sản phẩm chọn lọc',
+        stat2: 'Đặt hàng 24/7',
+        stat3: 'Giảm giá 10%',
+        stat4: 'Đa ngôn ngữ',
+        cats: { all: 'Tất cả', electronics: 'Điện tử', accessories: 'Phụ kiện', home: 'Gia dụng' },
+        searchPlaceholder: 'Tìm tên sản phẩm hoặc mô tả...',
         sortFeatured: 'Nổi bật',
-        sortPriceAsc: 'Giá: Thấp → Cao',
-        sortPriceDesc: 'Giá: Cao → Thấp',
-        sortRatingDesc: 'Đánh giá cao nhất',
-        categories: {
-          all: 'Tất cả',
-          'smart-home': 'Smart & IoT',
-          peripherals: 'PC & Bàn phím',
-          audio: 'Âm thanh',
-          accessories: 'Sạc & Phụ kiện',
-          everyday: 'Đời sống'
-        },
-        emptyTitle: 'Không tìm thấy sản phẩm phù hợp',
-        emptyDesc: 'Hãy thử từ khóa khác hoặc chọn danh mục khác',
-        resetFilters: 'Đặt lại bộ lọc',
-        feat1Title: 'Giao hàng toàn quốc',
-        feat1Desc: 'Hỗ trợ giao nhanh tại Viêng Chăn và các tỉnh thành.',
-        feat2Title: 'Bảo hành uy tín',
-        feat2Desc: 'Đổi mới trong 7 ngày nếu có lỗi từ nhà sản xuất.',
-        feat3Title: 'Thanh toán linh hoạt',
-        feat3Desc: 'QR / Chuyển khoản, COD khi nhận hàng hoặc thẻ.',
-        feat4Title: 'Tư vấn kỹ thuật',
-        feat4Desc: 'Đội ngũ hỗ trợ chọn thiết bị phù hợp nhu cầu.',
-        footerCopy: 'Bản quyền © 2026',
-        footerNote: 'Giỏ hàng và lịch sử đơn hàng được lưu trên trình duyệt (localStorage)',
-        cartDrawerTitle: 'Giỏ hàng',
-        cartEmptyTitle: 'Giỏ hàng đang trống',
-        cartEmptyDesc: 'Hãy chọn sản phẩm yêu thích để thêm vào giỏ',
-        discountLabel: 'Mã giảm giá (Thử: SAVE10)',
-        applyDiscount: 'Áp dụng',
-        discountApplied: 'Đã áp dụng mã SAVE10 (giảm 10%)',
-        discountInvalid: 'Mã không hợp lệ (thử mã SAVE10)',
+        sortPriceAsc: 'Giá: Thấp đến cao',
+        sortPriceDesc: 'Giá: Cao đến thấp',
+        sortRating: 'Đánh giá cao nhất',
+        addToCart: 'Thêm vào giỏ',
+        quickView: 'Chi tiết',
+        emptyProducts: 'Không tìm thấy sản phẩm phù hợp.',
+        cartTitle: 'Giỏ hàng của bạn',
+        emptyCart: 'Giỏ hàng đang trống.',
+        applyPromo: 'Áp dụng',
         subtotal: 'Tạm tính',
-        discountRow: 'Giảm giá (10%)',
-        taxRow: 'Thuế VAT (7%)',
-        shippingRow: 'Phí vận chuyển',
+        discount: 'Giảm giá',
+        shipping: 'Phí vận chuyển',
         freeShipping: 'Miễn phí',
-        grandTotal: 'Tổng thanh toán',
-        proceedCheckout: 'Tiến hành đặt hàng',
+        total: 'Tổng thanh toán',
+        checkoutBtn: 'Tiến hành đặt hàng',
         checkoutTitle: 'Xác nhận thông tin đặt hàng',
-        labelName: 'Họ và tên *',
-        labelPhone: 'Số điện thoại / WhatsApp *',
-        labelAddress: 'Địa chỉ nhận hàng *',
-        labelPayment: 'Phương thức thanh toán *',
-        payQr: 'QR / Chuyển khoản',
-        payCod: 'Thanh toán khi nhận',
-        payCard: 'Thẻ tín dụng / Ghi nợ',
-        submitOrder: 'Xác nhận đặt hàng',
-        receiptSuccessTitle: 'Đặt hàng thành công!',
-        receiptSuccessSub: 'Cảm ơn bạn đã mua sắm tại VONGVILAY STORE',
-        doneReceipt: 'Về trang cửa hàng',
-        ordersModalTitle: 'Lịch sử đơn hàng của bạn',
-        noOrdersYet: 'Chưa có đơn hàng nào',
-        toastAdded: (name) => `Đã thêm "${name}" vào giỏ hàng`,
-        toastCopied: 'Đã sao chép mã SAVE10!',
-        removeItem: 'Xóa'
+        lblName: 'Họ và tên',
+        lblPhone: 'Số điện thoại',
+        lblAddress: 'Địa chỉ nhận hàng',
+        lblPayment: 'Phương thức thanh toán',
+        payCod: 'Thanh toán khi nhận hàng (COD)',
+        payBank: 'Chuyển khoản ngân hàng / QR',
+        payWallet: 'Ví điện tử',
+        confirmOrderBtn: 'Xác nhận và gửi đơn',
+        ordersModalTitle: 'Lịch sử đơn hàng',
+        noOrders: 'Chưa có đơn hàng nào.',
+        contactTitle: 'Thông tin liên hệ chủ cửa hàng',
+        contactDesc: 'Khi khách đặt hàng, hệ thống gửi dữ liệu tới Google Sheets và thông báo cho cửa hàng.',
+        contactOwnerLabel: 'Quản lý cửa hàng',
+        contactPhoneLabel: 'Số điện thoại',
+        contactEmailLabel: 'Email thông báo',
+        footerNote: 'Nền tảng cửa hàng VONGVILAY STORE',
+        toastAdded: 'Đã thêm sản phẩm vào giỏ',
+        toastPromoOk: 'Đã áp dụng mã SAVE10 (-10%)',
+        toastPromoErr: 'Mã giảm giá không hợp lệ (thử SAVE10)',
+        toastCartEmpty: 'Vui lòng thêm sản phẩm vào giỏ trước',
+        toastOrderOk: 'Đặt hàng thành công và đã gửi thông báo',
+        toastCopied: 'Đã sao chép'
       },
       en: {
-        announcement: 'Use code <strong class="text-amber-300">SAVE10</strong> for 10% off every order • Free shipping on orders over 1,500,000 ₭',
-        ordersHistory: 'Order History',
-        brandTagline: 'Tech • Gear • Everyday Quality',
-        searchPlaceholder: 'Search products e.g. ESP32, Mechanical Keyboard, Charger...',
-        mobileSearchPlaceholder: 'Search products...',
+        topbar: '✨ Fast delivery • Use code SAVE10 for 10% off • Contact Von Dl (@Von7878)',
+        brandSub: 'Modern Online Storefront',
+        ordersBtn: 'Orders',
         cartBtn: 'Cart',
-        heroBadge: 'Genuine Products • Quality Guaranteed • Fast Delivery',
-        heroTitle: 'Upgrade your setup & daily life with <span class="text-amber-300">pro-grade tech</span>',
-        heroSubtitle: 'All in one place at VONGVILAY STORE — ESP32 Smart Hubs, Mechanical Keyboards, ANC Headphones, Smart Watches, and high-speed GaN Chargers.',
-        heroCta: 'Shop Now',
-        promoCodeLabel: 'Promo Code:',
-        trustGuarantee: 'Genuine Gear',
-        trustShipping: 'Fast Dispatch',
-        trustRating: 'Customer Rating',
-        spotlightTag: 'Weekly Spotlight',
-        spotlightDesc: 'Wi-Fi + BLE 5.0 smart controller kit with environmental sensor & expansion board.',
-        addToCart: '+ Add to Cart',
-        quickView: 'Quick View',
-        catalogTitle: 'All Products',
-        catalogSubtitle: 'Filter by category, search by keyword, or sort by price and rating',
-        resultsFound: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
-        sortLabel: 'Sort:',
+        heroPill: 'Curated Everyday Essentials',
+        heroTitle: 'Shop Smarter with Fast Checkout & Instant Receipts',
+        heroDesc: 'Browse electronics, home gear, and accessories with multi-language support, instant cart calculation, and order tracking.',
+        heroShopCta: 'Browse Catalog',
+        heroPromoCta: 'Apply SAVE10',
+        stat1: 'Curated Products',
+        stat2: '24/7 Order Intake',
+        stat3: '10% Promo Code',
+        stat4: 'Multi-Language UI',
+        cats: { all: 'All', electronics: 'Electronics', accessories: 'Accessories', home: 'Home & Living' },
+        searchPlaceholder: 'Search products or specs...',
         sortFeatured: 'Featured',
-        sortPriceAsc: 'Price: Low → High',
-        sortPriceDesc: 'Price: High → Low',
-        sortRatingDesc: 'Highest Rated',
-        categories: {
-          all: 'All',
-          'smart-home': 'Smart & IoT',
-          peripherals: 'Keyboards & Displays',
-          audio: 'Audio',
-          accessories: 'Chargers & Gear',
-          everyday: 'Everyday'
-        },
-        emptyTitle: 'No matching products found',
-        emptyDesc: 'Try adjusting your search query or switching categories',
-        resetFilters: 'Reset All Filters',
-        feat1Title: 'Nationwide Delivery',
-        feat1Desc: 'Fast express delivery in Vientiane Capital and across provinces.',
-        feat2Title: 'Product Warranty',
-        feat2Desc: '7-day replacement guarantee on manufacturing defects.',
-        feat3Title: 'Flexible Payment',
-        feat3Desc: 'QR / Bank Transfer, Cash on Delivery (COD), or Card.',
-        feat4Title: 'Tech Support',
-        feat4Desc: 'Friendly guidance to help you pick the right gear.',
-        footerCopy: 'All rights reserved © 2026',
-        footerNote: 'Cart items and order history are persisted locally in your browser (localStorage)',
-        cartDrawerTitle: 'Shopping Cart',
-        cartEmptyTitle: 'Your cart is empty',
-        cartEmptyDesc: 'Explore the catalog and add items you love',
-        discountLabel: 'Discount Code (Try: SAVE10)',
-        applyDiscount: 'Apply',
-        discountApplied: 'Code SAVE10 applied (10% off)',
-        discountInvalid: 'Invalid code (try SAVE10)',
+        sortPriceAsc: 'Price: Low to High',
+        sortPriceDesc: 'Price: High to Low',
+        sortRating: 'Top Rated',
+        addToCart: 'Add to Cart',
+        quickView: 'Details',
+        emptyProducts: 'No matching products found.',
+        cartTitle: 'Your Shopping Cart',
+        emptyCart: 'Your cart is currently empty.',
+        applyPromo: 'Apply',
         subtotal: 'Subtotal',
-        discountRow: 'Discount (10%)',
-        taxRow: 'VAT (7%)',
-        shippingRow: 'Shipping',
-        freeShipping: 'FREE',
-        grandTotal: 'Total',
-        proceedCheckout: 'Proceed to Checkout',
-        checkoutTitle: 'Complete Your Order',
-        labelName: 'Full Name *',
-        labelPhone: 'Phone / WhatsApp *',
-        labelAddress: 'Delivery Address *',
-        labelPayment: 'Payment Method *',
-        payQr: 'QR / Bank Transfer',
-        payCod: 'Cash on Delivery',
-        payCard: 'Credit / Debit Card',
-        submitOrder: 'Place Order',
-        receiptSuccessTitle: 'Order Confirmed!',
-        receiptSuccessSub: 'Thank you for shopping at VONGVILAY STORE',
-        doneReceipt: 'Back to Store',
-        ordersModalTitle: 'Your Order History',
-        noOrdersYet: 'No orders placed yet',
-        toastAdded: (name) => `Added "${name}" to cart`,
-        toastCopied: 'Copied code SAVE10!',
-        removeItem: 'Remove'
+        discount: 'Discount',
+        shipping: 'Shipping',
+        freeShipping: 'Free',
+        total: 'Total',
+        checkoutBtn: 'Proceed to Checkout',
+        checkoutTitle: 'Checkout Details',
+        lblName: 'Full Name',
+        lblPhone: 'Phone Number',
+        lblAddress: 'Delivery Address',
+        lblPayment: 'Payment Method',
+        payCod: 'Cash on Delivery (COD)',
+        payBank: 'Bank Transfer / QR',
+        payWallet: 'Digital Wallet',
+        confirmOrderBtn: 'Place Order & Notify Store',
+        ordersModalTitle: 'Order History',
+        noOrders: 'No orders placed yet.',
+        contactTitle: 'Store Owner Contact',
+        contactDesc: 'When a customer places an order, details are sent to Google Sheets and store notifications.',
+        contactOwnerLabel: 'Store Owner',
+        contactPhoneLabel: 'Phone',
+        contactEmailLabel: 'Notification Email',
+        footerNote: 'VONGVILAY STORE Web App',
+        toastAdded: 'Added to cart',
+        toastPromoOk: 'Applied SAVE10 (-10%)',
+        toastPromoErr: 'Invalid code (try SAVE10)',
+        toastCartEmpty: 'Add at least one item first',
+        toastOrderOk: 'Order placed and sent to store',
+        toastCopied: 'Copied to clipboard'
       }
     };
 
-    // Application State
     const state = {
-      lang: 'lo',
+      lang: localStorage.getItem('vs_lang') || 'lo',
       category: 'all',
-      search: '',
-      sort: 'featured',
-      cart: [], // [{ id, qty }]
-      discountCode: '',
-      orders: [],
-      activeQuickViewId: null
+      promoCode: localStorage.getItem('vs_promo') || '',
+      cart: JSON.parse(localStorage.getItem('vs_cart') || '[]'),
+      orders: JSON.parse(localStorage.getItem('vs_orders') || '[]')
     };
 
-    // Safe localStorage helpers with try/catch
-    function readStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (err) {
-        console.warn('Storage read error:', err);
-        return fallback;
-      }
+    function formatPrice(amount) {
+      return `${Number(amount || 0).toLocaleString('en-US')} ₭`;
     }
 
-    function writeStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (err) {
-        console.warn('Storage write error:', err);
-      }
+    function t() {
+      return UI[state.lang] || UI.lo;
     }
 
-    // Format currency in LAK (₭)
-    function formatLAK(amount) {
-      const rounded = Math.round(amount);
-      return rounded.toLocaleString('en-US') + ' ₭';
+    function saveState() {
+      localStorage.setItem('vs_lang', state.lang);
+      localStorage.setItem('vs_promo', state.promoCode);
+      localStorage.setItem('vs_cart', JSON.stringify(state.cart));
+      localStorage.setItem('vs_orders', JSON.stringify(state.orders));
     }
 
-    // Show non-blocking toast notification
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      if (!container) return;
-      const el = document.createElement('div');
-      const bgClass = type === 'error' ? 'bg-rose-600' : 'bg-slate-900';
-      el.className = `${bgClass} text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-white/10 animate-fade-in`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => el.remove(), 260);
-      }, 2400);
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
-    // Get localized text helper
-    function t(key) {
-      return I18N[state.lang]?.[key] ?? I18N.lo[key];
-    }
-
-    // Apply language across static UI labels
-    function applyLanguageUI() {
-      document.documentElement.lang = state.lang;
-      document.getElementById('announcementText').innerHTML = t('announcement');
-      document.getElementById('ordersHistoryLabel').textContent = t('ordersHistory');
-      document.getElementById('brandTagline').textContent = t('brandTagline');
-      document.getElementById('searchInputDesktop').placeholder = t('searchPlaceholder');
-      document.getElementById('searchInputMobile').placeholder = t('mobileSearchPlaceholder');
-      document.getElementById('cartBtnLabel').textContent = t('cartBtn');
-      document.getElementById('heroBadge').textContent = t('heroBadge');
-      document.getElementById('heroTitle').innerHTML = t('heroTitle');
-      document.getElementById('heroSubtitle').textContent = t('heroSubtitle');
-      document.getElementById('heroCtaLabel').textContent = t('heroCta');
-      document.getElementById('promoCodeLabel').textContent = t('promoCodeLabel');
-      document.getElementById('trustGuarantee').textContent = t('trustGuarantee');
-      document.getElementById('trustShipping').textContent = t('trustShipping');
-      document.getElementById('trustRating').textContent = t('trustRating');
-      document.getElementById('spotlightTag').textContent = t('spotlightTag');
-      document.getElementById('spotlightDesc').textContent = t('spotlightDesc');
-      document.querySelectorAll('.add-to-cart-text').forEach((span) => {
-        span.textContent = t('addToCart');
-      });
-
-      document.getElementById('catalogTitle').textContent = t('catalogTitle');
-      document.getElementById('catalogSubtitle').textContent = t('catalogSubtitle');
-      document.getElementById('sortLabel').textContent = t('sortLabel');
-
-      const sortSelect = document.getElementById('sortSelect');
-      sortSelect.options[0].text = t('sortFeatured');
-      sortSelect.options[1].text = t('sortPriceAsc');
-      sortSelect.options[2].text = t('sortPriceDesc');
-      sortSelect.options[3].text = t('sortRatingDesc');
-
-      document.getElementById('emptyCatalogTitle').textContent = t('emptyTitle');
-      document.getElementById('emptyCatalogDesc').textContent = t('emptyDesc');
-      document.getElementById('resetFiltersLabel').textContent = t('resetFilters');
-
-      document.getElementById('feat1Title').textContent = t('feat1Title');
-      document.getElementById('feat1Desc').textContent = t('feat1Desc');
-      document.getElementById('feat2Title').textContent = t('feat2Title');
-      document.getElementById('feat2Desc').textContent = t('feat2Desc');
-      document.getElementById('feat3Title').textContent = t('feat3Title');
-      document.getElementById('feat3Desc').textContent = t('feat3Desc');
-      document.getElementById('feat4Title').textContent = t('feat4Title');
-      document.getElementById('feat4Desc').textContent = t('feat4Desc');
-
-      document.getElementById('footerCopy').textContent = t('footerCopy');
-      document.getElementById('footerNote').textContent = t('footerNote');
-
-      // Cart & Checkout labels
-      document.getElementById('cartDrawerTitle').textContent = t('cartDrawerTitle');
-      document.getElementById('discountLabel').textContent = t('discountLabel');
-      document.getElementById('applyDiscountLabel').textContent = t('applyDiscount');
-      document.getElementById('subtotalLabel').textContent = t('subtotal');
-      document.getElementById('discountRowLabel').textContent = t('discountRow');
-      document.getElementById('taxLabel').textContent = t('taxRow');
-      document.getElementById('shippingLabel').textContent = t('shippingRow');
-      document.getElementById('grandTotalLabel').textContent = t('grandTotal');
-      document.getElementById('proceedCheckoutLabel').textContent = t('proceedCheckout');
-
-      document.getElementById('checkoutModalTitle').textContent = t('checkoutTitle');
-      document.getElementById('labelCustomerName').textContent = t('labelName');
-      document.getElementById('labelCustomerPhone').textContent = t('labelPhone');
-      document.getElementById('labelCustomerAddress').textContent = t('labelAddress');
-      document.getElementById('labelPaymentMethod').textContent = t('labelPayment');
-      document.getElementById('payQrLabel').textContent = t('payQr');
-      document.getElementById('payCodLabel').textContent = t('payCod');
-      document.getElementById('payCardLabel').textContent = t('payCard');
-      document.getElementById('submitOrderLabel').textContent = t('submitOrder');
-
-      document.getElementById('receiptSuccessTitle').textContent = t('receiptSuccessTitle');
-      document.getElementById('receiptSuccessSub').textContent = t('receiptSuccessSub');
-      document.getElementById('doneReceiptLabel').textContent = t('doneReceipt');
-      document.getElementById('ordersModalTitle').textContent = t('ordersModalTitle');
-
-      renderCategoryPills();
-      renderCatalog();
-      renderCart();
-      updateOrdersBadge();
-    }
-
-    // Render category filter pills
-    function renderCategoryPills() {
-      const container = document.getElementById('categoryFilterBar');
-      const cats = I18N[state.lang]?.categories || I18N.lo.categories;
-      container.innerHTML = '';
-
-      Object.entries(cats).forEach(([key, label]) => {
-        const isActive = state.category === key;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.category = key;
-        btn.className = `shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
-          isActive
-            ? 'bg-brand-600 text-white shadow-sm'
-            : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
-        }`;
-        btn.textContent = label;
-        btn.addEventListener('click', () => {
-          state.category = key;
-          renderCategoryPills();
-          renderCatalog();
-        });
-        container.appendChild(btn);
-      });
-    }
-
-    // Filter and sort products
-    function getFilteredProducts() {
-      const q = state.search.trim().toLowerCase();
-      let list = PRODUCTS.filter((p) => {
-        const matchesCat = state.category === 'all' || p.category === state.category;
-        if (!matchesCat) return false;
-        if (!q) return true;
-        const nameMatch = Object.values(p.name).some((n) => n.toLowerCase().includes(q));
-        const descMatch = Object.values(p.shortDesc).some((d) => d.toLowerCase().includes(q));
-        const catMatch = p.category.toLowerCase().includes(q);
-        return nameMatch || descMatch || catMatch;
-      });
-
-      if (state.sort === 'price-asc') {
-        list = [...list].sort((a, b) => a.priceLAK - b.priceLAK);
-      } else if (state.sort === 'price-desc') {
-        list = [...list].sort((a, b) => b.priceLAK - a.priceLAK);
-      } else if (state.sort === 'rating-desc') {
-        list = [...list].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+    function copyContactValue(val) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(`${t().toastCopied}: ${val}`));
       } else {
-        list = [...list].sort((a, b) => a.featuredRank - b.featuredRank);
+        showToast(val);
       }
-
-      return list;
     }
 
-    // Render product grid
-    function renderCatalog() {
+    function applyTranslations() {
+      const dict = t();
+      document.documentElement.lang = state.lang === 'lo' ? 'lo' : state.lang;
+      document.getElementById('langSelect').value = state.lang;
+      document.getElementById('topbarText').textContent = dict.topbar;
+      document.getElementById('brandSub').textContent = dict.brandSub;
+      document.getElementById('ordersBtnLabel').textContent = dict.ordersBtn;
+      document.getElementById('cartBtnLabel').textContent = dict.cartBtn;
+      document.getElementById('heroPill').textContent = dict.heroPill;
+      document.getElementById('heroTitle').textContent = dict.heroTitle;
+      document.getElementById('heroDesc').textContent = dict.heroDesc;
+      document.getElementById('heroShopCta').textContent = dict.heroShopCta;
+      document.getElementById('heroPromoCta').textContent = dict.heroPromoCta;
+      document.getElementById('stat1').textContent = dict.stat1;
+      document.getElementById('stat2').textContent = dict.stat2;
+      document.getElementById('stat3').textContent = dict.stat3;
+      document.getElementById('stat4').textContent = dict.stat4;
+      document.getElementById('searchInput').placeholder = dict.searchPlaceholder;
+      document.getElementById('sortFeatured').textContent = dict.sortFeatured;
+      document.getElementById('sortPriceAsc').textContent = dict.sortPriceAsc;
+      document.getElementById('sortPriceDesc').textContent = dict.sortPriceDesc;
+      document.getElementById('sortRating').textContent = dict.sortRating;
+      document.getElementById('cartDrawerTitle').textContent = dict.cartTitle;
+      document.getElementById('applyPromoBtn').textContent = dict.applyPromo;
+      document.getElementById('subtotalLabel').textContent = dict.subtotal;
+      document.getElementById('discountLabel').textContent = dict.discount;
+      document.getElementById('shippingLabel').textContent = dict.shipping;
+      document.getElementById('totalLabel').textContent = dict.total;
+      document.getElementById('checkoutBtn').textContent = dict.checkoutBtn;
+      document.getElementById('checkoutTitle').textContent = dict.checkoutTitle;
+      document.getElementById('lblName').textContent = dict.lblName;
+      document.getElementById('lblPhone').textContent = dict.lblPhone;
+      document.getElementById('lblAddress').textContent = dict.lblAddress;
+      document.getElementById('lblPayment').textContent = dict.lblPayment;
+      document.getElementById('payCod').textContent = dict.payCod;
+      document.getElementById('payBank').textContent = dict.payBank;
+      document.getElementById('payWallet').textContent = dict.payWallet;
+      document.getElementById('confirmOrderBtn').textContent = dict.confirmOrderBtn;
+      document.getElementById('ordersModalTitle').textContent = dict.ordersModalTitle;
+      document.getElementById('contactTitle').textContent = dict.contactTitle;
+      document.getElementById('contactDesc').textContent = dict.contactDesc;
+      document.getElementById('contactOwnerLabel').textContent = dict.contactOwnerLabel;
+      document.getElementById('contactPhoneLabel').textContent = dict.contactPhoneLabel;
+      document.getElementById('contactEmailLabel').textContent = dict.contactEmailLabel;
+      document.getElementById('footerNote').textContent = dict.footerNote;
+      document.getElementById('promoInput').value = state.promoCode;
+
+      renderCategories();
+      renderProducts();
+      renderCart();
+      updateBadges();
+    }
+
+    function renderCategories() {
+      const cats = t().cats;
+      const container = document.getElementById('categoryList');
+      container.innerHTML = Object.entries(cats)
+        .map(([key, label]) => `
+          <button class="cat-btn ${state.category === key ? 'active' : ''}" onclick="selectCategory('${key}')">
+            ${label}
+          </button>
+        `)
+        .join('');
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.category = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      renderCategories();
+      renderProducts();
+    }
+
+    function getProductText(prod) {
+      return prod.i18n[state.lang] || prod.i18n.lo;
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+      const dict = t();
+
+      let list = PRODUCTS.filter((p) => {
+        const matchCat = state.category === 'all' || p.category === state.category;
+        const txt = getProductText(p);
+        const matchSearch =
+          !q ||
+          txt.name.toLowerCase().includes(q) ||
+          txt.desc.toLowerCase().includes(q) ||
+          (dict.cats[p.category] || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
       const grid = document.getElementById('productGrid');
-      const emptyState = document.getElementById('emptyCatalogState');
-      const countBadge = document.getElementById('resultCountBadge');
-      const filtered = getFilteredProducts();
-
-      countBadge.textContent = t('resultsFound')(filtered.length);
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">${dict.emptyProducts}</div>`;
         return;
       }
 
-      emptyState.classList.add('hidden');
-      const catNames = I18N[state.lang]?.categories || I18N.lo.categories;
-
-      grid.innerHTML = filtered.map((product) => {
-        const title = product.name[state.lang] || product.name.lo;
-        const desc = product.shortDesc[state.lang] || product.shortDesc.lo;
-        const catLabel = catNames[product.category] || product.category;
-
-        return `
-          <article class="bg-white rounded-2xl border border-slate-200/90 hover:border-brand-300 shadow-xs hover:shadow-md transition flex flex-col overflow-hidden group">
-            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" data-quick-view="${product.id}">
-              <img
-                src="${product.image}"
-                onerror="this.src='https://placehold.co/600x450/e2e8f0/334155?text=${encodeURIComponent(title)}'"
-                alt="${title}"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-              />
-              <span class="absolute top-3 left-3 bg-white/95 backdrop-blur text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-xs">
-                ${catLabel}
-              </span>
-            </div>
-
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-              <div>
-                <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
-                  <span class="inline-flex items-center gap-1 font-semibold text-amber-500">
-                    ★ ${product.rating.toFixed(1)}
-                    <span class="text-slate-400 font-normal">(${product.reviews})</span>
-                  </span>
-                </div>
-                <h3
-                  class="font-bold text-slate-900 text-base leading-snug line-clamp-1 cursor-pointer hover:text-brand-600 transition"
-                  data-quick-view="${product.id}"
-                >
-                  ${title}
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                  ${desc}
-                </p>
-              </div>
-
-              <div class="pt-3 border-t border-slate-100 space-y-2.5">
-                <div class="text-lg font-extrabold text-brand-700">
-                  ${formatLAK(product.priceLAK)}
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    data-quick-view="${product.id}"
-                    class="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 py-2.5 px-2.5 rounded-xl transition cursor-pointer"
-                  >
-                    ${t('quickView')}
-                  </button>
-                  <button
-                    type="button"
-                    data-quick-add="${product.id}"
-                    class="text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 active:scale-[0.98] py-2.5 px-2.5 rounded-xl transition cursor-pointer"
-                  >
-                    ${t('addToCart')}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // Cart calculations
-    function calculateCartTotals() {
-      let subtotal = 0;
-      let itemCount = 0;
-
-      state.cart.forEach((entry) => {
-        const prod = PRODUCTS.find((p) => p.id === entry.id);
-        if (prod) {
-          subtotal += prod.priceLAK * entry.qty;
-          itemCount += entry.qty;
-        }
-      });
-
-      const discountRate = DISCOUNT_CODES[state.discountCode] || 0;
-      const discountAmount = subtotal * discountRate;
-      const discountedSubtotal = Math.max(0, subtotal - discountAmount);
-      const taxAmount = discountedSubtotal * TAX_RATE;
-      const shippingAmount = itemCount === 0
-        ? 0
-        : (discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE);
-      const grandTotal = discountedSubtotal + taxAmount + shippingAmount;
-
-      return {
-        itemCount,
-        subtotal,
-        discountAmount,
-        taxAmount,
-        shippingAmount,
-        grandTotal
-      };
-    }
-
-    // Add product to cart
-    function addToCart(productId, qty = 1) {
-      const product = PRODUCTS.find((p) => p.id === productId);
-      if (!product) return;
-
-      const existing = state.cart.find((item) => item.id === productId);
-      if (existing) {
-        existing.qty += qty;
-      } else {
-        state.cart.push({ id: productId, qty });
-      }
-
-      writeStorage(STORAGE_KEYS.CART, state.cart);
-      renderCart();
-      const title = product.name[state.lang] || product.name.lo;
-      showToast(t('toastAdded')(title));
-    }
-
-    // Update item quantity in cart
-    function updateCartQty(productId, delta) {
-      const idx = state.cart.findIndex((item) => item.id === productId);
-      if (idx === -1) return;
-
-      const nextQty = state.cart[idx].qty + delta;
-      if (nextQty <= 0) {
-        state.cart.splice(idx, 1);
-      } else {
-        state.cart[idx].qty = nextQty;
-      }
-
-      writeStorage(STORAGE_KEYS.CART, state.cart);
-      renderCart();
-    }
-
-    // Remove item from cart
-    function removeCartItem(productId) {
-      state.cart = state.cart.filter((item) => item.id !== productId);
-      writeStorage(STORAGE_KEYS.CART, state.cart);
-      renderCart();
-    }
-
-    // Render cart drawer items & totals
-    function renderCart() {
-      const container = document.getElementById('cartItemsContainer');
-      const badge = document.getElementById('cartBadgeCount');
-      const drawerCount = document.getElementById('cartDrawerItemCount');
-      const checkoutBtn = document.getElementById('proceedCheckoutBtn');
-
-      const totals = calculateCartTotals();
-      badge.textContent = totals.itemCount;
-      drawerCount.textContent = totals.itemCount;
-      checkoutBtn.disabled = totals.itemCount === 0;
-
-      if (state.cart.length === 0) {
-        container.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-3xl mb-3">🛒</div>
-            <h3 class="font-bold text-slate-900 text-base">${t('cartEmptyTitle')}</h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">${t('cartEmptyDesc')}</p>
-          </div>
-        `;
-      } else {
-        container.innerHTML = state.cart.map((entry) => {
-          const prod = PRODUCTS.find((p) => p.id === entry.id);
-          if (!prod) return '';
-          const title = prod.name[state.lang] || prod.name.lo;
-          const lineTotal = prod.priceLAK * entry.qty;
-
+      grid.innerHTML = list
+        .map((p) => {
+          const txt = getProductText(p);
           return `
-            <div class="flex gap-3.5 bg-white border border-slate-200 rounded-2xl p-3">
-              <img
-                src="${prod.image}"
-                onerror="this.src='https://placehold.co/120x120/e2e8f0/334155?text=Item'"
-                alt="${title}"
-                class="w-20 h-20 rounded-xl object-cover bg-slate-100 shrink-0"
-              />
-              <div class="flex-1 min-w-0 flex flex-col justify-between">
-                <div class="flex items-start justify-between gap-2">
-                  <h4 class="font-bold text-sm text-slate-900 line-clamp-1">${title}</h4>
-                  <button
-                    type="button"
-                    data-remove-cart="${prod.id}"
-                    class="text-xs text-rose-500 hover:text-rose-700 font-medium shrink-0 cursor-pointer"
-                  >
-                    ${t('removeItem')}
-                  </button>
+            <article class="card">
+              <div class="card-media" onclick="openProductModal('${p.id}')">
+                <img src="${p.img}" alt="${txt.name}" loading="lazy" />
+                ${p.badge ? `<span class="card-tag">${p.badge}</span>` : ''}
+              </div>
+              <div class="card-body">
+                <div class="card-cat">${dict.cats[p.category] || p.category}</div>
+                <h3 class="card-title">${txt.name}</h3>
+                <p class="card-desc">${txt.desc}</p>
+                <div class="card-meta">
+                  <span class="price">${formatPrice(p.price)}</span>
+                  <span class="rating">★ ${p.rating.toFixed(1)}</span>
                 </div>
-                <div class="text-xs text-slate-500">${formatLAK(prod.priceLAK)} / ${t('cartBtn') ? '' : ''}</div>
-                <div class="flex items-center justify-between mt-2">
-                  <div class="inline-flex items-center border border-slate-200 rounded-lg bg-slate-50">
-                    <button
-                      type="button"
-                      data-qty-delta="-1"
-                      data-qty-id="${prod.id}"
-                      class="w-7 h-7 flex items-center justify-center text-slate-700 hover:bg-slate-200/70 rounded-l-lg font-bold cursor-pointer"
-                    >−</button>
-                    <span class="px-2.5 text-xs font-bold text-slate-900">${entry.qty}</span>
-                    <button
-                      type="button"
-                      data-qty-delta="1"
-                      data-qty-id="${prod.id}"
-                      class="w-7 h-7 flex items-center justify-center text-slate-700 hover:bg-slate-200/70 rounded-r-lg font-bold cursor-pointer"
-                    >+</button>
-                  </div>
-                  <div class="text-sm font-extrabold text-slate-900">${formatLAK(lineTotal)}</div>
+                <div class="card-actions">
+                  <button class="btn-add" onclick="addToCart('${p.id}')">${dict.addToCart}</button>
+                  <button class="btn-view" onclick="openProductModal('${p.id}')">${dict.quickView}</button>
                 </div>
               </div>
-            </div>
+            </article>
           `;
-        }).join('');
-      }
+        })
+        .join('');
+    }
 
-      // Update totals display
-      document.getElementById('cartSubtotal').textContent = formatLAK(totals.subtotal);
-      document.getElementById('cartTaxAmount').textContent = formatLAK(totals.taxAmount);
-      document.getElementById('cartShippingAmount').textContent =
-        totals.itemCount === 0
-          ? formatLAK(0)
-          : (totals.shippingAmount === 0 ? t('freeShipping') : formatLAK(totals.shippingAmount));
-      document.getElementById('cartGrandTotal').textContent = formatLAK(totals.grandTotal);
+    function openProductModal(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      const txt = getProductText(p);
+      const dict = t();
 
-      const discountRow = document.getElementById('discountRow');
-      const discountMsg = document.getElementById('discountStatusMsg');
-      if (state.discountCode && DISCOUNT_CODES[state.discountCode]) {
-        discountRow.classList.remove('hidden');
-        document.getElementById('cartDiscountAmount').textContent = `-${formatLAK(totals.discountAmount)}`;
-        discountMsg.textContent = t('discountApplied');
-        discountMsg.className = 'text-xs mt-1.5 text-emerald-700 font-medium';
-        discountMsg.classList.remove('hidden');
+      document.getElementById('productModalContent').innerHTML = `
+        <div class="modal-head">
+          <h3>${txt.name}</h3>
+          <button class="btn-close" onclick="closeProductModal()">✕</button>
+        </div>
+        <img src="${p.img}" alt="${txt.name}" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:14px;" />
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="price" style="font-size:20px;">${formatPrice(p.price)}</span>
+          <span class="rating">★ ${p.rating.toFixed(1)} • ${dict.cats[p.category]}</span>
+        </div>
+        <p style="color:var(--muted);margin-bottom:18px;">${txt.desc}</p>
+        <button class="btn-add" style="width:100%;padding:12px;" onclick="addToCart('${p.id}'); closeProductModal();">${dict.addToCart}</button>
+      `;
+      document.getElementById('productModalBackdrop').classList.add('open');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModalBackdrop').classList.remove('open');
+    }
+
+    function addToCart(id) {
+      const existing = state.cart.find((item) => item.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      saveState();
+      renderCart();
+      updateBadges();
+      showToast(t().toastAdded);
+    }
+
+    function changeQty(id, delta) {
+      const idx = state.cart.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveState();
+      renderCart();
+      updateBadges();
+    }
+
+    function computeTotals() {
+      const subtotal = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find((p) => p.id === item.id);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+      const discount = state.promoCode === 'SAVE10' ? Math.round(subtotal * 0.1) : 0;
+      const shipping = 0;
+      const total = Math.max(0, subtotal - discount + shipping);
+      return { subtotal, discount, shipping, total };
+    }
+
+    function renderCart() {
+      const dict = t();
+      const container = document.getElementById('cartItemsContainer');
+
+      if (!state.cart.length) {
+        container.innerHTML = `<div class="empty" style="padding:36px 12px;">${dict.emptyCart}</div>`;
       } else {
-        discountRow.classList.add('hidden');
+        container.innerHTML = state.cart
+          .map((item) => {
+            const p = PRODUCTS.find((prod) => prod.id === item.id);
+            if (!p) return '';
+            const txt = getProductText(p);
+            return `
+              <div class="cart-item">
+                <img src="${p.img}" alt="${txt.name}" />
+                <div>
+                  <div class="cart-item-title">${txt.name}</div>
+                  <div class="cart-item-price">${formatPrice(p.price * item.qty)}</div>
+                  <div class="qty-box">
+                    <button type="button" onclick="changeQty('${p.id}', -1)">−</button>
+                    <span>${item.qty}</span>
+                    <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
+                  </div>
+                </div>
+                <button class="btn-close" onclick="changeQty('${p.id}', -${item.qty})" aria-label="Remove item">🗑</button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const { subtotal, discount, shipping, total } = computeTotals();
+      document.getElementById('subtotalVal').textContent = formatPrice(subtotal);
+      document.getElementById('discountVal').textContent = `-${formatPrice(discount)}`;
+      document.getElementById('shippingVal').textContent = shipping === 0 ? dict.freeShipping : formatPrice(shipping);
+      document.getElementById('totalVal').textContent = formatPrice(total);
+    }
+
+    function applyPromoCode() {
+      const raw = (document.getElementById('promoInput').value || '').trim().toUpperCase();
+      if (raw === 'SAVE10') {
+        state.promoCode = 'SAVE10';
+        saveState();
+        renderCart();
+        showToast(t().toastPromoOk);
+      } else if (!raw) {
+        state.promoCode = '';
+        saveState();
+        renderCart();
+      } else {
+        showToast(t().toastPromoErr);
       }
     }
 
-    // Drawer controls
-    function openCartDrawer() {
-      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
-      requestAnimationFrame(() => {
-        document.getElementById('cartDrawer').classList.remove('translate-x-full');
-      });
+    function applyPromoPreset() {
+      state.promoCode = 'SAVE10';
+      document.getElementById('promoInput').value = 'SAVE10';
+      saveState();
+      renderCart();
+      openCart();
+      showToast(t().toastPromoOk);
     }
 
-    function closeCartDrawer() {
-      document.getElementById('cartDrawer').classList.add('translate-x-full');
-      setTimeout(() => {
-        document.getElementById('cartDrawerBackdrop').classList.add('hidden');
-      }, 280);
+    function openCart() {
+      document.getElementById('cartBackdrop').classList.add('open');
     }
 
-    // Quick-View Modal controls
-    function openQuickView(productId) {
-      const product = PRODUCTS.find((p) => p.id === productId);
-      if (!product) return;
-
-      state.activeQuickViewId = productId;
-      const catNames = I18N[state.lang]?.categories || I18N.lo.categories;
-      const title = product.name[state.lang] || product.name.lo;
-      const desc = product.shortDesc[state.lang] || product.shortDesc.lo;
-      const specs = product.specs[state.lang] || product.specs.lo;
-
-      document.getElementById('qvCategoryBadge').textContent = catNames[product.category] || product.category;
-      document.getElementById('qvImage').src = product.image;
-      document.getElementById('qvImage').alt = title;
-      document.getElementById('qvRating').textContent = product.rating.toFixed(1);
-      document.getElementById('qvReviews').textContent = `(${product.reviews})`;
-      document.getElementById('qvTitle').textContent = title;
-      document.getElementById('qvPrice').textContent = formatLAK(product.priceLAK);
-      document.getElementById('qvDesc').textContent = desc;
-      document.getElementById('qvAddLabel').textContent = t('addToCart');
-      document.getElementById('qvSpecs').innerHTML = specs.map((s) => `<li>${s}</li>`).join('');
-
-      const modal = document.getElementById('quickViewModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function closeCart() {
+      document.getElementById('cartBackdrop').classList.remove('open');
     }
 
-    function closeQuickView() {
-      const modal = document.getElementById('quickViewModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      state.activeQuickViewId = null;
-    }
-
-    // Checkout & Receipt controls
     function openCheckoutModal() {
-      if (state.cart.length === 0) return;
-      const totals = calculateCartTotals();
-      document.getElementById('checkoutModalTotal').textContent = formatLAK(totals.grandTotal);
-      document.getElementById('checkoutForm').classList.remove('hidden');
-      document.getElementById('orderReceiptView').classList.add('hidden');
-
-      const modal = document.getElementById('checkoutModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      if (!state.cart.length) {
+        showToast(t().toastCartEmpty);
+        return;
+      }
+      const { total } = computeTotals();
+      document.getElementById('checkoutTotalLabel').textContent = t().total;
+      document.getElementById('checkoutTotalVal').textContent = formatPrice(total);
+      closeCart();
+      document.getElementById('checkoutModalBackdrop').classList.add('open');
     }
 
     function closeCheckoutModal() {
-      const modal = document.getElementById('checkoutModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('checkoutModalBackdrop').classList.remove('open');
     }
 
-    function updateOrdersBadge() {
-      document.getElementById('ordersCountBadge').textContent = state.orders.length;
+    async function dispatchOrderToWebhook(order) {
+      if (!GAS_ORDER_WEBHOOK_URL) return;
+      try {
+        await fetch(GAS_ORDER_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...order,
+            storeContact: STORE_CONTACT
+          })
+        });
+      } catch (err) {
+        console.error('Order webhook error:', err);
+      }
     }
 
-    function renderOrdersHistory() {
-      const container = document.getElementById('ordersHistoryList');
-      if (state.orders.length === 0) {
-        container.innerHTML = `<p class="text-center text-sm text-slate-500 py-8">${t('noOrdersYet')}</p>`;
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (!state.cart.length) {
+        showToast(t().toastCartEmpty);
         return;
       }
 
-      container.innerHTML = state.orders.map((ord) => `
-        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-2 text-xs sm:text-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
-            <span class="font-bold text-slate-900">#${ord.orderId}</span>
-            <span class="text-slate-500">${new Date(ord.createdAt).toLocaleString()}</span>
-          </div>
-          <div class="text-slate-700">
-            <strong>${ord.customerName}</strong> • ${ord.customerPhone}
-          </div>
-          <div class="text-slate-500 text-xs">${ord.customerAddress}</div>
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700">${ord.paymentMethod}</span>
-            <span class="font-extrabold text-brand-700">${formatLAK(ord.totals.grandTotal)}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // Bind all DOM event listeners
-    function bindEvents() {
-      // Language selector
-      document.getElementById('languageSelect').addEventListener('change', (e) => {
-        state.lang = e.target.value;
-        writeStorage(STORAGE_KEYS.LANG, state.lang);
-        applyLanguageUI();
-      });
-
-      // Search inputs (Desktop + Mobile sync)
-      const desktopSearch = document.getElementById('searchInputDesktop');
-      const mobileSearch = document.getElementById('searchInputMobile');
-      const clearDesktop = document.getElementById('clearSearchDesktop');
-
-      function handleSearchInput(val) {
-        state.search = val;
-        if (desktopSearch.value !== val) desktopSearch.value = val;
-        if (mobileSearch.value !== val) mobileSearch.value = val;
-        clearDesktop.classList.toggle('hidden', !val);
-        renderCatalog();
-      }
-
-      desktopSearch.addEventListener('input', (e) => handleSearchInput(e.target.value));
-      mobileSearch.addEventListener('input', (e) => handleSearchInput(e.target.value));
-      clearDesktop.addEventListener('click', () => handleSearchInput(''));
-
-      // Sort selector
-      document.getElementById('sortSelect').addEventListener('change', (e) => {
-        state.sort = e.target.value;
-        renderCatalog();
-      });
-
-      // Reset filters button
-      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-        state.category = 'all';
-        state.search = '';
-        state.sort = 'featured';
-        desktopSearch.value = '';
-        mobileSearch.value = '';
-        clearDesktop.classList.add('hidden');
-        document.getElementById('sortSelect').value = 'featured';
-        renderCategoryPills();
-        renderCatalog();
-      });
-
-      // Hero promo code copy (with execCommand fallback for iFrame safety)
-      document.getElementById('heroPromoCopyBtn').addEventListener('click', () => {
-        const tempInput = document.createElement('input');
-        tempInput.value = 'SAVE10';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-        } catch (err) {
-          console.warn('Copy fallback:', err);
-        }
-        tempInput.remove();
-        document.getElementById('discountCodeInput').value = 'SAVE10';
-        showToast(t('toastCopied'));
-      });
-
-      // Delegated clicks on catalog & spotlight for Add to Cart & Quick View
-      document.addEventListener('click', (e) => {
-        const addBtn = e.target.closest('[data-quick-add]');
-        if (addBtn) {
-          addToCart(addBtn.dataset.quickAdd, 1);
-          return;
-        }
-
-        const qvTrigger = e.target.closest('[data-quick-view]');
-        if (qvTrigger) {
-          openQuickView(qvTrigger.dataset.quickView);
-          return;
-        }
-
-        const qtyBtn = e.target.closest('[data-qty-delta]');
-        if (qtyBtn) {
-          updateCartQty(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.qtyDelta));
-          return;
-        }
-
-        const removeBtn = e.target.closest('[data-remove-cart]');
-        if (removeBtn) {
-          removeCartItem(removeBtn.dataset.removeCart);
-        }
-      });
-
-      // Cart drawer open/close
-      document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
-      document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
-      document.getElementById('cartDrawerBackdrop').addEventListener('click', closeCartDrawer);
-
-      // Apply discount code
-      document.getElementById('applyDiscountBtn').addEventListener('click', () => {
-        const code = document.getElementById('discountCodeInput').value.trim().toUpperCase();
-        const msg = document.getElementById('discountStatusMsg');
-        if (DISCOUNT_CODES[code]) {
-          state.discountCode = code;
-          writeStorage(STORAGE_KEYS.DISCOUNT, code);
-          renderCart();
-        } else {
-          state.discountCode = '';
-          writeStorage(STORAGE_KEYS.DISCOUNT, '');
-          msg.textContent = t('discountInvalid');
-          msg.className = 'text-xs mt-1.5 text-rose-600 font-medium';
-          msg.classList.remove('hidden');
-          renderCart();
-        }
-      });
-
-      // Quick-view modal close & add
-      document.getElementById('closeQuickViewBtn').addEventListener('click', closeQuickView);
-      document.getElementById('quickViewModal').addEventListener('click', (e) => {
-        if (e.target.id === 'quickViewModal') closeQuickView();
-      });
-      document.getElementById('qvAddToCartBtn').addEventListener('click', () => {
-        if (state.activeQuickViewId) {
-          addToCart(state.activeQuickViewId, 1);
-          closeQuickView();
-        }
-      });
-
-      // Checkout modal open/close/submit
-      document.getElementById('proceedCheckoutBtn').addEventListener('click', () => {
-        closeCartDrawer();
-        openCheckoutModal();
-      });
-      document.getElementById('closeCheckoutBtn').addEventListener('click', closeCheckoutModal);
-      document.getElementById('checkoutModal').addEventListener('click', (e) => {
-        if (e.target.id === 'checkoutModal') closeCheckoutModal();
-      });
-
-      document.getElementById('checkoutForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (state.cart.length === 0) return;
-
-        const customerName = document.getElementById('customerName').value.trim();
-        const customerPhone = document.getElementById('customerPhone').value.trim();
-        const customerAddress = document.getElementById('customerAddress').value.trim();
-        const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'QR / Bank Transfer';
-        const totals = calculateCartTotals();
-
-        const orderItems = state.cart.map((entry) => {
-          const prod = PRODUCTS.find((p) => p.id === entry.id);
-          return {
-            id: entry.id,
-            name: prod ? (prod.name[state.lang] || prod.name.lo) : entry.id,
-            qty: entry.qty,
-            priceLAK: prod ? prod.priceLAK : 0
-          };
-        });
-
-        const orderRecord = {
-          orderId: 'VVL-' + Math.floor(100000 + Math.random() * 900000),
-          createdAt: new Date().toISOString(),
-          customerName,
-          customerPhone,
-          customerAddress,
-          paymentMethod,
-          discountCode: state.discountCode || null,
-          items: orderItems,
-          totals
+      const { subtotal, discount, shipping, total } = computeTotals();
+      const items = state.cart.map((item) => {
+        const p = PRODUCTS.find((prod) => prod.id === item.id);
+        const txt = p ? getProductText(p) : { name: item.id };
+        return {
+          id: item.id,
+          name: txt.name,
+          qty: item.qty,
+          price: p ? p.price : 0
         };
-
-        state.orders.unshift(orderRecord);
-        writeStorage(STORAGE_KEYS.ORDERS, state.orders);
-
-        // Clear cart
-        state.cart = [];
-        writeStorage(STORAGE_KEYS.CART, []);
-        renderCart();
-        updateOrdersBadge();
-
-        // Populate receipt view
-        const receiptCard = document.getElementById('receiptDetailsCard');
-        receiptCard.innerHTML = `
-          <div class="flex justify-between"><span class="text-slate-500">Order ID:</span><span class="font-bold text-slate-900">#${orderRecord.orderId}</span></div>
-          <div class="flex justify-between"><span class="text-slate-500">${t('labelName').replace(' *', '')}:</span><span class="font-semibold text-slate-800">${customerName}</span></div>
-          <div class="flex justify-between"><span class="text-slate-500">${t('labelPhone').replace(' *', '')}:</span><span class="font-semibold text-slate-800">${customerPhone}</span></div>
-          <div class="flex justify-between"><span class="text-slate-500">${t('labelPayment').replace(' *', '')}:</span><span class="font-semibold text-brand-700">${paymentMethod}</span></div>
-          <div class="border-t border-slate-200 pt-2 mt-2 space-y-1">
-            ${orderItems.map((it) => `<div class="flex justify-between text-xs"><span>${it.name} × ${it.qty}</span><span>${formatLAK(it.priceLAK * it.qty)}</span></div>`).join('')}
-          </div>
-          <div class="border-t border-slate-200 pt-2 flex justify-between text-sm font-extrabold text-slate-900">
-            <span>${t('grandTotal')}:</span>
-            <span class="text-emerald-700">${formatLAK(totals.grandTotal)}</span>
-          </div>
-        `;
-
-        document.getElementById('checkoutForm').reset();
-        document.getElementById('checkoutForm').classList.add('hidden');
-        document.getElementById('orderReceiptView').classList.remove('hidden');
       });
 
-      document.getElementById('closeReceiptDoneBtn').addEventListener('click', closeCheckoutModal);
+      const order = {
+        id: `ORD-${Date.now().toString().slice(-6)}`,
+        createdAt: new Date().toLocaleString(),
+        currency: 'LAK',
+        customer: {
+          name: document.getElementById('custName').value.trim(),
+          phone: document.getElementById('custPhone').value.trim(),
+          address: document.getElementById('custAddress').value.trim(),
+          paymentMethod: document.getElementById('custPayment').value
+        },
+        items,
+        subtotal,
+        discount,
+        shipping,
+        total,
+        status: 'NEW'
+      };
 
-      // Orders History modal
-      document.getElementById('openOrdersHistoryBtn').addEventListener('click', () => {
-        renderOrdersHistory();
-        const modal = document.getElementById('ordersHistoryModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      });
-      document.getElementById('closeOrdersHistoryBtn').addEventListener('click', () => {
-        const modal = document.getElementById('ordersHistoryModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      });
-      document.getElementById('ordersHistoryModal').addEventListener('click', (e) => {
-        if (e.target.id === 'ordersHistoryModal') {
-          e.currentTarget.classList.add('hidden');
-          e.currentTarget.classList.remove('flex');
-        }
-      });
+      state.orders.unshift(order);
+      state.cart = [];
+      state.promoCode = '';
+      saveState();
+      renderCart();
+      updateBadges();
+      closeCheckoutModal();
+      document.getElementById('checkoutForm').reset();
+
+      await dispatchOrderToWebhook(order);
+      showToast(t().toastOrderOk);
+      openOrdersModal();
     }
 
-    // Initialize application
-    function initApp() {
-      const savedLang = readStorage(STORAGE_KEYS.LANG, 'lo');
-      state.lang = I18N[savedLang] ? savedLang : 'lo';
-      document.getElementById('languageSelect').value = state.lang;
-
-      state.cart = readStorage(STORAGE_KEYS.CART, []);
-      state.orders = readStorage(STORAGE_KEYS.ORDERS, []);
-      state.discountCode = readStorage(STORAGE_KEYS.DISCOUNT, '');
-      if (state.discountCode) {
-        document.getElementById('discountCodeInput').value = state.discountCode;
+    function openOrdersModal() {
+      const dict = t();
+      const container = document.getElementById('ordersListContainer');
+      if (!state.orders.length) {
+        container.innerHTML = `<div class="empty" style="padding:32px 12px;">${dict.noOrders}</div>`;
+      } else {
+        container.innerHTML = state.orders
+          .map((ord) => `
+            <div class="order-card">
+              <div class="order-top">
+                <strong>${ord.id}</strong>
+                <span class="status-pill">${ord.status || 'NEW'}</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">${ord.createdAt} • ${ord.customer.name} (${ord.customer.phone})</div>
+              <div style="font-size:13px;margin-bottom:8px;">
+                ${ord.items.map((i) => `<div>• ${i.qty}x ${i.name} — ${formatPrice(i.price * i.qty)}</div>`).join('')}
+              </div>
+              <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;">
+                <span>${dict.total}</span>
+                <span>${formatPrice(ord.total)}</span>
+              </div>
+            </div>
+          `)
+          .join('');
       }
-
-      bindEvents();
-      applyLanguageUI();
+      document.getElementById('ordersModalBackdrop').classList.add('open');
     }
 
-    document.addEventListener('DOMContentLoaded', initApp);
+    function closeOrdersModal() {
+      document.getElementById('ordersModalBackdrop').classList.remove('open');
+    }
+
+    function updateBadges() {
+      const cartQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCount').textContent = cartQty;
+      document.getElementById('ordersCount').textContent = state.orders.length;
+    }
+
+    function handleBackdropClick(e, id, closeFn) {
+      if (e.target.id === id) closeFn();
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      saveState();
+      applyTranslations();
+    });
+
+    applyTranslations();
   </script>
 </body>
 </html>
