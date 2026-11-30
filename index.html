@@ -693,7 +693,7 @@
           <span id="addPayChannelBtnLabel"></span>
         </button>
 
-        <button class="btn-ghost" onclick="fetchProductsFromGoogleSheet(true)" title="Sync">
+        <button class="btn-ghost" onclick="syncAllFromGoogleSheet(true)" title="Sync">
           <span>🔄</span>
           <span id="syncProdBtnLabel"></span>
         </button>
@@ -1063,7 +1063,7 @@
 
     const ADMIN_PIN = '99922246';
     const CUSTOM_PRODUCTS_KEY = 'vs_custom_products';
-    const PAYMENT_CHANNELS_KEY = 'vs_payment_channels';
+    const PAYMENT_CHANNELS_KEY = 'vs_payment_channels_v2';
 
     let isAdmin = sessionStorage.getItem('vs_admin_mode') === '1';
     let editingProductId = null;
@@ -1279,7 +1279,7 @@
         toastPayAdded: 'ເພີ່ມຊ່ອງທາງຊຳລະເງິນແລ້ວ',
         toastPayUpdated: 'ແກ້ໄຂຊ່ອງທາງຊຳລະເງິນແລ້ວ',
         toastPayDeleted: 'ລົບຊ່ອງທາງຊຳລະເງິນແລ້ວ',
-        toastSynced: 'Sync ລາຍການສິນຄ້າສຳເລັດແລ້ວ',
+        toastSynced: 'Sync ຂໍ້ມູນສຳເລັດແລ້ວ',
         toastCopied: 'ຄັດລອກຂໍ້ມູນແລ້ວ',
         toastAdminOnly: 'ສະເພາະແອັດມິ້ນເທົ່ານັ້ນ',
         toastAdminIn: 'ເຂົ້າສູ່ໂໝດແອັດມິ້ນແລ້ວ',
@@ -1386,7 +1386,7 @@
         toastPayAdded: 'เพิ่มช่องทางชำระเงินแล้ว',
         toastPayUpdated: 'แก้ไขช่องทางชำระเงินแล้ว',
         toastPayDeleted: 'ลบช่องทางชำระเงินแล้ว',
-        toastSynced: 'Sync รายการสินค้าเรียบร้อยแล้ว',
+        toastSynced: 'Sync ข้อมูลเรียบร้อยแล้ว',
         toastCopied: 'คัดลอกข้อมูลแล้ว',
         toastAdminOnly: 'เฉพาะแอดมินเท่านั้น',
         toastAdminIn: 'เข้าสู่โหมดแอดมินแล้ว',
@@ -1493,7 +1493,7 @@
         toastPayAdded: 'Đã thêm kênh thanh toán',
         toastPayUpdated: 'Đã cập nhật kênh thanh toán',
         toastPayDeleted: 'Đã xóa kênh thanh toán',
-        toastSynced: 'Đã Sync sản phẩm thành công',
+        toastSynced: 'Đã Sync dữ liệu thành công',
         toastCopied: 'Đã sao chép',
         toastAdminOnly: 'Chỉ dành cho Admin',
         toastAdminIn: 'Đã bật chế độ Admin',
@@ -1600,7 +1600,7 @@
         toastPayAdded: 'Payment channel added',
         toastPayUpdated: 'Payment channel updated',
         toastPayDeleted: 'Payment channel deleted',
-        toastSynced: 'Synced products',
+        toastSynced: 'Synced data',
         toastCopied: 'Copied to clipboard',
         toastAdminOnly: 'Admin access required',
         toastAdminIn: 'Admin mode enabled',
@@ -1716,6 +1716,48 @@
       }
     }
 
+    async function syncPaymentChannelsToSheet() {
+      if (!GAS_ORDER_WEBHOOK_URL) return;
+      try {
+        await fetch(GAS_ORDER_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'save_payment_channels',
+            adminPin: ADMIN_PIN,
+            channels: state.paymentChannels
+          })
+        });
+      } catch (err) {
+        console.warn('Could not sync payment channels to sheet:', err);
+      }
+    }
+
+    async function fetchPaymentChannelsFromGoogleSheet() {
+      if (!GAS_ORDER_WEBHOOK_URL) return;
+      try {
+        const res = await fetch(`${GAS_ORDER_WEBHOOK_URL}?action=payment_channels&_=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.status === 'ok' && Array.isArray(data.channels) && data.channels.length) {
+          state.paymentChannels = data.channels;
+          saveState();
+          renderAdminPaymentChannels();
+          renderCheckoutPaymentDetails();
+        }
+      } catch (err) {
+        console.warn('Could not fetch payment channels from Google Sheets:', err);
+      }
+    }
+
+    async function syncAllFromGoogleSheet(notify = false) {
+      await Promise.all([
+        fetchProductsFromGoogleSheet(false),
+        fetchPaymentChannelsFromGoogleSheet()
+      ]);
+      if (notify) showToast(t().toastSynced);
+    }
+
     function renderAdminPaymentChannels() {
       const dict = t();
       const grid = document.getElementById('adminPayChannelGrid');
@@ -1782,7 +1824,7 @@
       document.getElementById('payChannelModalBackdrop').classList.add('open');
     }
 
-    function deletePayChannel(id) {
+    async function deletePayChannel(id) {
       if (!requireAdmin()) return;
       state.paymentChannels = state.paymentChannels.filter((c) => c.id !== id);
       if (selectedCheckoutChannelId === id) selectedCheckoutChannelId = null;
@@ -1790,6 +1832,7 @@
       renderAdminPaymentChannels();
       renderCheckoutPaymentDetails();
       showToast(t().toastPayDeleted);
+      await syncPaymentChannelsToSheet();
     }
 
     function handleQrFileUpload(event) {
@@ -1804,7 +1847,7 @@
       reader.readAsDataURL(file);
     }
 
-    function submitPayChannel(e) {
+    async function submitPayChannel(e) {
       e.preventDefault();
       if (!requireAdmin()) return;
 
@@ -1825,6 +1868,7 @@
         renderCheckoutPaymentDetails();
         closePayChannelModal();
         showToast(t().toastPayUpdated);
+        await syncPaymentChannelsToSheet();
         return;
       }
 
@@ -1845,6 +1889,7 @@
       renderCheckoutPaymentDetails();
       closePayChannelModal();
       showToast(t().toastPayAdded);
+      await syncPaymentChannelsToSheet();
     }
 
     function getFilteredChannelsForMethod(method) {
@@ -2295,7 +2340,7 @@
     async function fetchProductsFromGoogleSheet(notify = false) {
       if (!GAS_ORDER_WEBHOOK_URL) return;
       try {
-        const res = await fetch(`${GAS_ORDER_WEBHOOK_URL}?action=products`);
+        const res = await fetch(`${GAS_ORDER_WEBHOOK_URL}?action=products&_=${Date.now()}`);
         const data = await res.json();
         if (data && data.status === 'ok' && Array.isArray(data.products)) {
           state.remoteProducts = data.products;
@@ -2630,7 +2675,7 @@
 
     applyTranslations();
     syncAdminUI();
-    fetchProductsFromGoogleSheet(false);
+    syncAllFromGoogleSheet(false);
   </script>
 </body>
 </html>
