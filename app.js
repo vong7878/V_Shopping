@@ -35,7 +35,7 @@ const DEFAULT_PAYMENT_CHANNELS = [
     name: 'BCEL One QR Code',
     account: '2001212663151',
     holder: 'SAISATHONE VONGVILAY',
-    qrUrl: 'https://lh3.googleusercontent.com/d/1W0tUo4JVqIdeGpKdNbkRJZpJR08ZUby5',
+    qrUrl: 'https://drive.google.com/file/d/1W0tUo4JVqIdeGpKdNbkRJZpJR08ZUby5/view?usp=drive_link',
     note: 'ສະແກນ QR Code ແລ້ວແຄັບໜ້າຈໍໃບບິນສົ່ງໃນ WhatsApp'
   },
   {
