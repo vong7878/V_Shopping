@@ -1856,6 +1856,39 @@
     applyTranslations();
     syncAdminUI();
     fetchProductsFromGoogleSheet(false);
+    async function cancelCustomerOrder(orderId) {
+  const dict = t();
+  const target = state.orders.find((o) => o.id === orderId);
+  if (!target) return;
+
+  const confirmed = confirm(`${dict.confirmCancelOrder} (${orderId})`);
+  if (!confirmed) return;
+
+  state.orders = state.orders.filter((o) => o.id !== orderId);
+  saveState();
+  updateBadges();
+  openOrdersModal();
+  showToast(`${dict.toastOrderCancelled} (${orderId})`);
+
+  if (GAS_ORDER_WEBHOOK_URL) {
+    try {
+      await fetch(GAS_ORDER_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'cancel_order',
+          orderId: target.id,
+          customer: target.customer,
+          total: target.total,
+          cancelledAt: new Date().toISOString()
+        })
+      });
+    } catch (err) {
+      console.warn('Could not notify order cancellation:', err);
+    }
+  }
+}
   </script>
 </body>
 </html>
