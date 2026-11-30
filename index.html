@@ -235,6 +235,24 @@
     }
     .btn-view:hover { background: #e2e8f0; }
 
+    .admin-card-actions {
+      display: none; gap: 6px; margin-top: 8px; padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    body.admin-active .admin-card-actions { display: flex; }
+
+    .btn-admin-edit {
+      flex: 1; padding: 6px 8px; border-radius: 8px; font-size: 12px;
+      font-weight: 700; background: var(--accent-soft); color: var(--accent);
+    }
+    .btn-admin-edit:hover { background: #dbeafe; }
+
+    .btn-admin-del {
+      flex: 1; padding: 6px 8px; border-radius: 8px; font-size: 12px;
+      font-weight: 700; background: #fef2f2; color: var(--danger);
+    }
+    .btn-admin-del:hover { background: #fee2e2; }
+
     .empty {
       grid-column: 1 / -1; text-align: center; padding: 60px 20px;
       background: var(--surface); border: 1px dashed var(--border);
@@ -424,7 +442,9 @@
           <option value="en">English</option>
         </select>
 
-        <button class="btn-ghost" onclick="openAddProductModal()">
+        <button class="btn-ghost" id="adminToggleBtn" onclick="toggleAdminMode()"></button>
+
+        <button class="btn-ghost" id="addProdBtn" style="display: none;" onclick="openAddProductModal()">
           <span>➕</span>
           <span id="addProdBtnLabel"></span>
         </button>
@@ -627,7 +647,7 @@
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="submit" class="btn-accent" style="flex:1;justify-content:center;padding:12px;" id="saveProdBtn"></button>
-          <button type="button" class="btn-ghost" onclick="clearCustomProducts()" id="clearCustomProdBtn"></button>
+          <button type="button" class="btn-ghost" id="clearCustomProdBtn" style="display:none;" onclick="clearCustomProducts()"></button>
         </div>
       </form>
     </div>
@@ -697,7 +717,10 @@
       email: 'Saisathomevongvilay@gmail.com'
     };
 
+    const ADMIN_PIN = 'admin123';
     const CUSTOM_PRODUCTS_KEY = 'vs_custom_products';
+    let isAdmin = sessionStorage.getItem('vs_admin_mode') === '1';
+    let editingProductId = null;
 
     const PRODUCTS = [
       {
@@ -790,7 +813,11 @@
       lo: {
         topbar: '✨ ສົ່ງໄວທົ່ວປະເທດ • ໃຊ້ໂຄ້ດ SAVE10 ຫຼຸດທັນທີ 10% • WhatsApp: +8562096944959',
         brandSub: 'ຮ້ານຄ້າອອນລາຍນ໌ຄົບວົງຈອນ',
+        adminLogin: '🔒 Admin',
+        adminLogout: '🔓 Admin (ອອກ)',
         addProdBtn: 'ໂພດສິນຄ້າ',
+        editProdBtn: 'ແກ້ໄຂ',
+        delProdBtn: 'ລົບ',
         syncProdBtn: 'ດຶງ Sheets',
         ordersBtn: 'ປະຫວັດບິນ',
         cartBtn: 'ກະຕ່າ',
@@ -822,6 +849,7 @@
         total: 'ຍອດຊຳລະທັງໝົດ',
         checkoutBtn: 'ດຳເນີນການສັ່ງຊື້',
         addProdModalTitle: 'ໂພດສິນຄ້າໃໝ່ເຂົ້າຮ້ານ',
+        editProdModalTitle: 'ແກ້ໄຂຂໍ້ມູນສິນຄ້າ',
         lblProdName: 'ຊື່ສິນຄ້າ',
         lblProdPrice: 'ລາຄາ (LAK)',
         lblProdCategory: 'ໝວດໝູ່',
@@ -855,14 +883,24 @@
         toastCartEmpty: 'ກະລຸນາເພີ່ມສິນຄ້າໃສ່ກະຕ່າກ່ອນ',
         toastOrderOk: 'ສັ່ງຊື້ສຳເລັດ ແລະ ສົ່ງບິນໄປຫາຮ້ານແລ້ວ',
         toastProdAdded: 'ໂພດສິນຄ້າໃໝ່ສຳເລັດແລ້ວ',
+        toastProdUpdated: 'ແກ້ໄຂຂໍ້ມູນສິນຄ້າສຳເລັດແລ້ວ',
+        toastProdDeleted: 'ລົບສິນຄ້າສຳເລັດແລ້ວ',
         toastProdCleared: 'ລ້າງສິນຄ້າທີ່ໂພດເອງແລ້ວ',
         toastSynced: 'ອັບເດດລາຍການສິນຄ້າຈາກ Google Sheets ແລ້ວ',
-        toastCopied: 'ຄັດລອກຂໍ້ມູນແລ້ວ'
+        toastCopied: 'ຄັດລອກຂໍ້ມູນແລ້ວ',
+        toastAdminOnly: 'ສະເພາະແອັດມິ້ນເທົ່ານັ້ນ',
+        toastAdminIn: 'ເຂົ້າສູ່ໂໝດແອັດມິ້ນແລ້ວ',
+        toastAdminOut: 'ອອກຈາກໂໝດແອັດມິ້ນແລ້ວ',
+        toastAdminWrongPin: 'ລະຫັດແອັດມິ້ນບໍ່ຖືກຕ້ອງ'
       },
       th: {
         topbar: '✨ ส่งไวทั่วประเทศ • ใช้โค้ด SAVE10 ลดทันที 10% • WhatsApp: +8562096944959',
         brandSub: 'ร้านค้าออนไลน์ครบวงจร',
+        adminLogin: '🔒 Admin',
+        adminLogout: '🔓 Admin (ออก)',
         addProdBtn: 'โพสต์สินค้า',
+        editProdBtn: 'แก้ไข',
+        delProdBtn: 'ลบ',
         syncProdBtn: 'ซิงก์ Sheets',
         ordersBtn: 'ประวัติคำสั่งซื้อ',
         cartBtn: 'ตะกร้า',
@@ -894,6 +932,7 @@
         total: 'ยอดชำระทั้งหมด',
         checkoutBtn: 'ดำเนินการสั่งซื้อ',
         addProdModalTitle: 'โพสต์สินค้าใหม่เข้าร้าน',
+        editProdModalTitle: 'แก้ไขข้อมูลสินค้า',
         lblProdName: 'ชื่อสินค้า',
         lblProdPrice: 'ราคา (LAK)',
         lblProdCategory: 'หมวดหมู่',
@@ -927,14 +966,24 @@
         toastCartEmpty: 'กรุณาเพิ่มสินค้าลงตะกร้าก่อน',
         toastOrderOk: 'สั่งซื้อสำเร็จและส่งบิลไปยังร้านแล้ว',
         toastProdAdded: 'โพสต์สินค้าใหม่สำเร็จแล้ว',
+        toastProdUpdated: 'แก้ไขข้อมูลสินค้าสำเร็จแล้ว',
+        toastProdDeleted: 'ลบสินค้าสำเร็จแล้ว',
         toastProdCleared: 'ล้างสินค้าที่โพสต์เองแล้ว',
         toastSynced: 'อัปเดตรายการสินค้าจาก Google Sheets แล้ว',
-        toastCopied: 'คัดลอกข้อมูลแล้ว'
+        toastCopied: 'คัดลอกข้อมูลแล้ว',
+        toastAdminOnly: 'เฉพาะแอดมินเท่านั้น',
+        toastAdminIn: 'เข้าสู่โหมดแอดมินแล้ว',
+        toastAdminOut: 'ออกจากโหมดแอดมินแล้ว',
+        toastAdminWrongPin: 'รหัสแอดมินไม่ถูกต้อง'
       },
       vi: {
         topbar: '✨ Giao hàng nhanh • Mã SAVE10 giảm 10% • WhatsApp: +8562096944959',
         brandSub: 'Cửa hàng trực tuyến toàn diện',
+        adminLogin: '🔒 Admin',
+        adminLogout: '🔓 Admin (Thoát)',
         addProdBtn: 'Đăng sản phẩm',
+        editProdBtn: 'Sửa',
+        delProdBtn: 'Xóa',
         syncProdBtn: 'Đồng bộ Sheets',
         ordersBtn: 'Đơn đã đặt',
         cartBtn: 'Giỏ hàng',
@@ -966,6 +1015,7 @@
         total: 'Tổng thanh toán',
         checkoutBtn: 'Tiến hành đặt hàng',
         addProdModalTitle: 'Đăng sản phẩm mới',
+        editProdModalTitle: 'Chỉnh sửa sản phẩm',
         lblProdName: 'Tên sản phẩm',
         lblProdPrice: 'Giá (LAK)',
         lblProdCategory: 'Danh mục',
@@ -999,14 +1049,24 @@
         toastCartEmpty: 'Vui lòng thêm sản phẩm vào giỏ trước',
         toastOrderOk: 'Đặt hàng thành công và đã gửi thông báo',
         toastProdAdded: 'Đã đăng sản phẩm mới',
+        toastProdUpdated: 'Đã cập nhật sản phẩm',
+        toastProdDeleted: 'Đã xóa sản phẩm',
         toastProdCleared: 'Đã xóa sản phẩm tự đăng',
         toastSynced: 'Đã đồng bộ sản phẩm từ Google Sheets',
-        toastCopied: 'Đã sao chép'
+        toastCopied: 'Đã sao chép',
+        toastAdminOnly: 'Chỉ dành cho Admin',
+        toastAdminIn: 'Đã bật chế độ Admin',
+        toastAdminOut: 'Đã tắt chế độ Admin',
+        toastAdminWrongPin: 'Mã PIN Admin không đúng'
       },
       en: {
         topbar: '✨ Fast delivery • Code SAVE10 for 10% off • WhatsApp: +8562096944959',
         brandSub: 'Modern Online Storefront',
+        adminLogin: '🔒 Admin',
+        adminLogout: '🔓 Admin (Exit)',
         addProdBtn: 'Post Product',
+        editProdBtn: 'Edit',
+        delProdBtn: 'Delete',
         syncProdBtn: 'Sync Sheets',
         ordersBtn: 'Orders',
         cartBtn: 'Cart',
@@ -1038,6 +1098,7 @@
         total: 'Total',
         checkoutBtn: 'Proceed to Checkout',
         addProdModalTitle: 'Post New Store Product',
+        editProdModalTitle: 'Edit Store Product',
         lblProdName: 'Product Name',
         lblProdPrice: 'Price (LAK)',
         lblProdCategory: 'Category',
@@ -1071,9 +1132,15 @@
         toastCartEmpty: 'Add at least one item first',
         toastOrderOk: 'Order placed and sent to store',
         toastProdAdded: 'New product posted',
+        toastProdUpdated: 'Product updated',
+        toastProdDeleted: 'Product deleted',
         toastProdCleared: 'Cleared custom products',
         toastSynced: 'Synced products from Google Sheets',
-        toastCopied: 'Copied to clipboard'
+        toastCopied: 'Copied to clipboard',
+        toastAdminOnly: 'Admin access required',
+        toastAdminIn: 'Admin mode enabled',
+        toastAdminOut: 'Admin mode exited',
+        toastAdminWrongPin: 'Incorrect admin PIN'
       }
     };
 
@@ -1086,6 +1153,57 @@
       customProducts: JSON.parse(localStorage.getItem(CUSTOM_PRODUCTS_KEY) || '[]'),
       remoteProducts: []
     };
+
+    function requireAdmin() {
+      if (!isAdmin) {
+        showToast(t().toastAdminOnly);
+        return false;
+      }
+      return true;
+    }
+
+    function toggleAdminMode() {
+      if (isAdmin) {
+        isAdmin = false;
+        editingProductId = null;
+        sessionStorage.removeItem('vs_admin_mode');
+        syncAdminUI();
+        showToast(t().toastAdminOut);
+        return;
+      }
+
+      const entered = prompt('Admin PIN:');
+      if (entered === null) return;
+
+      if (entered === ADMIN_PIN) {
+        isAdmin = true;
+        sessionStorage.setItem('vs_admin_mode', '1');
+        syncAdminUI();
+        showToast(t().toastAdminIn);
+      } else {
+        showToast(t().toastAdminWrongPin);
+      }
+    }
+
+    function syncAdminUI() {
+      const dict = t();
+      document.body.classList.toggle('admin-active', isAdmin);
+
+      const adminBtn = document.getElementById('adminToggleBtn');
+      const addBtn = document.getElementById('addProdBtn');
+      const clearBtn = document.getElementById('clearCustomProdBtn');
+
+      if (adminBtn) adminBtn.textContent = isAdmin ? dict.adminLogout : dict.adminLogin;
+      if (addBtn) addBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+      if (clearBtn) clearBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+
+      if (!isAdmin) {
+        editingProductId = null;
+        closeAddProductModal();
+      }
+
+      renderProducts();
+    }
 
     function getAllProducts() {
       return [...state.customProducts, ...state.remoteProducts, ...PRODUCTS];
@@ -1155,6 +1273,7 @@
       document.getElementById('langSelect').value = state.lang;
       document.getElementById('topbarText').textContent = dict.topbar;
       document.getElementById('brandSub').textContent = dict.brandSub;
+      document.getElementById('adminToggleBtn').textContent = isAdmin ? dict.adminLogout : dict.adminLogin;
       document.getElementById('addProdBtnLabel').textContent = dict.addProdBtn;
       document.getElementById('syncProdBtnLabel').textContent = dict.syncProdBtn;
       document.getElementById('ordersBtnLabel').textContent = dict.ordersBtn;
@@ -1180,7 +1299,9 @@
       document.getElementById('shippingLabel').textContent = dict.shipping;
       document.getElementById('totalLabel').textContent = dict.total;
       document.getElementById('checkoutBtn').textContent = dict.checkoutBtn;
-      document.getElementById('addProdModalTitle').textContent = dict.addProdModalTitle;
+      document.getElementById('addProdModalTitle').textContent = editingProductId
+        ? dict.editProdModalTitle
+        : dict.addProdModalTitle;
       document.getElementById('lblProdName').textContent = dict.lblProdName;
       document.getElementById('lblProdPrice').textContent = dict.lblProdPrice;
       document.getElementById('lblProdCategory').textContent = dict.lblProdCategory;
@@ -1277,6 +1398,7 @@
       grid.innerHTML = list
         .map((p) => {
           const txt = getProductText(p);
+          const isCustom = state.customProducts.some((c) => c.id === p.id);
           return `
             <article class="card">
               <div class="card-media" onclick="openProductModal('${p.id}')">
@@ -1295,6 +1417,12 @@
                   <button class="btn-add" onclick="addToCart('${p.id}')">${dict.addToCart}</button>
                   <button class="btn-view" onclick="openProductModal('${p.id}')">${dict.quickView}</button>
                 </div>
+                ${isCustom ? `
+                  <div class="admin-card-actions">
+                    <button class="btn-admin-edit" onclick="editCustomProduct('${p.id}')">✏️ ${dict.editProdBtn}</button>
+                    <button class="btn-admin-del" onclick="deleteCustomProduct('${p.id}')">🗑 ${dict.delProdBtn}</button>
+                  </div>
+                ` : ''}
               </div>
             </article>
           `;
@@ -1303,15 +1431,47 @@
     }
 
     function openAddProductModal() {
+      if (!requireAdmin()) return;
+      editingProductId = null;
+      document.getElementById('addProdModalTitle').textContent = t().addProdModalTitle;
+      document.getElementById('addProductForm').reset();
       document.getElementById('addProductModalBackdrop').classList.add('open');
     }
 
     function closeAddProductModal() {
+      editingProductId = null;
       document.getElementById('addProductModalBackdrop').classList.remove('open');
+    }
+
+    function editCustomProduct(id) {
+      if (!requireAdmin()) return;
+      const target = state.customProducts.find((p) => p.id === id);
+      if (!target) return;
+      const txt = getProductText(target);
+      editingProductId = id;
+      document.getElementById('addProdModalTitle').textContent = t().editProdModalTitle;
+      document.getElementById('prodName').value = txt.name;
+      document.getElementById('prodPrice').value = target.price;
+      document.getElementById('prodCategory').value = target.category;
+      document.getElementById('prodBadge').value = target.badge || '';
+      document.getElementById('prodImg').value = target.img || '';
+      document.getElementById('prodDesc').value = txt.desc;
+      document.getElementById('addProductModalBackdrop').classList.add('open');
+    }
+
+    function deleteCustomProduct(id) {
+      if (!requireAdmin()) return;
+      state.customProducts = state.customProducts.filter((p) => p.id !== id);
+      saveState();
+      renderProducts();
+      renderCart();
+      showToast(t().toastProdDeleted);
     }
 
     async function submitNewProduct(e) {
       e.preventDefault();
+      if (!requireAdmin()) return;
+
       const name = document.getElementById('prodName').value.trim();
       const price = Number(document.getElementById('prodPrice').value || 0);
       const category = document.getElementById('prodCategory').value;
@@ -1320,6 +1480,32 @@
         (document.getElementById('prodImg').value || '').trim() ||
         'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80';
       const desc = document.getElementById('prodDesc').value.trim();
+
+      if (editingProductId) {
+        state.customProducts = state.customProducts.map((p) => {
+          if (p.id !== editingProductId) return p;
+          return {
+            ...p,
+            category,
+            price,
+            badge,
+            img,
+            i18n: {
+              lo: { name, desc },
+              th: { name, desc },
+              vi: { name, desc },
+              en: { name, desc }
+            }
+          };
+        });
+        saveState();
+        renderProducts();
+        renderCart();
+        closeAddProductModal();
+        document.getElementById('addProductForm').reset();
+        showToast(t().toastProdUpdated);
+        return;
+      }
 
       const newProd = {
         id: `custom-${Date.now()}`,
@@ -1370,6 +1556,7 @@
     }
 
     function clearCustomProducts() {
+      if (!requireAdmin()) return;
       state.customProducts = [];
       saveState();
       renderProducts();
@@ -1662,9 +1849,11 @@
       state.lang = e.target.value;
       saveState();
       applyTranslations();
+      syncAdminUI();
     });
 
     applyTranslations();
+    syncAdminUI();
     fetchProductsFromGoogleSheet(false);
   </script>
 </body>
