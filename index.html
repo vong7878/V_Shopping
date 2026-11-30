@@ -523,6 +523,7 @@
       font-weight: 800;
       color: var(--text);
       margin-bottom: 10px;
+      word-break: break-word;
     }
     .channel-select-list {
       display: grid;
@@ -943,13 +944,13 @@
           </div>
           <div class="form-group">
             <label for="payChannelName" id="lblPayChannelName"></label>
-            <input type="text" id="payChannelName" required placeholder="BCEL One QR / Momo / ZaloPay..." />
+            <input type="text" id="payChannelName" required placeholder="BCEL One QR / Mastercard & Credit Card..." />
           </div>
         </div>
         <div class="form-grid">
           <div class="form-group">
             <label for="payChannelAccount" id="lblPayChannelAccount"></label>
-            <input type="text" id="payChannelAccount" required placeholder="020-xxxx / Wallet ID / Phone" />
+            <input type="text" id="payChannelAccount" required placeholder="2001212663151 / +8562096944959" />
           </div>
           <div class="form-group">
             <label for="payChannelHolder" id="lblPayChannelHolder"></label>
@@ -1074,19 +1075,19 @@
         id: 'pay-qr-1',
         type: 'qr',
         name: 'BCEL One QR Code',
-        account: '020-9694-4959',
+        account: '2001212663151',
         holder: 'SAISATHONE VONGVILAY',
-        qrUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=VONGVILAY-STORE-BCEL-02096944959',
+        qrUrl: 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=2001212663151',
         note: 'ສະແກນ QR Code ແລ້ວແຄັບໜ້າຈໍໃບບິນສົ່ງໃນ WhatsApp'
       },
       {
         id: 'pay-wallet-1',
         type: 'wallet',
-        name: 'Online Wallet / WhatsApp Pay',
+        name: 'Mastercard & Credit Card Wallet',
         account: '+8562096944959',
         holder: 'Von Dl (@Von7878)',
         qrUrl: '',
-        note: 'ໂອນຜ່ານກະເປົາອອນໄລນ໌ ຫຼື ຕິດຕໍ່ຢືນຢັນຍອດທີ່ເບີ +8562096944959'
+        note: 'ຮອງຮັບບັດ Mastercard / ບັດເຄຣດິດ (Credit Card) — ກົດສັ່ງຊື້ແລ້ວສົ່ງບິນໃນ WhatsApp ເພື່ອຮັບລິ້ງ/ຄຳແນະນຳຊຳລະບັດ'
       }
     ];
 
@@ -1184,7 +1185,7 @@
         adminLogin: '🔒 Admin',
         adminLogout: '🔓 Admin (ອອກ)',
         addProdBtn: 'ໂພດສິນຄ້າ',
-        addPayChannelBtn: 'QR & ກະເປົາ',
+        addPayChannelBtn: 'QR & ບັດ/ກະເປົາ',
         editProdBtn: 'ແກ້ໄຂ',
         delProdBtn: 'ລົບ',
         syncProdBtn: 'Sync',
@@ -1192,7 +1193,7 @@
         cartBtn: 'ກະຕ່າ',
         heroPill: 'ຊຸດສິນຄ້າຄຸນນະພາບຄັດສັນພິເສດ',
         heroTitle: 'ຊື້ເຄື່ອງອອນລາຍນ໌ງ່າຍ ວ່ອງໄວ ແລະ ໝັ້ນໃຈໄດ້',
-        heroDesc: 'ເລືອກຊົມສິນຄ້າອຸປະກອນເອເລັກໂທຣນິກ, ເຄື່ອງໃຊ້ໃນເຮືອນ ແລະ ອຸປະກອນເສີມ ພ້ອມເລືອກບໍລິສັດຂົນສົ່ງ, ຊຳລະຜ່ານ QR / ກະເປົາອອນໄລນ໌ ແລະ ສົ່ງບິນ.',
+        heroDesc: 'ເລືອກຊົມສິນຄ້າອຸປະກອນເອເລັກໂທຣນິກ, ເຄື່ອງໃຊ້ໃນເຮືອນ ແລະ ອຸປະກອນເສີມ ພ້ອມເລືອກບໍລິສັດຂົນສົ່ງ, ຊຳລະຜ່ານ QR / Mastercard & Credit Card ແລະ ສົ່ງບິນ.',
         heroShopCta: 'ເລືອກຊື້ສິນຄ້າ',
         heroPromoCta: 'ໃຊ້ໂຄ້ດ SAVE10',
         stat1: 'ສິນຄ້າຄັດສັນຄຸນນະພາບ',
@@ -1228,16 +1229,16 @@
         lblProdDesc: 'ລາຍລະອຽດສິນຄ້າ',
         saveProdBtn: 'ບັນທຶກສິນຄ້າ',
         clearCustomProdBtn: 'ລ້າງສິນຄ້າທີ່ໂພດເອງ',
-        adminPayPanelTitle: 'ຈັດການ QR Code ແລະ ກະເປົາອອນໄລນ໌ (ສະແດງໃຫ້ລູກຄ້າຊຳລະ)',
-        adminPayAddBtn: 'ເພີ່ມ QR / ກະເປົາ',
-        payChannelAddTitle: 'ເພີ່ມຊ່ອງທາງ QR Code / ກະເປົາອອນໄລນ໌',
+        adminPayPanelTitle: 'ຈັດການ QR Code ແລະ Mastercard & Credit Card (ສະແດງໃຫ້ລູກຄ້າຊຳລະ)',
+        adminPayAddBtn: 'ເພີ່ມ QR / ບັດ',
+        payChannelAddTitle: 'ເພີ່ມຊ່ອງທາງ QR Code / Mastercard & Credit Card',
         payChannelEditTitle: 'ແກ້ໄຂຊ່ອງທາງຊຳລະເງິນ',
         lblPayChannelType: 'ປະເພດຊ່ອງທາງ',
         optPayTypeQr: 'QR Code ທະນາຄານ / ການໂອນ',
-        optPayTypeWallet: 'ກະເປົາອອນໄລນ໌ (Online Wallet)',
-        lblPayChannelName: 'ຊື່ຊ່ອງທາງ (ເຊັ່ນ BCEL QR, Momo)',
-        lblPayChannelAccount: 'ເລກບັນຊີ / ໝາຍເລກກະເປົາ / ເບີ',
-        lblPayChannelHolder: 'ຊື່ເຈົ້າຂອງບັນຊີ / ກະເປົາ',
+        optPayTypeWallet: 'Mastercard & Credit Card / ກະເປົາອອນໄລນ໌',
+        lblPayChannelName: 'ຊື່ຊ່ອງທາງ (ເຊັ່ນ BCEL QR, Mastercard & Credit Card)',
+        lblPayChannelAccount: 'ເລກບັນຊີ / ໝາຍເລກບັດຫຼືກະເປົາ / ເບີ',
+        lblPayChannelHolder: 'ຊື່ເຈົ້າຂອງບັນຊີ / ບັດ',
         lblPayChannelQrUrl: 'ລິ້ງຮູບ QR Code (URL)',
         lblPayChannelQrFile: 'ຫຼື ເລືອກໄຟລ໌ຮູບ QR Code ຈາກເຄື່ອງ',
         lblPayChannelNote: 'ຄຳແນະນຳໃຫ້ລູກຄ້າ',
@@ -1250,7 +1251,7 @@
         lblPayment: 'ວິທີຊຳລະເງິນ',
         payCod: 'ຈ່າຍປາຍທາງ (COD)',
         payBank: 'ໂອນຜ່ານທະນາຄານ / QR Code',
-        payWallet: 'ກະເປົາອອນໄລນ໌ (Online Wallet)',
+        payWallet: 'Mastercard & Credit Card (ບັດມັສເຕີກາດ / ເຄຣດິດກາດ)',
         checkoutCourierLabel: 'ບໍລິສັດຂົນສົ່ງທີ່ເລືອກ',
         confirmOrderBtn: 'ຢືນຢັນສັ່ງຊື້ ແລະ ສົ່ງບິນ',
         ordersModalTitle: 'ປະຫວັດການສັ່ງຊື້',
@@ -1291,7 +1292,7 @@
         adminLogin: '🔒 Admin',
         adminLogout: '🔓 Admin (ออก)',
         addProdBtn: 'โพสต์สินค้า',
-        addPayChannelBtn: 'QR & กระเป๋า',
+        addPayChannelBtn: 'QR & บัตร/กระเป๋า',
         editProdBtn: 'แก้ไข',
         delProdBtn: 'ลบ',
         syncProdBtn: 'Sync',
@@ -1299,7 +1300,7 @@
         cartBtn: 'ตะกร้า',
         heroPill: 'สินค้าคุณภาพคัดสรรพิเศษ',
         heroTitle: 'ช้อปออนไลน์ง่าย รวดเร็ว และมั่นใจได้',
-        heroDesc: 'เลือกชมสินค้าอิเล็กทรอนิกส์ ของใช้ในบ้าน และอุปกรณ์เสริม พร้อมเลือกขนส่ง ชำระผ่าน QR / กระเป๋าออนไลน์ และส่งบิล.',
+        heroDesc: 'เลือกชมสินค้าอิเล็กทรอนิกส์ ของใช้ในบ้าน และอุปกรณ์เสริม พร้อมเลือกขนส่ง ชำระผ่าน QR / Mastercard & Credit Card และส่งบิล.',
         heroShopCta: 'เลือกซื้อสินค้า',
         heroPromoCta: 'ใช้โค้ด SAVE10',
         stat1: 'สินค้าคุณภาพคัดสรร',
@@ -1335,16 +1336,16 @@
         lblProdDesc: 'รายละเอียดสินค้า',
         saveProdBtn: 'บันทึกสินค้า',
         clearCustomProdBtn: 'ล้างสินค้าที่โพสต์เอง',
-        adminPayPanelTitle: 'จัดการ QR Code และกระเป๋าออนไลน์ (แสดงให้ลูกค้าชำระ)',
-        adminPayAddBtn: 'เพิ่ม QR / กระเป๋า',
-        payChannelAddTitle: 'เพิ่มช่องทาง QR Code / กระเป๋าออนไลน์',
+        adminPayPanelTitle: 'จัดการ QR Code และ Mastercard & Credit Card (แสดงให้ลูกค้าชำระ)',
+        adminPayAddBtn: 'เพิ่ม QR / บัตร',
+        payChannelAddTitle: 'เพิ่มช่องทาง QR Code / Mastercard & Credit Card',
         payChannelEditTitle: 'แก้ไขช่องทางชำระเงิน',
         lblPayChannelType: 'ประเภทช่องทาง',
         optPayTypeQr: 'QR Code ธนาคาร / การโอน',
-        optPayTypeWallet: 'กระเป๋าออนไลน์ (Online Wallet)',
-        lblPayChannelName: 'ชื่อช่องทาง (เช่น BCEL QR, Momo)',
-        lblPayChannelAccount: 'เลขบัญชี / เลขกระเป๋า / เบอร์',
-        lblPayChannelHolder: 'ชื่อเจ้าของบัญชี / กระเป๋า',
+        optPayTypeWallet: 'Mastercard & Credit Card / กระเป๋าออนไลน์',
+        lblPayChannelName: 'ชื่อช่องทาง (เช่น BCEL QR, Mastercard & Credit Card)',
+        lblPayChannelAccount: 'เลขบัญชี / เลขบัตรหรือกระเป๋า / เบอร์',
+        lblPayChannelHolder: 'ชื่อเจ้าของบัญชี / บัตร',
         lblPayChannelQrUrl: 'ลิงก์รูป QR Code (URL)',
         lblPayChannelQrFile: 'หรืออัปโหลดไฟล์รูป QR Code จากเครื่อง',
         lblPayChannelNote: 'คำแนะนำให้ลูกค้า',
@@ -1357,7 +1358,7 @@
         lblPayment: 'วิธีชำระเงิน',
         payCod: 'เก็บเงินปลายทาง (COD)',
         payBank: 'โอนผ่านธนาคาร / QR Code',
-        payWallet: 'กระเป๋าออนไลน์ (Online Wallet)',
+        payWallet: 'Mastercard & Credit Card (บัตรมาสเตอร์การ์ด / บัตรเครดิต)',
         checkoutCourierLabel: 'บริษัทขนส่งที่เลือก',
         confirmOrderBtn: 'ยืนยันคำสั่งซื้อและส่งบิล',
         ordersModalTitle: 'ประวัติการสั่งซื้อ',
@@ -1398,7 +1399,7 @@
         adminLogin: '🔒 Admin',
         adminLogout: '🔓 Admin (Thoát)',
         addProdBtn: 'Đăng sản phẩm',
-        addPayChannelBtn: 'QR & Ví',
+        addPayChannelBtn: 'QR & Thẻ/Ví',
         editProdBtn: 'Sửa',
         delProdBtn: 'Xóa',
         syncProdBtn: 'Sync',
@@ -1406,7 +1407,7 @@
         cartBtn: 'Giỏ hàng',
         heroPill: 'Sản phẩm chọn lọc chất lượng cao',
         heroTitle: 'Mua sắm trực tuyến nhanh chóng và tiện lợi',
-        heroDesc: 'Khám phá thiết bị điện tử, đồ gia dụng và phụ kiện với chọn đơn vị vận chuyển, thanh toán QR / Ví điện tử và gửi đơn.',
+        heroDesc: 'Khám phá thiết bị điện tử, đồ gia dụng và phụ kiện với chọn đơn vị vận chuyển, thanh toán QR / Mastercard & Credit Card và gửi đơn.',
         heroShopCta: 'Khám phá sản phẩm',
         heroPromoCta: 'Dùng mã SAVE10',
         stat1: 'Sản phẩm chọn lọc',
@@ -1442,16 +1443,16 @@
         lblProdDesc: 'Mô tả sản phẩm',
         saveProdBtn: 'Lưu sản phẩm',
         clearCustomProdBtn: 'Xóa SP tự đăng',
-        adminPayPanelTitle: 'Quản lý QR Code & Ví điện tử (Hiển thị cho khách thanh toán)',
-        adminPayAddBtn: 'Thêm QR / Ví',
-        payChannelAddTitle: 'Thêm kênh QR Code / Ví điện tử',
+        adminPayPanelTitle: 'Quản lý QR Code & Mastercard / Thẻ tín dụng (Hiển thị cho khách thanh toán)',
+        adminPayAddBtn: 'Thêm QR / Thẻ',
+        payChannelAddTitle: 'Thêm kênh QR Code / Mastercard & Thẻ tín dụng',
         payChannelEditTitle: 'Chỉnh sửa kênh thanh toán',
         lblPayChannelType: 'Loại kênh',
         optPayTypeQr: 'QR Code ngân hàng / chuyển khoản',
-        optPayTypeWallet: 'Ví điện tử (Online Wallet)',
-        lblPayChannelName: 'Tên kênh (VD: BCEL QR, Momo)',
-        lblPayChannelAccount: 'Số tài khoản / Ví / SĐT',
-        lblPayChannelHolder: 'Chủ tài khoản / Ví',
+        optPayTypeWallet: 'Mastercard & Credit Card / Ví điện tử',
+        lblPayChannelName: 'Tên kênh (VD: BCEL QR, Mastercard & Credit Card)',
+        lblPayChannelAccount: 'Số tài khoản / Thẻ hoặc Ví / SĐT',
+        lblPayChannelHolder: 'Chủ tài khoản / Chủ thẻ',
         lblPayChannelQrUrl: 'Link ảnh QR Code (URL)',
         lblPayChannelQrFile: 'Hoặc tải ảnh QR Code từ máy',
         lblPayChannelNote: 'Hướng dẫn cho khách',
@@ -1464,7 +1465,7 @@
         lblPayment: 'Phương thức thanh toán',
         payCod: 'Thanh toán khi nhận hàng (COD)',
         payBank: 'Chuyển khoản ngân hàng / QR Code',
-        payWallet: 'Ví điện tử (Online Wallet)',
+        payWallet: 'Mastercard & Credit Card (Thẻ Mastercard / Tín dụng)',
         checkoutCourierLabel: 'Đơn vị vận chuyển đã chọn',
         confirmOrderBtn: 'Xác nhận và gửi đơn',
         ordersModalTitle: 'Lịch sử đơn hàng',
@@ -1505,7 +1506,7 @@
         adminLogin: '🔒 Admin',
         adminLogout: '🔓 Admin (Exit)',
         addProdBtn: 'Post Product',
-        addPayChannelBtn: 'QR & Wallets',
+        addPayChannelBtn: 'QR & Cards',
         editProdBtn: 'Edit',
         delProdBtn: 'Delete',
         syncProdBtn: 'Sync',
@@ -1513,7 +1514,7 @@
         cartBtn: 'Cart',
         heroPill: 'Curated Everyday Essentials',
         heroTitle: 'Shop Smarter with Fast Checkout & Instant Receipts',
-        heroDesc: 'Browse electronics, home gear, and accessories with courier selection, QR / online wallet checkout, and instant order dispatch.',
+        heroDesc: 'Browse electronics, home gear, and accessories with courier selection, QR / Mastercard & Credit Card checkout, and instant order dispatch.',
         heroShopCta: 'Browse Catalog',
         heroPromoCta: 'Apply SAVE10',
         stat1: 'Curated Products',
@@ -1549,16 +1550,16 @@
         lblProdDesc: 'Description',
         saveProdBtn: 'Save Product',
         clearCustomProdBtn: 'Clear Custom',
-        adminPayPanelTitle: 'Manage QR Codes & Online Wallets (Shown to Customers)',
-        adminPayAddBtn: 'Add QR / Wallet',
-        payChannelAddTitle: 'Add QR Code / Online Wallet',
+        adminPayPanelTitle: 'Manage QR Codes & Mastercard / Credit Cards (Shown to Customers)',
+        adminPayAddBtn: 'Add QR / Card',
+        payChannelAddTitle: 'Add QR Code / Mastercard & Credit Card',
         payChannelEditTitle: 'Edit Payment Channel',
         lblPayChannelType: 'Channel Type',
         optPayTypeQr: 'Bank / Transfer QR Code',
-        optPayTypeWallet: 'Online Wallet',
-        lblPayChannelName: 'Channel Name (e.g. BCEL QR, Momo)',
-        lblPayChannelAccount: 'Account / Wallet ID / Phone',
-        lblPayChannelHolder: 'Account / Wallet Holder Name',
+        optPayTypeWallet: 'Mastercard & Credit Card / Wallet',
+        lblPayChannelName: 'Channel Name (e.g. BCEL QR, Mastercard & Credit Card)',
+        lblPayChannelAccount: 'Account / Card or Wallet ID / Phone',
+        lblPayChannelHolder: 'Account / Card Holder Name',
         lblPayChannelQrUrl: 'QR Code Image URL',
         lblPayChannelQrFile: 'Or Upload QR Image from Device',
         lblPayChannelNote: 'Customer Payment Note',
@@ -1571,7 +1572,7 @@
         lblPayment: 'Payment Method',
         payCod: 'Cash on Delivery (COD)',
         payBank: 'Bank Transfer / QR Code',
-        payWallet: 'Online Wallet',
+        payWallet: 'Mastercard & Credit Card',
         checkoutCourierLabel: 'Selected Courier',
         confirmOrderBtn: 'Place Order & Notify Store',
         ordersModalTitle: 'Order History',
@@ -1891,39 +1892,42 @@
       box.style.display = 'block';
       box.innerHTML = `
         <div class="payment-instruction-title">
-          ${method === 'BANK' ? '📲 ' + dict.payBank : '👛 ' + dict.payWallet}
+          ${method === 'BANK' ? '📲 ' + dict.payBank : '💳 ' + dict.payWallet}
         </div>
         <div class="channel-select-list">
           ${channels
             .map(
               (ch) => `
                 <button type="button" class="channel-option-btn ${ch.id === activeCh.id ? 'active' : ''}" onclick="selectCheckoutChannel('${ch.id}')">
-                  <strong>${ch.name}</strong><br />
-                  <span style="color:var(--muted);">${ch.account}</span>
+                  <div style="font-weight:700;word-break:break-word;">${ch.name}</div>
+                  <div style="color:var(--muted);word-break:break-word;">${ch.account}</div>
                 </button>
               `
             )
             .join('')}
         </div>
         <div class="channel-detail-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
             <div>
-              <div style="font-weight:800;font-size:14px;">${activeCh.name}</div>
-              <div style="font-size:12.5px;color:var(--muted);">${activeCh.holder || ''}</div>
+              <div style="font-weight:800;font-size:14px;word-break:break-word;">${activeCh.name}</div>
+              <div style="font-size:13px;font-weight:700;color:var(--text);word-break:break-word;">${activeCh.account}</div>
+              <div style="font-size:12.5px;color:var(--muted);word-break:break-word;">${activeCh.holder || ''}</div>
             </div>
-            <button type="button" class="btn-copy" onclick="copyContactValue('${activeCh.account}')">Copy ${activeCh.account}</button>
+            <div>
+              <button type="button" class="btn-copy" onclick="copyContactValue('${activeCh.account}')">Copy ${activeCh.account}</button>
+            </div>
           </div>
           ${
             activeCh.qrUrl
               ? `
                 <div class="qr-display-wrap">
                   <img src="${activeCh.qrUrl}" alt="${activeCh.name}" />
-                  <span style="font-size:11.5px;color:var(--muted);">QR Code — ${activeCh.name}</span>
+                  <span style="font-size:11.5px;color:var(--muted);text-align:center;word-break:break-word;">QR Code — ${activeCh.name}</span>
                 </div>
               `
               : ''
           }
-          ${activeCh.note ? `<div style="font-size:12.5px;color:var(--muted);">${activeCh.note}</div>` : ''}
+          ${activeCh.note ? `<div style="font-size:12.5px;color:var(--muted);word-break:break-word;">${activeCh.note}</div>` : ''}
         </div>
       `;
     }
