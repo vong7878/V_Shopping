@@ -717,7 +717,7 @@
       email: 'Saisathomevongvilay@gmail.com'
     };
 
-    const ADMIN_PIN = 'admin123';
+    const ADMIN_PIN = '99922246';
     const CUSTOM_PRODUCTS_KEY = 'vs_custom_products';
     let isAdmin = sessionStorage.getItem('vs_admin_mode') === '1';
     let editingProductId = null;
@@ -1537,6 +1537,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               action: 'add_product',
+              adminPin: ADMIN_PIN,
               product: {
                 id: newProd.id,
                 category: newProd.category,
