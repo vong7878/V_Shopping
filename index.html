@@ -369,6 +369,13 @@
     }
     .wa-link-btn:hover { background: #15803d; }
 
+    .btn-cancel-order {
+      margin-top: 8px; width: 100%; padding: 8px 10px;
+      border-radius: 8px; font-size: 12.5px; font-weight: 700;
+      background: #fef2f2; color: var(--danger); border: 1px solid #fecaca;
+    }
+    .btn-cancel-order:hover { background: #fee2e2; }
+
     .contact-strip {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 22px; margin-bottom: 24px;
@@ -870,6 +877,9 @@
         ordersModalTitle: 'ປະຫວັດການສັ່ງຊື້',
         noOrders: 'ຍັງບໍ່ມີປະຫວັດການສັ່ງຊື້.',
         sendWhatsAppBtn: 'ສົ່ງບິນໄປ WhatsApp (+8562096944959)',
+        cancelOrderBtn: 'ລົບຄຳສັ່ງ',
+        confirmCancelOrder: 'ຕ້ອງການລົບຄຳສັ່ງຊື້ນີ້ອອກແທ້ບໍ່?',
+        toastOrderCancelled: 'ລົບຄຳສັ່ງຊື້ອອກແລ້ວ',
         contactTitle: 'ຊ່ອງທາງຕິດຕໍ່ເຈົ້າຂອງຮ້ານ',
         contactDesc: 'ເມື່ອລູກຄ້າກົດສັ່ງຊື້ ລະບົບຈະສົ່ງຂໍ້ມູນເຂົ້າ Google Sheets, Email ແລະ ສົ່ງບິນໄປ WhatsApp +8562096944959.',
         contactOwnerLabel: 'ຜູ້ດູແລຮ້ານ',
@@ -953,6 +963,9 @@
         ordersModalTitle: 'ประวัติการสั่งซื้อ',
         noOrders: 'ยังไม่มีประวัติการสั่งซื้อ.',
         sendWhatsAppBtn: 'ส่งบิลไป WhatsApp (+8562096944959)',
+        cancelOrderBtn: 'ลบคำสั่งซื้อ',
+        confirmCancelOrder: 'ต้องการลบคำสั่งซื้อนี้ออกใช่หรือไม่?',
+        toastOrderCancelled: 'ลบคำสั่งซื้อออกแล้ว',
         contactTitle: 'ช่องทางติดต่อเจ้าของร้าน',
         contactDesc: 'เมื่อลูกค้ากดสั่งซื้อ ระบบจะส่งข้อมูลเข้า Google Sheets, Email และส่งบิลไป WhatsApp +8562096944959.',
         contactOwnerLabel: 'ผู้ดูแลร้าน',
@@ -1036,6 +1049,9 @@
         ordersModalTitle: 'Lịch sử đơn hàng',
         noOrders: 'Chưa có đơn hàng nào.',
         sendWhatsAppBtn: 'Gửi đơn qua WhatsApp (+8562096944959)',
+        cancelOrderBtn: 'Hủy đơn hàng',
+        confirmCancelOrder: 'Bạn có chắc muốn xóa đơn hàng này không?',
+        toastOrderCancelled: 'Đã xóa đơn hàng',
         contactTitle: 'Thông tin liên hệ chủ cửa hàng',
         contactDesc: 'Khi khách đặt hàng, hệ thống gửi dữ liệu tới Google Sheets, Email và WhatsApp +8562096944959.',
         contactOwnerLabel: 'Quản lý cửa hàng',
@@ -1119,6 +1135,9 @@
         ordersModalTitle: 'Order History',
         noOrders: 'No orders placed yet.',
         sendWhatsAppBtn: 'Send Order to WhatsApp (+8562096944959)',
+        cancelOrderBtn: 'Remove Order',
+        confirmCancelOrder: 'Remove this order from your history?',
+        toastOrderCancelled: 'Order removed',
         contactTitle: 'Store Owner Contact',
         contactDesc: 'Orders dispatch to Google Sheets, Email, and WhatsApp +8562096944959.',
         contactOwnerLabel: 'Store Owner',
@@ -1797,6 +1816,40 @@
       openOrdersModal();
     }
 
+    async function cancelCustomerOrder(orderId) {
+      const dict = t();
+      const target = state.orders.find((o) => o.id === orderId);
+      if (!target) return;
+
+      const confirmed = confirm(`${dict.confirmCancelOrder} (${orderId})`);
+      if (!confirmed) return;
+
+      state.orders = state.orders.filter((o) => o.id !== orderId);
+      saveState();
+      updateBadges();
+      openOrdersModal();
+      showToast(`${dict.toastOrderCancelled} (${orderId})`);
+
+      if (GAS_ORDER_WEBHOOK_URL) {
+        try {
+          await fetch(GAS_ORDER_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'cancel_order',
+              orderId: target.id,
+              customer: target.customer,
+              total: target.total,
+              cancelledAt: new Date().toISOString()
+            })
+          });
+        } catch (err) {
+          console.warn('Could not notify order cancellation:', err);
+        }
+      }
+    }
+
     function openOrdersModal() {
       const dict = t();
       const container = document.getElementById('ordersListContainer');
@@ -1824,6 +1877,9 @@
                   <span>💬</span>
                   <span>${dict.sendWhatsAppBtn}</span>
                 </a>
+                <button type="button" class="btn-cancel-order" onclick="cancelCustomerOrder('${ord.id}')">
+                  🗑 ${dict.cancelOrderBtn}
+                </button>
               </div>
             `;
           })
@@ -1856,39 +1912,6 @@
     applyTranslations();
     syncAdminUI();
     fetchProductsFromGoogleSheet(false);
-    async function cancelCustomerOrder(orderId) {
-  const dict = t();
-  const target = state.orders.find((o) => o.id === orderId);
-  if (!target) return;
-
-  const confirmed = confirm(`${dict.confirmCancelOrder} (${orderId})`);
-  if (!confirmed) return;
-
-  state.orders = state.orders.filter((o) => o.id !== orderId);
-  saveState();
-  updateBadges();
-  openOrdersModal();
-  showToast(`${dict.toastOrderCancelled} (${orderId})`);
-
-  if (GAS_ORDER_WEBHOOK_URL) {
-    try {
-      await fetch(GAS_ORDER_WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'cancel_order',
-          orderId: target.id,
-          customer: target.customer,
-          total: target.total,
-          cancelledAt: new Date().toISOString()
-        })
-      });
-    } catch (err) {
-      console.warn('Could not notify order cancellation:', err);
-    }
-  }
-}
   </script>
 </body>
 </html>
